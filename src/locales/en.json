@@ -547,7 +547,7 @@
   },
   "patients": {
     "title": "Patients",
-    "description": "Patients the clinics have recorded and synced, newest first. Addresses, medical notes and treatments are not shown here.",
+    "description": "Patients the clinics have recorded and synced, newest first. Addresses, medical notes and treatments are not shown here; open a patient to see their medical alerts and every change to them.",
     "search": {
       "label": "Search patients",
       "placeholder": "Name, identification code, phone or email"
@@ -564,6 +564,7 @@
       "gender": "Gender",
       "clinics": "Clinics",
       "treatments": "Treatments",
+      "medicalAlerts": "Medical alerts",
       "createdAt": "Added"
     },
     "gender": {
@@ -571,6 +572,59 @@
       "female": "Female"
     },
     "updatedAt": "Last changed {{time}}"
+  },
+  "patient": {
+    "back": "Back",
+    "notFound": "No patient with this ID was found.",
+    "age": "({{age}} years)",
+    "updatedAt": "Details last changed",
+    "alerts": {
+      "title": "Medical alerts",
+      "description": "What a doctor must know before treating this patient, as it stands now, most severe first.",
+      "empty": "This patient has no medical alerts.",
+      "changedBy": "by {{name}}, {{clinic}}",
+      "columns": {
+        "title": "Alert",
+        "category": "Category",
+        "severity": "Severity",
+        "details": "Details",
+        "lastChange": "Last change"
+      },
+      "category": {
+        "allergy": "Allergy",
+        "medication": "Medication",
+        "condition": "Condition",
+        "note": "Note"
+      },
+      "severity": {
+        "info": "Info",
+        "warning": "Warning",
+        "critical": "Critical"
+      }
+    },
+    "log": {
+      "title": "Change log",
+      "description": "Every version of every medical alert, removed ones included, latest first: who recorded it, in which clinic, on which computer and when. Names are as they were at the time.",
+      "empty": "No medical alert has been recorded for this patient.",
+      "columns": {
+        "time": "Recorded",
+        "version": "Version",
+        "change": "Change",
+        "recordedBy": "Recorded by",
+        "clinic": "Clinic",
+        "device": "Computer"
+      },
+      "change": {
+        "added": "Added",
+        "edited": "Edited",
+        "removed": "Removed"
+      },
+      "concurrent": "Edited on two computers at once",
+      "replaces": "Replaces",
+      "changedFields": "Changed:",
+      "receivedAt": "Received {{time}}",
+      "unknownUser": "Unknown account"
+    }
   },
   "errors": {
     "invalidCredentials": "Wrong username or password.",
@@ -592,6 +646,7 @@
     "paymentNotPending": "This payment has already been reviewed, or the owner withdrew it.",
     "renewalQueued": "Another subscription was sold after this upgrade was reported, so it cannot be applied now. Reject the payment instead.",
     "paymentAccountNotFound": "This payment account no longer exists.",
+    "patientNotFound": "This patient no longer exists.",
     "usernameTaken": "This username is already taken.",
     "weakPassword": "The new password is too weak.",
     "passwordUnchanged": "The new password must be different from the current one.",

@@ -23,6 +23,7 @@ const REASONS: Record<string, ParseKeys> = {
   // An upgrade, but a later subscription was sold after it was reported.
   renewal_queued: "errors.renewalQueued",
   payment_account_not_found: "errors.paymentAccountNotFound",
+  patient_not_found: "errors.patientNotFound",
   // The administrator's own details and password (UpdateProfile, ChangePassword).
   username_taken: "errors.usernameTaken",
   weak_password: "errors.weakPassword",

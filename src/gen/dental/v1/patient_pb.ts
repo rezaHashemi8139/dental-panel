@@ -15,7 +15,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file dental/v1/patient.proto.
  */
 export const file_dental_v1_patient: GenFile = /*@__PURE__*/
-  fileDesc("ChdkZW50YWwvdjEvcGF0aWVudC5wcm90bxIJZGVudGFsLnYxIrYDCgdQYXRpZW50EhMKAmlkGAEgASgMQge6SAR6AmgQEjMKCGlkZW50aXR5GAIgASgLMhkuZGVudGFsLnYxLlBlcnNvbklkZW50aXR5Qga6SAPIAQESHQoKZmlyc3RfbmFtZRgDIAEoCUIJukgGcgQQARhkEhwKCWxhc3RfbmFtZRgEIAEoCUIJukgGcgQQARhkEjoKCmJpcnRoX2RhdGUYBSABKAlCJrpII3IhMh9eKFswLTldezR9LVswLTldezJ9LVswLTldezJ9KT8kEisKBmdlbmRlchgGIAEoDjIRLmRlbnRhbC52MS5HZW5kZXJCCLpIBYIBAhABEikKBXBob25lGAcgASgJQhq6SBdyFTITXihcKz9bMC05XXs3LDE1fSk/JBIZCgdhZGRyZXNzGAggASgJQgi6SAVyAxj0AxIfCg1tZWRpY2FsX25vdGVzGAkgASgJQgi6SAVyAxiIJxI2Cgp1cGRhdGVkX2F0GAogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIGukgDyAEBEhwKBWVtYWlsGAsgASgJQg26SArYAQFyBRj+AWABIqIDCglUcmVhdG1lbnQSEwoCaWQYASABKAxCB7pIBHoCaBASGwoKcGF0aWVudF9pZBgCIAEoDEIHukgEegJoEBJxCgxwZXJmb3JtZWRfYnkYAyABKAxCW7pIWLoBVQoTcGVyZm9ybWVkX2J5X2xlbmd0aBIZbXVzdCBiZSBlbXB0eSBvciAxNiBieXRlcxojc2l6ZSh0aGlzKSA9PSAwIHx8IHNpemUodGhpcykgPT0gMTYSOAoMcGVyZm9ybWVkX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIGukgDyAEBEhYKBXRvb3RoGAUgASgJQge6SARyAhgUEh0KCXByb2NlZHVyZRgGIAEoCUIKukgHcgUQARjIARIXCgVub3RlcxgHIAEoCUIIukgFcgMYiCcSNgoKdXBkYXRlZF9hdBgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBCBrpIA8gBARIuCgpkZWxldGVkX2F0GAkgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCJPChhHZXRQYXRpZW50SGlzdG9yeVJlcXVlc3QSMwoIaWRlbnRpdHkYASABKAsyGS5kZW50YWwudjEuUGVyc29uSWRlbnRpdHlCBrpIA8gBASKFAQoVVHJlYXRtZW50SGlzdG9yeUVudHJ5EicKCXRyZWF0bWVudBgBIAEoCzIULmRlbnRhbC52MS5UcmVhdG1lbnQSEwoLY2xpbmljX25hbWUYAiABKAkSEwoLY2xpbmljX2NpdHkYAyABKAkSGQoRcGVyZm9ybWVkX2J5X25hbWUYBCABKAkidgoZR2V0UGF0aWVudEhpc3RvcnlSZXNwb25zZRIjCgdwYXRpZW50GAEgASgLMhIuZGVudGFsLnYxLlBhdGllbnQSNAoKdHJlYXRtZW50cxgCIAMoCzIgLmRlbnRhbC52MS5UcmVhdG1lbnRIaXN0b3J5RW50cnkqRAoGR2VuZGVyEhYKEkdFTkRFUl9VTlNQRUNJRklFRBAAEg8KC0dFTkRFUl9NQUxFEAESEQoNR0VOREVSX0ZFTUFMRRACMnIKDlBhdGllbnRTZXJ2aWNlEmAKEUdldFBhdGllbnRIaXN0b3J5EiMuZGVudGFsLnYxLkdldFBhdGllbnRIaXN0b3J5UmVxdWVzdBokLmRlbnRhbC52MS5HZXRQYXRpZW50SGlzdG9yeVJlc3BvbnNlIgBiBnByb3RvMw", [file_buf_validate_validate, file_dental_v1_person, file_google_protobuf_timestamp]);
+  fileDesc("ChdkZW50YWwvdjEvcGF0aWVudC5wcm90bxIJZGVudGFsLnYxIrYDCgdQYXRpZW50EhMKAmlkGAEgASgMQge6SAR6AmgQEjMKCGlkZW50aXR5GAIgASgLMhkuZGVudGFsLnYxLlBlcnNvbklkZW50aXR5Qga6SAPIAQESHQoKZmlyc3RfbmFtZRgDIAEoCUIJukgGcgQQARhkEhwKCWxhc3RfbmFtZRgEIAEoCUIJukgGcgQQARhkEjoKCmJpcnRoX2RhdGUYBSABKAlCJrpII3IhMh9eKFswLTldezR9LVswLTldezJ9LVswLTldezJ9KT8kEisKBmdlbmRlchgGIAEoDjIRLmRlbnRhbC52MS5HZW5kZXJCCLpIBYIBAhABEikKBXBob25lGAcgASgJQhq6SBdyFTITXihcKz9bMC05XXs3LDE1fSk/JBIZCgdhZGRyZXNzGAggASgJQgi6SAVyAxj0AxIfCg1tZWRpY2FsX25vdGVzGAkgASgJQgi6SAVyAxiIJxI2Cgp1cGRhdGVkX2F0GAogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIGukgDyAEBEhwKBWVtYWlsGAsgASgJQg26SArYAQFyBRj+AWABIqIDCglUcmVhdG1lbnQSEwoCaWQYASABKAxCB7pIBHoCaBASGwoKcGF0aWVudF9pZBgCIAEoDEIHukgEegJoEBJxCgxwZXJmb3JtZWRfYnkYAyABKAxCW7pIWLoBVQoTcGVyZm9ybWVkX2J5X2xlbmd0aBIZbXVzdCBiZSBlbXB0eSBvciAxNiBieXRlcxojc2l6ZSh0aGlzKSA9PSAwIHx8IHNpemUodGhpcykgPT0gMTYSOAoMcGVyZm9ybWVkX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIGukgDyAEBEhYKBXRvb3RoGAUgASgJQge6SARyAhgUEh0KCXByb2NlZHVyZRgGIAEoCUIKukgHcgUQARjIARIXCgVub3RlcxgHIAEoCUIIukgFcgMYiCcSNgoKdXBkYXRlZF9hdBgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBCBrpIA8gBARIuCgpkZWxldGVkX2F0GAkgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCKYBQoMTWVkaWNhbEFsZXJ0EhMKAmlkGAEgASgMQge6SAR6AmgQEhkKCGVudHJ5X2lkGAIgASgMQge6SAR6AmgQEm8KC3JlcGxhY2VzX2lkGAMgASgMQlq6SFe6AVQKEnJlcGxhY2VzX2lkX2xlbmd0aBIZbXVzdCBiZSBlbXB0eSBvciAxNiBieXRlcxojc2l6ZSh0aGlzKSA9PSAwIHx8IHNpemUodGhpcykgPT0gMTYSGwoKcGF0aWVudF9pZBgEIAEoDEIHukgEegJoEBI9CghjYXRlZ29yeRgFIAEoDjIfLmRlbnRhbC52MS5NZWRpY2FsQWxlcnRDYXRlZ29yeUIKukgHggEEEAEgABI9CghzZXZlcml0eRgGIAEoDjIfLmRlbnRhbC52MS5NZWRpY2FsQWxlcnRTZXZlcml0eUIKukgHggEEEAEgABIkCgV0aXRsZRgHIAEoCUIVukgSchAYyAEyC15cUyguKlxTKT8kEhkKB2RldGFpbHMYCCABKAlCCLpIBXIDGNAPEg8KB3JlbW92ZWQYCSABKAgSNwoLcmVjb3JkZWRfYXQYCiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQga6SAPIAQESHAoLcmVjb3JkZWRfYnkYCyABKAxCB7pIBHoCaBA6ogG6SJ4BGpsBCg1maXJzdF92ZXJzaW9uEk10aGUgZmlyc3QgdmVyc2lvbiAoZW50cnlfaWQgPSBpZCkgcmVwbGFjZXMgbm9uZTsgZXZlcnkgbGF0ZXIgb25lIHJlcGxhY2VzIG9uZRo7KHRoaXMuZW50cnlfaWQgPT0gdGhpcy5pZCkgPT0gKHNpemUodGhpcy5yZXBsYWNlc19pZCkgPT0gMCkigQIKEk1lZGljYWxBbGVydFJlY29yZBImCgVhbGVydBgBIAEoCzIXLmRlbnRhbC52MS5NZWRpY2FsQWxlcnQSGAoQcmVjb3JkZWRfYnlfbmFtZRgCIAEoCRIRCgljbGluaWNfaWQYAyABKAwSEwoLY2xpbmljX25hbWUYBCABKAkSFwoPaW5zdGFsbGF0aW9uX2lkGAUgASgMEhkKEWluc3RhbGxhdGlvbl9uYW1lGAYgASgJEi8KC3JlY2VpdmVkX2F0GAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIcChRyZWNvcmRlZF9ieV91c2VybmFtZRgIIAEoCSJPChhHZXRQYXRpZW50SGlzdG9yeVJlcXVlc3QSMwoIaWRlbnRpdHkYASABKAsyGS5kZW50YWwudjEuUGVyc29uSWRlbnRpdHlCBrpIA8gBASKFAQoVVHJlYXRtZW50SGlzdG9yeUVudHJ5EicKCXRyZWF0bWVudBgBIAEoCzIULmRlbnRhbC52MS5UcmVhdG1lbnQSEwoLY2xpbmljX25hbWUYAiABKAkSEwoLY2xpbmljX2NpdHkYAyABKAkSGQoRcGVyZm9ybWVkX2J5X25hbWUYBCABKAkirQEKGUdldFBhdGllbnRIaXN0b3J5UmVzcG9uc2USIwoHcGF0aWVudBgBIAEoCzISLmRlbnRhbC52MS5QYXRpZW50EjQKCnRyZWF0bWVudHMYAiADKAsyIC5kZW50YWwudjEuVHJlYXRtZW50SGlzdG9yeUVudHJ5EjUKDm1lZGljYWxfYWxlcnRzGAMgAygLMh0uZGVudGFsLnYxLk1lZGljYWxBbGVydFJlY29yZCpECgZHZW5kZXISFgoSR0VOREVSX1VOU1BFQ0lGSUVEEAASDwoLR0VOREVSX01BTEUQARIRCg1HRU5ERVJfRkVNQUxFEAIq0AEKFE1lZGljYWxBbGVydENhdGVnb3J5EiYKIk1FRElDQUxfQUxFUlRfQ0FURUdPUllfVU5TUEVDSUZJRUQQABIiCh5NRURJQ0FMX0FMRVJUX0NBVEVHT1JZX0FMTEVSR1kQARIlCiFNRURJQ0FMX0FMRVJUX0NBVEVHT1JZX01FRElDQVRJT04QAhIkCiBNRURJQ0FMX0FMRVJUX0NBVEVHT1JZX0NPTkRJVElPThADEh8KG01FRElDQUxfQUxFUlRfQ0FURUdPUllfTk9URRAEKqgBChRNZWRpY2FsQWxlcnRTZXZlcml0eRImCiJNRURJQ0FMX0FMRVJUX1NFVkVSSVRZX1VOU1BFQ0lGSUVEEAASHwobTUVESUNBTF9BTEVSVF9TRVZFUklUWV9JTkZPEAESIgoeTUVESUNBTF9BTEVSVF9TRVZFUklUWV9XQVJOSU5HEAISIwofTUVESUNBTF9BTEVSVF9TRVZFUklUWV9DUklUSUNBTBADMnIKDlBhdGllbnRTZXJ2aWNlEmAKEUdldFBhdGllbnRIaXN0b3J5EiMuZGVudGFsLnYxLkdldFBhdGllbnRIaXN0b3J5UmVxdWVzdBokLmRlbnRhbC52MS5HZXRQYXRpZW50SGlzdG9yeVJlc3BvbnNlIgBiBnByb3RvMw", [file_buf_validate_validate, file_dental_v1_person, file_google_protobuf_timestamp]);
 
 /**
  * A patient's own details, shared by every clinic that treats them. Text is sent trimmed.
@@ -78,7 +78,9 @@ export type Patient = Message<"dental.v1.Patient"> & {
   address: string;
 
   /**
-   * Medical history, allergies, medications... At most 5000 characters.
+   * Medical history, allergies, medications... At most 5000 characters. Free text
+   * that keeps no history: what a dentist must know before treating is better
+   * recorded as medical alerts (MedicalAlert), which keep every version.
    *
    * @generated from field: string medical_notes = 9;
    */
@@ -187,6 +189,173 @@ export const TreatmentSchema: GenMessage<Treatment> = /*@__PURE__*/
   messageDesc(file_dental_v1_patient, 1);
 
 /**
+ * One version of a medical alert: what a dentist must know about a patient before
+ * treating them (allergies, medications, conditions, important notes). Shared by
+ * every clinic that treats the patient, like Patient.
+ *
+ * Versions are never changed or deleted. Editing an alert records a new version
+ * with the same entry_id; removing it records a version with removed = true. The
+ * current state of an alert is its version with the latest recorded_at (ties: the
+ * larger id); the alert no longer applies when that version is removed.
+ *
+ * Who recorded it is set by the client (recorded_by); the clinic, the installation
+ * and the time the server received it are set by the server (MedicalAlertRecord).
+ * Text is sent trimmed; lengths count characters, not bytes.
+ *
+ * @generated from message dental.v1.MedicalAlert
+ */
+export type MedicalAlert = Message<"dental.v1.MedicalAlert"> & {
+  /**
+   * 16 random bytes for this version, chosen by the installation that recorded it.
+   *
+   * @generated from field: bytes id = 1;
+   */
+  id: Uint8Array;
+
+  /**
+   * The alert this is a version of: the id of its first version.
+   *
+   * @generated from field: bytes entry_id = 2;
+   */
+  entryId: Uint8Array;
+
+  /**
+   * The version this one edits, or empty for the first version. Two versions
+   * replacing the same one were made at the same time on different installations.
+   *
+   * @generated from field: bytes replaces_id = 3;
+   */
+  replacesId: Uint8Array;
+
+  /**
+   * The patient (Patient.id).
+   *
+   * @generated from field: bytes patient_id = 4;
+   */
+  patientId: Uint8Array;
+
+  /**
+   * @generated from field: dental.v1.MedicalAlertCategory category = 5;
+   */
+  category: MedicalAlertCategory;
+
+  /**
+   * @generated from field: dental.v1.MedicalAlertSeverity severity = 6;
+   */
+  severity: MedicalAlertSeverity;
+
+  /**
+   * e.g. "Penicillin". 1–200 characters on one line, without leading or trailing spaces.
+   *
+   * @generated from field: string title = 7;
+   */
+  title: string;
+
+  /**
+   * At most 2000 characters.
+   *
+   * @generated from field: string details = 8;
+   */
+  details: string;
+
+  /**
+   * This version removes the alert: it no longer applies. Kept in the history.
+   *
+   * @generated from field: bool removed = 9;
+   */
+  removed: boolean;
+
+  /**
+   * When it was recorded, on the client's clock (never later than the server's).
+   *
+   * @generated from field: google.protobuf.Timestamp recorded_at = 10;
+   */
+  recordedAt?: Timestamp | undefined;
+
+  /**
+   * The account logged in on the installation when it was recorded (16 bytes),
+   * offline too: it may differ from the session that pushes it.
+   *
+   * @generated from field: bytes recorded_by = 11;
+   */
+  recordedBy: Uint8Array;
+};
+
+/**
+ * Describes the message dental.v1.MedicalAlert.
+ * Use `create(MedicalAlertSchema)` to create a new message.
+ */
+export const MedicalAlertSchema: GenMessage<MedicalAlert> = /*@__PURE__*/
+  messageDesc(file_dental_v1_patient, 2);
+
+/**
+ * A medical alert version as the server stores it, with what only the server
+ * sets. Names are the ones at the time the server received it, so they stay
+ * even if the account, clinic or installation is renamed or deleted later.
+ *
+ * @generated from message dental.v1.MedicalAlertRecord
+ */
+export type MedicalAlertRecord = Message<"dental.v1.MedicalAlertRecord"> & {
+  /**
+   * @generated from field: dental.v1.MedicalAlert alert = 1;
+   */
+  alert?: MedicalAlert | undefined;
+
+  /**
+   * Full name of MedicalAlert.recorded_by; empty if that account was unknown.
+   *
+   * @generated from field: string recorded_by_name = 2;
+   */
+  recordedByName: string;
+
+  /**
+   * The clinic and installation (computer) that sent it.
+   *
+   * @generated from field: bytes clinic_id = 3;
+   */
+  clinicId: Uint8Array;
+
+  /**
+   * @generated from field: string clinic_name = 4;
+   */
+  clinicName: string;
+
+  /**
+   * @generated from field: bytes installation_id = 5;
+   */
+  installationId: Uint8Array;
+
+  /**
+   * The installation's computer name.
+   *
+   * @generated from field: string installation_name = 6;
+   */
+  installationName: string;
+
+  /**
+   * When the server received it, on the server's clock.
+   *
+   * @generated from field: google.protobuf.Timestamp received_at = 7;
+   */
+  receivedAt?: Timestamp | undefined;
+
+  /**
+   * Username of MedicalAlert.recorded_by (full names can repeat); empty if that
+   * account was unknown.
+   *
+   * @generated from field: string recorded_by_username = 8;
+   */
+  recordedByUsername: string;
+};
+
+/**
+ * Describes the message dental.v1.MedicalAlertRecord.
+ * Use `create(MedicalAlertRecordSchema)` to create a new message.
+ */
+export const MedicalAlertRecordSchema: GenMessage<MedicalAlertRecord> = /*@__PURE__*/
+  messageDesc(file_dental_v1_patient, 3);
+
+/**
  * @generated from message dental.v1.GetPatientHistoryRequest
  */
 export type GetPatientHistoryRequest = Message<"dental.v1.GetPatientHistoryRequest"> & {
@@ -201,7 +370,7 @@ export type GetPatientHistoryRequest = Message<"dental.v1.GetPatientHistoryReque
  * Use `create(GetPatientHistoryRequestSchema)` to create a new message.
  */
 export const GetPatientHistoryRequestSchema: GenMessage<GetPatientHistoryRequest> = /*@__PURE__*/
-  messageDesc(file_dental_v1_patient, 2);
+  messageDesc(file_dental_v1_patient, 4);
 
 /**
  * A treatment as another clinic sees it.
@@ -239,7 +408,7 @@ export type TreatmentHistoryEntry = Message<"dental.v1.TreatmentHistoryEntry"> &
  * Use `create(TreatmentHistoryEntrySchema)` to create a new message.
  */
 export const TreatmentHistoryEntrySchema: GenMessage<TreatmentHistoryEntry> = /*@__PURE__*/
-  messageDesc(file_dental_v1_patient, 3);
+  messageDesc(file_dental_v1_patient, 5);
 
 /**
  * @generated from message dental.v1.GetPatientHistoryResponse
@@ -256,6 +425,14 @@ export type GetPatientHistoryResponse = Message<"dental.v1.GetPatientHistoryResp
    * @generated from field: repeated dental.v1.TreatmentHistoryEntry treatments = 2;
    */
   treatments: TreatmentHistoryEntry[];
+
+  /**
+   * Every version of every medical alert of the patient, from every clinic, the
+   * latest recorded first (removed alerts too: see MedicalAlert).
+   *
+   * @generated from field: repeated dental.v1.MedicalAlertRecord medical_alerts = 3;
+   */
+  medicalAlerts: MedicalAlertRecord[];
 };
 
 /**
@@ -263,7 +440,7 @@ export type GetPatientHistoryResponse = Message<"dental.v1.GetPatientHistoryResp
  * Use `create(GetPatientHistoryResponseSchema)` to create a new message.
  */
 export const GetPatientHistoryResponseSchema: GenMessage<GetPatientHistoryResponse> = /*@__PURE__*/
-  messageDesc(file_dental_v1_patient, 4);
+  messageDesc(file_dental_v1_patient, 6);
 
 /**
  * @generated from enum dental.v1.Gender
@@ -292,6 +469,81 @@ export const GenderSchema: GenEnum<Gender> = /*@__PURE__*/
   enumDesc(file_dental_v1_patient, 0);
 
 /**
+ * @generated from enum dental.v1.MedicalAlertCategory
+ */
+export enum MedicalAlertCategory {
+  /**
+   * @generated from enum value: MEDICAL_ALERT_CATEGORY_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * Allergy to a drug or material, e.g. penicillin, latex, local anaesthetics.
+   *
+   * @generated from enum value: MEDICAL_ALERT_CATEGORY_ALLERGY = 1;
+   */
+  ALLERGY = 1,
+
+  /**
+   * An important medication the patient takes, e.g. anticoagulants, bisphosphonates.
+   *
+   * @generated from enum value: MEDICAL_ALERT_CATEGORY_MEDICATION = 2;
+   */
+  MEDICATION = 2,
+
+  /**
+   * A disease or state, e.g. diabetes, heart disease, pregnancy.
+   *
+   * @generated from enum value: MEDICAL_ALERT_CATEGORY_CONDITION = 3;
+   */
+  CONDITION = 3,
+
+  /**
+   * Anything else a dentist must know before treating.
+   *
+   * @generated from enum value: MEDICAL_ALERT_CATEGORY_NOTE = 4;
+   */
+  NOTE = 4,
+}
+
+/**
+ * Describes the enum dental.v1.MedicalAlertCategory.
+ */
+export const MedicalAlertCategorySchema: GenEnum<MedicalAlertCategory> = /*@__PURE__*/
+  enumDesc(file_dental_v1_patient, 1);
+
+/**
+ * @generated from enum dental.v1.MedicalAlertSeverity
+ */
+export enum MedicalAlertSeverity {
+  /**
+   * @generated from enum value: MEDICAL_ALERT_SEVERITY_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: MEDICAL_ALERT_SEVERITY_INFO = 1;
+   */
+  INFO = 1,
+
+  /**
+   * @generated from enum value: MEDICAL_ALERT_SEVERITY_WARNING = 2;
+   */
+  WARNING = 2,
+
+  /**
+   * @generated from enum value: MEDICAL_ALERT_SEVERITY_CRITICAL = 3;
+   */
+  CRITICAL = 3,
+}
+
+/**
+ * Describes the enum dental.v1.MedicalAlertSeverity.
+ */
+export const MedicalAlertSeveritySchema: GenEnum<MedicalAlertSeverity> = /*@__PURE__*/
+  enumDesc(file_dental_v1_patient, 2);
+
+/**
  * Patients are people, unique across the whole system by their identification
  * code (see PersonIdentity). Every clinic that
  * treats a patient shares the same patient record; each treatment belongs to the
@@ -308,7 +560,7 @@ export const GenderSchema: GenEnum<Gender> = /*@__PURE__*/
  */
 export const PatientService: GenService<{
   /**
-   * A patient's record and their treatments in every clinic, newest first.
+   * A patient's record, their medical alerts and their treatments in every clinic, newest first.
    * Logs the view (who, from which clinic and installation, when).
    *
    * Fails with NOT_FOUND "patient_not_found".

@@ -71,12 +71,12 @@ export function ResetPasswordDialog({ onOpenChange, user, disabled }: ResetPassw
             </DialogHeader>
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-md border p-3 text-sm">
               <dt className="text-muted-foreground">{t("users.columns.username")}</dt>
-              <dd dir="ltr" className="font-mono select-all">
-                {user.username}
+              <dd className="font-mono select-all">
+                <span dir="ltr">{user.username}</span>
               </dd>
               <dt className="text-muted-foreground">{t("users.resetPassword.password")}</dt>
-              <dd dir="ltr" className="font-mono select-all">
-                {done}
+              <dd className="font-mono select-all">
+                <span dir="ltr">{done}</span>
               </dd>
             </dl>
             <DialogFooter>

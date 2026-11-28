@@ -243,8 +243,8 @@ function SubscriptionsListView({ list }: { list: SubscriptionsList }) {
                     ) : (
                       <span className="font-medium">{item.user?.fullName}</span>
                     )}
-                    <span dir="ltr" className="block text-xs text-muted-foreground">
-                      {code ?? item.user?.username}
+                    <span className="block text-xs text-muted-foreground">
+                      <span dir="ltr">{code ?? item.user?.username}</span>
                     </span>
                     {item.userDisabled && (
                       <Badge variant="destructive" className="mt-1">

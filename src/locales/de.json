@@ -547,7 +547,7 @@
   },
   "patients": {
     "title": "Patienten",
-    "description": "Patienten, die die Praxen erfasst und synchronisiert haben, die neuesten zuerst. Adressen, medizinische Notizen und Behandlungen werden hier nicht angezeigt.",
+    "description": "Patienten, die die Praxen erfasst und synchronisiert haben, die neuesten zuerst. Adressen, medizinische Notizen und Behandlungen werden hier nicht angezeigt; öffnen Sie einen Patienten, um seine medizinischen Warnhinweise und jede Änderung daran zu sehen.",
     "search": {
       "label": "Patienten durchsuchen",
       "placeholder": "Name, Identifikationsnummer, Telefon oder E-Mail"
@@ -564,6 +564,7 @@
       "gender": "Geschlecht",
       "clinics": "Praxen",
       "treatments": "Behandlungen",
+      "medicalAlerts": "Medizinische Warnhinweise",
       "createdAt": "Hinzugefügt"
     },
     "gender": {
@@ -571,6 +572,59 @@
       "female": "Weiblich"
     },
     "updatedAt": "Zuletzt geändert: {{time}}"
+  },
+  "patient": {
+    "back": "Zurück",
+    "notFound": "Kein Patient mit dieser ID gefunden.",
+    "age": "({{age}} Jahre)",
+    "updatedAt": "Angaben zuletzt geändert",
+    "alerts": {
+      "title": "Medizinische Warnhinweise",
+      "description": "Was ein Arzt vor der Behandlung dieses Patienten wissen muss, wie es jetzt gilt, die schwerwiegendsten zuerst.",
+      "empty": "Für diesen Patienten gibt es keine medizinischen Warnhinweise.",
+      "changedBy": "von {{name}}, {{clinic}}",
+      "columns": {
+        "title": "Warnhinweis",
+        "category": "Kategorie",
+        "severity": "Schweregrad",
+        "details": "Details",
+        "lastChange": "Letzte Änderung"
+      },
+      "category": {
+        "allergy": "Allergie",
+        "medication": "Medikament",
+        "condition": "Erkrankung",
+        "note": "Notiz"
+      },
+      "severity": {
+        "info": "Info",
+        "warning": "Warnung",
+        "critical": "Kritisch"
+      }
+    },
+    "log": {
+      "title": "Änderungsprotokoll",
+      "description": "Jede Version jedes medizinischen Warnhinweises, auch entfernte, die neuesten zuerst: wer sie in welcher Praxis, auf welchem Computer und wann erfasst hat. Namen wie zu dem Zeitpunkt.",
+      "empty": "Für diesen Patienten wurde kein medizinischer Warnhinweis erfasst.",
+      "columns": {
+        "time": "Erfasst",
+        "version": "Version",
+        "change": "Änderung",
+        "recordedBy": "Erfasst von",
+        "clinic": "Praxis",
+        "device": "Computer"
+      },
+      "change": {
+        "added": "Hinzugefügt",
+        "edited": "Bearbeitet",
+        "removed": "Entfernt"
+      },
+      "concurrent": "Gleichzeitig auf zwei Computern bearbeitet",
+      "replaces": "Ersetzt",
+      "changedFields": "Geändert:",
+      "receivedAt": "Empfangen {{time}}",
+      "unknownUser": "Unbekanntes Konto"
+    }
   },
   "errors": {
     "invalidCredentials": "Falscher Benutzername oder falsches Passwort.",
@@ -592,6 +646,7 @@
     "paymentNotPending": "Diese Zahlung wurde bereits geprüft oder vom Inhaber zurückgezogen.",
     "renewalQueued": "Nach der Meldung dieses Upgrades wurde ein weiteres Abonnement verkauft, daher kann es nicht mehr angewendet werden. Lehnen Sie die Zahlung stattdessen ab.",
     "paymentAccountNotFound": "Dieses Zahlungskonto existiert nicht mehr.",
+    "patientNotFound": "Dieser Patient existiert nicht mehr.",
     "usernameTaken": "Dieser Benutzername ist bereits vergeben.",
     "weakPassword": "Das neue Passwort ist zu schwach.",
     "passwordUnchanged": "Das neue Passwort muss sich vom aktuellen unterscheiden.",

@@ -108,8 +108,8 @@ export function DevicesTable({ installations }: { installations: readonly Instal
                 <span dir="ltr" className="font-medium">
                   {installation.hostname || t("common.empty")}
                 </span>
-                <span dir="ltr" className="block text-xs text-muted-foreground">
-                  {installation.osName || t("common.empty")}
+                <span className="block text-xs text-muted-foreground">
+                  <span dir="ltr">{installation.osName || t("common.empty")}</span>
                 </span>
               </TableCell>
               <TableCell>
@@ -224,8 +224,8 @@ function DeviceDialog({
               {installation.macAddresses.length === 0
                 ? empty
                 : installation.macAddresses.map((mac) => (
-                    <span key={mac} dir="ltr" className="block font-mono">
-                      {mac}
+                    <span key={mac} className="block font-mono">
+                      <span dir="ltr">{mac}</span>
                     </span>
                   ))}
             </Detail>
@@ -233,8 +233,8 @@ function DeviceDialog({
           {/* The same computer keeps it across reinstalls of the app. */}
           <div className="sm:col-span-2">
             <Detail label={t("clinic.devices.fields.machineId")}>
-              <span dir="ltr" className="block font-mono text-xs break-all">
-                {toHex(installation.machineIdHash)}
+              <span className="block font-mono text-xs break-all">
+                <span dir="ltr">{toHex(installation.machineIdHash)}</span>
               </span>
             </Detail>
           </div>
@@ -282,8 +282,8 @@ export function MembersTable({ members }: { members: readonly ClinicMemberDetail
                 ) : (
                   <span className="font-medium">{user.fullName}</span>
                 )}
-                <span dir="ltr" className="block text-xs text-muted-foreground">
-                  {user.username}
+                <span className="block text-xs text-muted-foreground">
+                  <span dir="ltr">{user.username}</span>
                 </span>
               </TableCell>
               <TableCell>

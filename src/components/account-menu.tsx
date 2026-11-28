@@ -48,7 +48,10 @@ export function AccountMenu({ session }: { session: AdminSession }) {
         <DropdownMenuContent align="end" className="min-w-48">
           <DropdownMenuLabel className="flex flex-col gap-0.5">
             <span className="truncate">{session.admin.fullName}</span>
-            <span className="truncate text-xs font-normal text-muted-foreground" dir="ltr">
+            {/* Not an inner dir="ltr" span like elsewhere: a long name would then be cut at
+                its start ("…ername"). Set left-to-right here, rtl:text-end keeps it under
+                the full name on a right-to-left page (the variant matches through <html dir>). */}
+            <span className="truncate text-xs font-normal text-muted-foreground rtl:text-end" dir="ltr">
               {session.admin.username}
             </span>
           </DropdownMenuLabel>

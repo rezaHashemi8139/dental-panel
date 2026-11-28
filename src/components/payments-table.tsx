@@ -74,8 +74,8 @@ export function PaymentsTable({ reviews, showOwner }: PaymentsTableProps) {
                       <span className="font-medium">{review.user?.fullName}</span>
                     )}
                     {code && (
-                      <span dir="ltr" className="block text-xs text-muted-foreground">
-                        {code}
+                      <span className="block text-xs text-muted-foreground">
+                        <span dir="ltr">{code}</span>
                       </span>
                     )}
                   </TableCell>

@@ -17,6 +17,7 @@ import { ClinicPage, loadClinic } from "@/pages/clinic-page";
 import { loadPayments, parsePaymentsSearch, PaymentsPage, type PaymentsSearch } from "@/pages/payments-page";
 import { loadPaymentAccounts, PaymentAccountsPage } from "@/pages/payment-accounts-page";
 import { loadPatients, parsePatientsSearch, PatientsPage, type PatientsSearch } from "@/pages/patients-page";
+import { loadPatient, PatientPage } from "@/pages/patient-page";
 import { loadUsers, parseUsersSearch, UsersPage, type UsersSearch } from "@/pages/users-page";
 
 /**
@@ -37,7 +38,8 @@ import { loadUsers, parseUsersSearch, UsersPage, type UsersSearch } from "@/page
  * /clinics/$id       │ one clinic in full ($id: its UUID), with every device
  * /payments          │   ?status=approved|rejected|canceled|all (none: pending, the queue to review) &q=… &page=…
  * /payment-accounts  │
- * /patients          ┘   ?q=… &page=…
+ * /patients          │   ?q=… &page=…
+ * /patients/$id      ┘ one patient ($id: its UUID), with their medical alerts and every change to them
  * anything else      → /
  *
  * Data is loaded by each route's loader, again on every visit; after a change, pages
@@ -151,6 +153,13 @@ const patientsRoute = createRoute({
   component: PatientsPage,
 });
 
+const patientRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "patients/$patientId",
+  loader: ({ params }) => loadPatient(params.patientId),
+  component: PatientPage,
+});
+
 const routeTree = rootRoute.addChildren([
   indexRoute,
   loginRoute,
@@ -164,6 +173,7 @@ const routeTree = rootRoute.addChildren([
     paymentsRoute,
     paymentAccountsRoute,
     patientsRoute,
+    patientRoute,
   ]),
 ]);
 

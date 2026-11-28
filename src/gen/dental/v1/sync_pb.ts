@@ -5,7 +5,7 @@
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_buf_validate_validate } from "../../buf/validate/validate_pb";
-import type { Patient, Treatment } from "./patient_pb";
+import type { MedicalAlert, MedicalAlertRecord, Patient, Treatment } from "./patient_pb";
 import { file_dental_v1_patient } from "./patient_pb";
 import type { Message } from "@bufbuild/protobuf";
 
@@ -13,15 +13,15 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file dental/v1/sync.proto.
  */
 export const file_dental_v1_sync: GenFile = /*@__PURE__*/
-  fileDesc("ChRkZW50YWwvdjEvc3luYy5wcm90bxIJZGVudGFsLnYxItoBCgtQdXNoUmVxdWVzdBIvCghwYXRpZW50cxgBIAMoCzISLmRlbnRhbC52MS5QYXRpZW50Qgm6SAaSAQMQ9AMSMwoKdHJlYXRtZW50cxgCIAMoCzIULmRlbnRhbC52MS5UcmVhdG1lbnRCCbpIBpIBAxD0AzplukhiGmAKCXB1c2hfc2l6ZRIfYXQgbW9zdCA1MDAgcmVjb3JkcyBwZXIgcmVxdWVzdBoyc2l6ZSh0aGlzLnBhdGllbnRzKSArIHNpemUodGhpcy50cmVhdG1lbnRzKSA8PSA1MDAiLAoOUmVqZWN0ZWRSZWNvcmQSCgoCaWQYASABKAwSDgoGcmVhc29uGAIgASgJIk0KDFB1c2hSZXNwb25zZRIQCghhY2NlcHRlZBgBIAEoDRIrCghyZWplY3RlZBgCIAMoCzIZLmRlbnRhbC52MS5SZWplY3RlZFJlY29yZCIuCgtQdWxsUmVxdWVzdBIfCg5zaW5jZV9yZXZpc2lvbhgBIAEoA0IHukgEIgIoACKCAQoMUHVsbFJlc3BvbnNlEiQKCHBhdGllbnRzGAEgAygLMhIuZGVudGFsLnYxLlBhdGllbnQSKAoKdHJlYXRtZW50cxgCIAMoCzIULmRlbnRhbC52MS5UcmVhdG1lbnQSEAoIcmV2aXNpb24YAyABKAMSEAoIaGFzX21vcmUYBCABKAgygwEKC1N5bmNTZXJ2aWNlEjkKBFB1c2gSFi5kZW50YWwudjEuUHVzaFJlcXVlc3QaFy5kZW50YWwudjEuUHVzaFJlc3BvbnNlIgASOQoEUHVsbBIWLmRlbnRhbC52MS5QdWxsUmVxdWVzdBoXLmRlbnRhbC52MS5QdWxsUmVzcG9uc2UiAGIGcHJvdG8z", [file_buf_validate_validate, file_dental_v1_patient]);
+  fileDesc("ChRkZW50YWwvdjEvc3luYy5wcm90bxIJZGVudGFsLnYxIrMCCgtQdXNoUmVxdWVzdBIvCghwYXRpZW50cxgBIAMoCzISLmRlbnRhbC52MS5QYXRpZW50Qgm6SAaSAQMQ9AMSMwoKdHJlYXRtZW50cxgCIAMoCzIULmRlbnRhbC52MS5UcmVhdG1lbnRCCbpIBpIBAxD0AxI6Cg5tZWRpY2FsX2FsZXJ0cxgDIAMoCzIXLmRlbnRhbC52MS5NZWRpY2FsQWxlcnRCCbpIBpIBAxD0AzqBAbpIfhp8CglwdXNoX3NpemUSH2F0IG1vc3QgNTAwIHJlY29yZHMgcGVyIHJlcXVlc3QaTnNpemUodGhpcy5wYXRpZW50cykgKyBzaXplKHRoaXMudHJlYXRtZW50cykgKyBzaXplKHRoaXMubWVkaWNhbF9hbGVydHMpIDw9IDUwMCIsCg5SZWplY3RlZFJlY29yZBIKCgJpZBgBIAEoDBIOCgZyZWFzb24YAiABKAkiTQoMUHVzaFJlc3BvbnNlEhAKCGFjY2VwdGVkGAEgASgNEisKCHJlamVjdGVkGAIgAygLMhkuZGVudGFsLnYxLlJlamVjdGVkUmVjb3JkIi4KC1B1bGxSZXF1ZXN0Eh8KDnNpbmNlX3JldmlzaW9uGAEgASgDQge6SAQiAigAIrkBCgxQdWxsUmVzcG9uc2USJAoIcGF0aWVudHMYASADKAsyEi5kZW50YWwudjEuUGF0aWVudBIoCgp0cmVhdG1lbnRzGAIgAygLMhQuZGVudGFsLnYxLlRyZWF0bWVudBIQCghyZXZpc2lvbhgDIAEoAxIQCghoYXNfbW9yZRgEIAEoCBI1Cg5tZWRpY2FsX2FsZXJ0cxgFIAMoCzIdLmRlbnRhbC52MS5NZWRpY2FsQWxlcnRSZWNvcmQygwEKC1N5bmNTZXJ2aWNlEjkKBFB1c2gSFi5kZW50YWwudjEuUHVzaFJlcXVlc3QaFy5kZW50YWwudjEuUHVzaFJlc3BvbnNlIgASOQoEUHVsbBIWLmRlbnRhbC52MS5QdWxsUmVxdWVzdBoXLmRlbnRhbC52MS5QdWxsUmVzcG9uc2UiAGIGcHJvdG8z", [file_buf_validate_validate, file_dental_v1_patient]);
 
 /**
  * @generated from message dental.v1.PushRequest
  */
 export type PushRequest = Message<"dental.v1.PushRequest"> & {
   /**
-   * Patients come first: a treatment may refer to a patient in the same request.
-   * At most 500 records in all.
+   * Patients come first: a treatment or a medical alert may refer to a patient in
+   * the same request. At most 500 records in all.
    *
    * @generated from field: repeated dental.v1.Patient patients = 1;
    */
@@ -31,6 +31,14 @@ export type PushRequest = Message<"dental.v1.PushRequest"> & {
    * @generated from field: repeated dental.v1.Treatment treatments = 2;
    */
   treatments: Treatment[];
+
+  /**
+   * New versions of medical alerts. A version the server already has is accepted
+   * and left as it is: versions never change.
+   *
+   * @generated from field: repeated dental.v1.MedicalAlert medical_alerts = 3;
+   */
+  medicalAlerts: MedicalAlert[];
 };
 
 /**
@@ -48,7 +56,7 @@ export const PushRequestSchema: GenMessage<PushRequest> = /*@__PURE__*/
  */
 export type RejectedRecord = Message<"dental.v1.RejectedRecord"> & {
   /**
-   * Patient.id or Treatment.id.
+   * Patient.id, Treatment.id or MedicalAlert.id.
    *
    * @generated from field: bytes id = 1;
    */
@@ -57,9 +65,11 @@ export type RejectedRecord = Message<"dental.v1.RejectedRecord"> & {
   /**
    * Why, as a stable code:
    * - "invalid_patient_id": Patient.id does not match its identity;
-   * - "unknown_patient": the treatment's patient is not on the server;
+   * - "unknown_patient": the treatment's or medical alert's patient is not on the server;
    * - "unknown_user": Treatment.performed_by is not an account;
-   * - "other_clinic": the treatment id belongs to another clinic's treatment.
+   * - "other_clinic": the treatment id belongs to another clinic's treatment;
+   * - "entry_mismatch": MedicalAlert.entry_id is an alert of another patient, or
+   *   MedicalAlert.id is already a version of another alert.
    *
    * @generated from field: string reason = 2;
    */
@@ -143,6 +153,14 @@ export type PullResponse = Message<"dental.v1.PullResponse"> & {
    * @generated from field: bool has_more = 4;
    */
   hasMore: boolean;
+
+  /**
+   * New medical alert versions of the clinic's patients. A clinic that just got a
+   * patient receives every version of the patient's alerts.
+   *
+   * @generated from field: repeated dental.v1.MedicalAlertRecord medical_alerts = 5;
+   */
+  medicalAlerts: MedicalAlertRecord[];
 };
 
 /**
@@ -162,6 +180,8 @@ export const PullResponseSchema: GenMessage<PullResponse> = /*@__PURE__*/
  *   the patients it has sent itself, or that have one of its treatments.
  * - Treatments belong to the clinic that recorded them; only that clinic's
  *   installations receive or change them.
+ * - Medical alerts (MedicalAlert) go with their patient: every clinic that gets
+ *   the patient gets every version of the patient's alerts. Versions never change.
  * - The latest change wins (by `updated_at`), record by record.
  * - Financial data is never synced: these messages have no field for it.
  *

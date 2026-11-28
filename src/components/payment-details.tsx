@@ -63,8 +63,8 @@ export function PaymentDetails({ review }: { review: PaymentReview }) {
               <>
                 {account.bankName} · {account.holderName}
                 {destination?.map((number) => (
-                  <span key={number} dir="ltr" className="block font-mono text-xs font-normal text-muted-foreground">
-                    {number}
+                  <span key={number} className="block font-mono text-xs font-normal text-muted-foreground">
+                    <span dir="ltr">{number}</span>
                   </span>
                 ))}
               </>

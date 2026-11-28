@@ -1,4 +1,4 @@
-import { getRouteApi } from "@tanstack/react-router";
+import { getRouteApi, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { adminClient } from "@/api/client";
 import type { PatientListItem } from "@/gen/dental/v1/admin_pb";
@@ -11,6 +11,7 @@ import { uuidToString } from "@/lib/uuid";
 import { ListEmpty, ListFilters, ListPage, ListResults } from "@/components/list-page";
 import { ListPagination } from "@/components/list-pagination";
 import { ListSearch } from "@/components/list-search";
+import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 const patientsRoute = getRouteApi("/app/patients");
@@ -41,7 +42,7 @@ export async function loadPatients(search: PatientsSearch): Promise<PatientsData
   return { query, page, patients: response.patients, total: response.totalCount };
 }
 
-const GENDER_KEYS = {
+export const GENDER_KEYS = {
   [Gender.MALE]: "patients.gender.male",
   [Gender.FEMALE]: "patients.gender.female",
 } as const;
@@ -79,6 +80,7 @@ export function PatientsPage() {
                 <TableHead>{t("patients.columns.gender")}</TableHead>
                 <TableHead>{t("patients.columns.clinics")}</TableHead>
                 <TableHead>{t("patients.columns.treatments")}</TableHead>
+                <TableHead>{t("patients.columns.medicalAlerts")}</TableHead>
                 <TableHead>{t("patients.columns.createdAt")}</TableHead>
               </TableRow>
             </TableHeader>
@@ -87,8 +89,15 @@ export function PatientsPage() {
                 const age = ageInYears(patient.birthDate, today);
                 return (
                   <TableRow key={uuidToString(patient.id)}>
-                    <TableCell className="font-medium">
-                      {patient.firstName} {patient.lastName}
+                    <TableCell>
+                      {/* Their medical alerts and every change to them. */}
+                      <Link
+                        to="/patients/$patientId"
+                        params={{ patientId: uuidToString(patient.id) }}
+                        className="font-medium underline-offset-4 hover:underline"
+                      >
+                        {patient.firstName} {patient.lastName}
+                      </Link>
                     </TableCell>
                     <TableCell>
                       <span dir="ltr">{fromPersonIdentity(patient.identity) ?? t("common.empty")}</span>
@@ -108,6 +117,19 @@ export function PatientsPage() {
                     </TableCell>
                     <TableCell>{format.number(patient.clinicCount)}</TableCell>
                     <TableCell>{format.number(patient.treatmentCount)}</TableCell>
+                    <TableCell
+                      title={
+                        patient.medicalAlertsUpdatedAt
+                          ? t("patients.updatedAt", { time: format.dateTime(patient.medicalAlertsUpdatedAt) })
+                          : undefined
+                      }
+                    >
+                      {patient.medicalAlertCount > 0 ? (
+                        <Badge variant="secondary">{format.number(patient.medicalAlertCount)}</Badge>
+                      ) : (
+                        <span className="text-muted-foreground">{format.number(0)}</span>
+                      )}
+                    </TableCell>
                     <TableCell title={t("patients.updatedAt", { time: format.dateTime(patient.updatedAt) })}>
                       {format.date(patient.createdAt)}
                     </TableCell>
