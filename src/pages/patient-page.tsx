@@ -1,5 +1,6 @@
 import { getRouteApi, useCanGoBack, useRouter } from "@tanstack/react-router";
-import { ArrowLeftIcon, SearchXIcon } from "lucide-react";
+import { cn } from "cn";
+import { ArrowLeftIcon, SearchXIcon, ShieldAlertIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { adminClient } from "@/api/client";
 import { hasReason } from "@/api/errors";
@@ -8,6 +9,7 @@ import { Gender } from "@/gen/dental/v1/patient_pb";
 import { ageInYears, parseBirthDate } from "@/lib/birth-date";
 import { useFormat } from "@/lib/format";
 import { fromPersonIdentity } from "@/lib/identity";
+import { hasCriticalAlert } from "@/lib/medical-alerts";
 import { uuidFromString } from "@/lib/uuid";
 import { Detail } from "@/components/detail";
 import { ListPage } from "@/components/list-page";
@@ -63,6 +65,7 @@ export function PatientPage() {
   const { patient } = data;
   const code = fromPersonIdentity(patient.identity);
   const age = ageInYears(patient.birthDate, new Date());
+  const critical = hasCriticalAlert(data.medicalAlerts);
   return (
     <ListPage>
       <Card>
@@ -102,9 +105,12 @@ export function PatientPage() {
         </CardContent>
       </Card>
 
-      <Card>
+      <Card className={cn(critical && "ring-destructive/50")}>
         <CardHeader>
-          <CardTitle>{t("patient.alerts.title")}</CardTitle>
+          <CardTitle className="flex items-center gap-2">
+            <ShieldAlertIcon className={cn("size-5", critical ? "text-destructive" : "text-muted-foreground")} />
+            {t("patient.alerts.title")}
+          </CardTitle>
           <CardDescription>{t("patient.alerts.description")}</CardDescription>
         </CardHeader>
         <CardContent>
