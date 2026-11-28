@@ -53,8 +53,8 @@ const SEVERITY_STYLES = {
   [MedicalAlertSeverity.INFO]: {
     key: "patient.alerts.severity.info",
     badge: "secondary",
-    badgeClass: undefined,
-    edge: "border-s-border",
+    badgeClass: "bg-sky-100 text-sky-900 dark:bg-sky-950/60 dark:text-sky-200",
+    edge: "border-s-sky-500",
   },
 } as const;
 
