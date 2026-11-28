@@ -594,6 +594,7 @@
     "paymentAccountNotFound": "This payment account no longer exists.",
     "usernameTaken": "This username is already taken.",
     "weakPassword": "The new password is too weak.",
-    "passwordUnchanged": "The new password must be different from the current one."
+    "passwordUnchanged": "The new password must be different from the current one.",
+    "tooManyAttempts": "Too many wrong passwords. Please try again in 15 minutes."
   }
 }

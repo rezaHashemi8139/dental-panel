@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file dental/v1/crypto.proto.
  */
 export const file_dental_v1_crypto: GenFile = /*@__PURE__*/
-  fileDesc("ChZkZW50YWwvdjEvY3J5cHRvLnByb3RvEglkZW50YWwudjEiSQoJU2VhbGVkQm94EhkKEXNlcnZlcl9wdWJsaWNfa2V5GAEgASgMEg0KBW5vbmNlGAIgASgMEhIKCmNpcGhlcnRleHQYAyABKAwiTgoMRGF0YWJhc2VLZXlzEhcKD2N1cnJlbnRfdmVyc2lvbhgBIAEoDRITCgtjdXJyZW50X2tleRgCIAEoDBIQCghuZXh0X2tleRgDIAEoDCLOAQoMT2ZmbGluZUdyYW50EhcKD2luc3RhbGxhdGlvbl9pZBgBIAEoDBIPCgd1c2VyX2lkGAIgASgMEhAKCHVzZXJuYW1lGAMgASgJEhEKCWZ1bGxfbmFtZRgEIAEoCRIQCghpc19hZG1pbhgFIAEoCBItCglpc3N1ZWRfYXQYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi4KCmV4cGlyZXNfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIjYKElNpZ25lZE9mZmxpbmVHcmFudBINCgVncmFudBgBIAEoDBIRCglzaWduYXR1cmUYAiABKAxiBnByb3RvMw", [file_google_protobuf_timestamp]);
+  fileDesc("ChZkZW50YWwvdjEvY3J5cHRvLnByb3RvEglkZW50YWwudjEiXAoJU2VhbGVkQm94EhkKEXNlcnZlcl9wdWJsaWNfa2V5GAEgASgMEg0KBW5vbmNlGAIgASgMEhIKCmNpcGhlcnRleHQYAyABKAwSEQoJc2lnbmF0dXJlGAQgASgMIk4KDERhdGFiYXNlS2V5cxIXCg9jdXJyZW50X3ZlcnNpb24YASABKA0SEwoLY3VycmVudF9rZXkYAiABKAwSEAoIbmV4dF9rZXkYAyABKAwizgEKDE9mZmxpbmVHcmFudBIXCg9pbnN0YWxsYXRpb25faWQYASABKAwSDwoHdXNlcl9pZBgCIAEoDBIQCgh1c2VybmFtZRgDIAEoCRIRCglmdWxsX25hbWUYBCABKAkSEAoIaXNfYWRtaW4YBSABKAgSLQoJaXNzdWVkX2F0GAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIuCgpleHBpcmVzX2F0GAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCI2ChJTaWduZWRPZmZsaW5lR3JhbnQSDQoFZ3JhbnQYASABKAwSEQoJc2lnbmF0dXJlGAIgASgMYgZwcm90bzM", [file_google_protobuf_timestamp]);
 
 /**
  * Data encrypted to a one-time X25519 key of the client, on top of TLS.
@@ -24,6 +24,18 @@ export const file_dental_v1_crypto: GenFile = /*@__PURE__*/
  *                         info = "dental/sealed-box/v1"), 32 bytes
  *   plain   = XChaCha20-Poly1305-Open(key, nonce, ciphertext, aad)
  * The AAD is the installation id (16 raw UUID bytes).
+ *
+ * A box from the server is also signed, so it cannot be swapped on the way even if
+ * TLS is broken (an intercepting proxy, a plain http:// address): someone in the
+ * middle could otherwise replace the client's one-time public key with their own,
+ * read the box and seal it again to the client. The signature is Ed25519, with the
+ * same server key as SignedOfflineGrant, over
+ *   "dental/sealed-box-signature/v1" || aad || client_public || server_public_key
+ *     || nonce || ciphertext
+ * (fixed-length parts, then the ciphertext last). The client verifies it against the
+ * public key built into the app and its own one-time public key BEFORE opening the
+ * box, and refuses a box without a valid signature. Boxes the app seals locally
+ * (the offline vault) are not signed.
  *
  * @generated from message dental.v1.SealedBox
  */
@@ -48,6 +60,13 @@ export type SealedBox = Message<"dental.v1.SealedBox"> & {
    * @generated from field: bytes ciphertext = 3;
    */
   ciphertext: Uint8Array;
+
+  /**
+   * Ed25519 signature (64 bytes) of the server, as described above.
+   *
+   * @generated from field: bytes signature = 4;
+   */
+  signature: Uint8Array;
 };
 
 /**

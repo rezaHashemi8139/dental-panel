@@ -27,6 +27,9 @@ const REASONS: Record<string, ParseKeys> = {
   username_taken: "errors.usernameTaken",
   weak_password: "errors.weakPassword",
   password_unchanged: "errors.passwordUnchanged",
+  // RESOURCE_EXHAUSTED from Login and ChangePassword: too many wrong passwords for the
+  // account or from this address in the last 15 minutes. Not a session problem.
+  too_many_attempts: "errors.tooManyAttempts",
   // The server is up but its database is not ready yet.
   unavailable: "errors.serverUnavailable",
 };

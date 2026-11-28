@@ -500,6 +500,15 @@ export const UpdateProfileResponseSchema: GenMessage<UpdateProfileResponse> = /*
  * Calls marked "needs session" must send the session token from Login as
  * the header `Authorization: Bearer <token>`.
  *
+ * Password guessing is limited. Every call that checks a password (Login,
+ * ChangePassword, InstallationService.Register with an existing owner,
+ * InstallationService.ListMyClinics, and AdminService's Login and ChangePassword) fails
+ * with RESOURCE_EXHAUSTED "too_many_attempts", without checking the password, after
+ * 10 wrong passwords for the account, or 50 wrong passwords or installation secrets
+ * from the caller's address, within 15 minutes (counted from the first of them). It
+ * works again once those 15 minutes have passed. A correct password clears the
+ * account's count. Administrators are counted apart from users.
+ *
  * @generated from service dental.v1.AuthService
  */
 export const AuthService: GenService<{
@@ -526,6 +535,7 @@ export const AuthService: GenService<{
    * force that covers this clinic and this installation.
    *
    * Fails with:
+   * - RESOURCE_EXHAUSTED "too_many_attempts" (see above);
    * - UNAUTHENTICATED "invalid_installation" / "invalid_credentials";
    * - PERMISSION_DENIED "installation_revoked" / "user_disabled" / "not_a_member";
    * - FAILED_PRECONDITION "no_clinic": the installation was registered before clinics
@@ -552,9 +562,9 @@ export const AuthService: GenService<{
    * account with a temporary password can set its own before the first login.
    * Ends every session of the account.
    *
-   * Fails with "weak_password", UNAUTHENTICATED "invalid_credentials",
-   * PERMISSION_DENIED "user_disabled" or INVALID_ARGUMENT "password_unchanged"
-   * (the new password equals the current one).
+   * Fails with "weak_password", RESOURCE_EXHAUSTED "too_many_attempts" (see above),
+   * UNAUTHENTICATED "invalid_credentials", PERMISSION_DENIED "user_disabled" or
+   * INVALID_ARGUMENT "password_unchanged" (the new password equals the current one).
    *
    * @generated from rpc dental.v1.AuthService.ChangePassword
    */

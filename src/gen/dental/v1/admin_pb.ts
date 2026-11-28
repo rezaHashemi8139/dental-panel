@@ -2080,7 +2080,9 @@ export const SubscriptionStatusSchema: GenEnum<SubscriptionStatus> = /*@__PURE__
  */
 export const AdminService: GenService<{
   /**
-   * Fails with UNAUTHENTICATED "invalid_credentials" or PERMISSION_DENIED "user_disabled".
+   * Fails with RESOURCE_EXHAUSTED "too_many_attempts" (too many wrong passwords for the
+   * administrator or from this address; see AuthService), UNAUTHENTICATED
+   * "invalid_credentials" or PERMISSION_DENIED "user_disabled".
    *
    * @generated from rpc dental.v1.AdminService.Login
    */
@@ -2114,7 +2116,8 @@ export const AdminService: GenService<{
    * Changes the logged-in administrator's own password, proven with the current one.
    * Ends every other session of the administrator; this one keeps working.
    *
-   * Fails with "weak_password", PERMISSION_DENIED "invalid_credentials" (the current
+   * Fails with "weak_password", RESOURCE_EXHAUSTED "too_many_attempts" (as Login),
+   * PERMISSION_DENIED "invalid_credentials" (the current
    * password is wrong; not UNAUTHENTICATED, as the session itself is fine) or
    * INVALID_ARGUMENT "password_unchanged" (the new password equals the current one).
    *

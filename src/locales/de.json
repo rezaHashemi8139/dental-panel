@@ -594,6 +594,7 @@
     "paymentAccountNotFound": "Dieses Zahlungskonto existiert nicht mehr.",
     "usernameTaken": "Dieser Benutzername ist bereits vergeben.",
     "weakPassword": "Das neue Passwort ist zu schwach.",
-    "passwordUnchanged": "Das neue Passwort muss sich vom aktuellen unterscheiden."
+    "passwordUnchanged": "Das neue Passwort muss sich vom aktuellen unterscheiden.",
+    "tooManyAttempts": "Zu viele falsche Passwörter. Bitte versuchen Sie es in 15 Minuten erneut."
   }
 }

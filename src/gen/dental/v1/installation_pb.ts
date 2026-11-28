@@ -709,6 +709,8 @@ export const InstallationService: GenService<{
    * - ALREADY_EXISTS "license_number_taken": another clinic has this license number;
    * - ALREADY_EXISTS "username_taken" / "identity_taken": a new owner's username
    *   or identification code belongs to another account;
+   * - RESOURCE_EXHAUSTED "too_many_attempts": too many wrong passwords for an existing
+   *   owner's account or from this address (see AuthService);
    * - UNAUTHENTICATED "invalid_credentials": an existing owner's username or password is wrong;
    * - PERMISSION_DENIED "user_disabled": an existing owner's account is disabled;
    * - FAILED_PRECONDITION "password_change_required": an existing owner has a temporary
@@ -734,8 +736,9 @@ export const InstallationService: GenService<{
    * with existing_clinic and existing_owner) or adds another one. No login needed:
    * the account is proven with its password, like ExistingOwner.
    *
-   * Fails with UNAUTHENTICATED "invalid_credentials", PERMISSION_DENIED "user_disabled",
-   * FAILED_PRECONDITION "password_change_required" or INVALID_ARGUMENT "invalid_argument".
+   * Fails with RESOURCE_EXHAUSTED "too_many_attempts" (see AuthService), UNAUTHENTICATED
+   * "invalid_credentials", PERMISSION_DENIED "user_disabled", FAILED_PRECONDITION
+   * "password_change_required" or INVALID_ARGUMENT "invalid_argument".
    *
    * @generated from rpc dental.v1.InstallationService.ListMyClinics
    */
