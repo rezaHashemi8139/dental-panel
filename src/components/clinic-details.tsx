@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { durationMs } from "@bufbuild/protobuf/wkt";
+import { Link } from "@tanstack/react-router";
 import { cn } from "cn";
 import { ExternalLinkIcon, InfoIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { ClinicDetail, InstallationDetail } from "@/gen/dental/v1/admin_pb";
+import type { ClinicDetail, ClinicMemberDetail, InstallationDetail } from "@/gen/dental/v1/admin_pb";
 import type { GeoLocation } from "@/gen/dental/v1/installation_pb";
+import { parseBirthDate } from "@/lib/birth-date";
 import { useFormat } from "@/lib/format";
+import { fromPersonIdentity } from "@/lib/identity";
 import { toHex, uuidToString } from "@/lib/uuid";
 import { Detail } from "@/components/detail";
 import { Badge } from "@/components/ui/badge";
@@ -238,6 +241,85 @@ function DeviceDialog({
         </dl>
       </DialogContent>
     </Dialog>
+  );
+}
+
+/**
+ * Every member account of a clinic, in the server's order (the owner first, then
+ * the others as they were added). The name opens the account's subscriptions page.
+ */
+export function MembersTable({ members }: { members: readonly ClinicMemberDetail[] }) {
+  const { t } = useTranslation();
+  const format = useFormat();
+  const empty = t("common.empty");
+
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>{t("users.columns.name")}</TableHead>
+          <TableHead>{t("clinic.members.role")}</TableHead>
+          <TableHead>{t("users.columns.identityCode")}</TableHead>
+          <TableHead>{t("users.columns.phone")}</TableHead>
+          <TableHead>{t("users.columns.email")}</TableHead>
+          <TableHead>{t("clinic.members.birthDate")}</TableHead>
+          <TableHead>{t("clinic.members.addedAt")}</TableHead>
+          <TableHead>{t("users.columns.lastLogin")}</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {members.map((member) => {
+          const { user } = member;
+          if (!user) return null;
+          const code = fromPersonIdentity(member.identity);
+          return (
+            <TableRow key={uuidToString(user.id)} className={member.disabled ? "text-muted-foreground" : undefined}>
+              <TableCell>
+                {code ? (
+                  <Link to="/subscriptions" search={{ code }} className="font-medium underline-offset-4 hover:underline">
+                    {user.fullName || code}
+                  </Link>
+                ) : (
+                  <span className="font-medium">{user.fullName}</span>
+                )}
+                <span dir="ltr" className="block text-xs text-muted-foreground">
+                  {user.username}
+                </span>
+              </TableCell>
+              <TableCell>
+                <span className="flex flex-wrap items-center gap-1">
+                  {member.isOwner ? (
+                    <Badge>{t("clinic.members.owner")}</Badge>
+                  ) : member.isAdmin ? (
+                    <Badge variant="secondary">{t("clinic.members.admin")}</Badge>
+                  ) : (
+                    <Badge variant="outline">{t("clinic.members.staff")}</Badge>
+                  )}
+                  {member.disabled && <Badge variant="destructive">{t("users.disabled")}</Badge>}
+                  {member.mustChangePassword && (
+                    <Badge variant="outline">{t("clinic.members.temporaryPassword")}</Badge>
+                  )}
+                </span>
+              </TableCell>
+              <TableCell>
+                <span dir="ltr">{code ?? empty}</span>
+              </TableCell>
+              <TableCell>
+                <span dir="ltr">{member.phone || empty}</span>
+              </TableCell>
+              <TableCell>
+                <span dir="ltr">{member.email || empty}</span>
+              </TableCell>
+              <TableCell>{member.birthDate ? format.date(parseBirthDate(member.birthDate)) : empty}</TableCell>
+              <TableCell>{member.addedAt ? format.date(member.addedAt) : empty}</TableCell>
+              <TableCell>
+                {member.lastLoginAt ? format.dateTime(member.lastLoginAt) : t("users.neverLoggedIn")}
+              </TableCell>
+            </TableRow>
+          );
+        })}
+      </TableBody>
+    </Table>
   );
 }
 

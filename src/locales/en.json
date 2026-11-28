@@ -320,6 +320,18 @@
       "limits": "Limits in force",
       "noSubscription": "The owner has no subscription in force: nobody can log in on this clinic's devices."
     },
+    "members": {
+      "title": "Staff",
+      "description": "Every account that is a member of this clinic, the owner first, then the others in the order they were added. Last login counts only this clinic's devices.",
+      "empty": "This clinic has no members.",
+      "role": "Role",
+      "birthDate": "Birth date",
+      "addedAt": "Added",
+      "owner": "Owner",
+      "admin": "Admin",
+      "staff": "Staff",
+      "temporaryPassword": "Temporary password"
+    },
     "devices": {
       "title": "Devices",
       "description": "Every device of this clinic, active ones first. The device limit is the one of the subscription in force, as checked at login.",

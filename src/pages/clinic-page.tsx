@@ -7,7 +7,7 @@ import type { GetClinicResponse } from "@/gen/dental/v1/admin_pb";
 import { useFormat } from "@/lib/format";
 import { fromPersonIdentity } from "@/lib/identity";
 import { uuidFromString } from "@/lib/uuid";
-import { ClinicFacts, DevicesTable } from "@/components/clinic-details";
+import { ClinicFacts, DevicesTable, MembersTable } from "@/components/clinic-details";
 import { Detail } from "@/components/detail";
 import { ListEmpty, ListPage } from "@/components/list-page";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -78,6 +78,20 @@ export function ClinicPage() {
       </Card>
 
       <OwnerCard data={data} />
+
+      <Card>
+        <CardHeader>
+          <CardTitle>{t("clinic.members.title")}</CardTitle>
+          <CardDescription>{t("clinic.members.description")}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          {data.members.length === 0 ? (
+            <ListEmpty>{t("clinic.members.empty")}</ListEmpty>
+          ) : (
+            <MembersTable members={data.members} />
+          )}
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader>

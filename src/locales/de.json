@@ -320,6 +320,18 @@
       "limits": "Geltende Limits",
       "noSubscription": "Der Inhaber hat kein laufendes Abonnement: Auf den Geräten dieser Praxis kann sich niemand anmelden."
     },
+    "members": {
+      "title": "Personal",
+      "description": "Alle Konten, die Mitglied dieser Praxis sind: zuerst der Inhaber, dann die anderen in der Reihenfolge, in der sie hinzugefügt wurden. Die letzte Anmeldung zählt nur Geräte dieser Praxis.",
+      "empty": "Diese Praxis hat keine Mitglieder.",
+      "role": "Rolle",
+      "birthDate": "Geburtsdatum",
+      "addedAt": "Hinzugefügt",
+      "owner": "Inhaber",
+      "admin": "Administrator",
+      "staff": "Mitarbeiter",
+      "temporaryPassword": "Vorläufiges Passwort"
+    },
     "devices": {
       "title": "Geräte",
       "description": "Alle Geräte dieser Praxis, aktive zuerst. Das Gerätelimit ist das des laufenden Abonnements, wie bei der Anmeldung geprüft.",
