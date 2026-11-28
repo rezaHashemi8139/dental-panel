@@ -519,6 +519,18 @@
       "confirmLabel": "To confirm, type the username: {{username}}",
       "submit": "Delete for good",
       "working": "Deleting..."
+    },
+    "resetPassword": {
+      "button": "Reset password",
+      "title": "Reset password",
+      "description": "{{name}} gets this temporary password. Their sessions end, and at the next login they have to choose a new password.",
+      "disabledWarning": "This account is disabled. It can log in only after it is enabled again.",
+      "password": "Temporary password",
+      "generate": "Generate",
+      "submit": "Reset password",
+      "working": "Resetting...",
+      "done": "The password of {{name}} has been reset. Give them these details; this password is not shown again.",
+      "close": "Done"
     }
   },
   "patients": {

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { getRouteApi, Link, useRouter } from "@tanstack/react-router";
-import { Trash2Icon } from "lucide-react";
+import { KeyRoundIcon, Trash2Icon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { adminClient } from "@/api/client";
 import type { UserListItem } from "@/gen/dental/v1/admin_pb";
@@ -13,6 +13,7 @@ import { DeleteUserDialog } from "@/components/delete-user-dialog";
 import { ListEmpty, ListFilters, ListPage, ListResults } from "@/components/list-page";
 import { ListPagination } from "@/components/list-pagination";
 import { ListSearch } from "@/components/list-search";
+import { ResetPasswordDialog } from "@/components/reset-password-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -51,6 +52,7 @@ export function UsersPage() {
   const router = useRouter();
   const { query, page, users, total } = usersRoute.useLoaderData();
   const [deleting, setDeleting] = useState<UserListItem | null>(null);
+  const [resetting, setResetting] = useState<UserListItem | null>(null);
   const today = new Date();
 
   return (
@@ -149,16 +151,27 @@ export function UsersPage() {
                       {item.lastLoginAt ? format.dateTime(item.lastLoginAt) : t("users.neverLoggedIn")}
                     </TableCell>
                     <TableCell>{format.date(item.createdAt)}</TableCell>
-                    <TableCell className="text-end">
-                      <Button
-                        variant="destructive"
-                        size="icon-sm"
-                        title={t("users.delete.button")}
-                        aria-label={t("users.delete.button")}
-                        onClick={() => setDeleting(item)}
-                      >
-                        <Trash2Icon />
-                      </Button>
+                    <TableCell>
+                      <div className="flex justify-end gap-1">
+                        <Button
+                          variant="outline"
+                          size="icon-sm"
+                          title={t("users.resetPassword.button")}
+                          aria-label={t("users.resetPassword.button")}
+                          onClick={() => setResetting(item)}
+                        >
+                          <KeyRoundIcon />
+                        </Button>
+                        <Button
+                          variant="destructive"
+                          size="icon-sm"
+                          title={t("users.delete.button")}
+                          aria-label={t("users.delete.button")}
+                          onClick={() => setDeleting(item)}
+                        >
+                          <Trash2Icon />
+                        </Button>
+                      </div>
                     </TableCell>
                   </TableRow>
                 );
@@ -174,6 +187,14 @@ export function UsersPage() {
           ownedClinicCount={deleting.ownedClinicCount}
           onDeleted={() => router.invalidate({ sync: true })}
           onOpenChange={(open) => !open && setDeleting(null)}
+        />
+      )}
+
+      {resetting?.user && (
+        <ResetPasswordDialog
+          user={resetting.user}
+          disabled={resetting.disabled}
+          onOpenChange={(open) => !open && setResetting(null)}
         />
       )}
     </ListPage>

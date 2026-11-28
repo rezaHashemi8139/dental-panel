@@ -53,6 +53,14 @@ export const changePasswordSchema = z
   });
 export type ChangePasswordValues = z.infer<typeof changePasswordSchema>;
 
+// --- Users (src/components/reset-password-dialog.tsx) ------------------------
+
+/** Same rules as the server (ResetUserPasswordRequest in admin.proto). */
+export const resetPasswordSchema = z.object({
+  temporaryPassword: strongPassword,
+});
+export type ResetPasswordValues = z.infer<typeof resetPasswordSchema>;
+
 // --- Plans (src/components/plan-dialog.tsx) ---------------------------------
 
 /** A whole number typed as text, from `min` to `max`. Same limits as the server (admin.proto). */

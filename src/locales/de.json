@@ -519,6 +519,18 @@
       "confirmLabel": "Geben Sie zur Bestätigung den Benutzernamen ein: {{username}}",
       "submit": "Endgültig löschen",
       "working": "Wird gelöscht..."
+    },
+    "resetPassword": {
+      "button": "Passwort zurücksetzen",
+      "title": "Passwort zurücksetzen",
+      "description": "{{name}} erhält dieses vorläufige Passwort. Die Sitzungen werden beendet, und bei der nächsten Anmeldung muss ein neues Passwort gewählt werden.",
+      "disabledWarning": "Dieses Konto ist deaktiviert. Eine Anmeldung ist erst möglich, wenn es wieder aktiviert wird.",
+      "password": "Vorläufiges Passwort",
+      "generate": "Erzeugen",
+      "submit": "Passwort zurücksetzen",
+      "working": "Wird zurückgesetzt...",
+      "done": "Das Passwort von {{name}} wurde zurückgesetzt. Geben Sie diese Daten weiter; das Passwort wird nicht noch einmal angezeigt.",
+      "close": "Fertig"
     }
   },
   "patients": {
