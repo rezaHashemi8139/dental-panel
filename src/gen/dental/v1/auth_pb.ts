@@ -178,6 +178,8 @@ export type LoginResponse = Message<"dental.v1.LoginResponse"> & {
   sessionToken: string;
 
   /**
+   * Never later than the expiry of offline_grant, when there is one.
+   *
    * @generated from field: google.protobuf.Timestamp session_expires_at = 2;
    */
   sessionExpiresAt?: Timestamp | undefined;
@@ -210,6 +212,8 @@ export type LoginResponse = Message<"dental.v1.LoginResponse"> & {
 
   /**
    * Lets this user log in on this installation without the server until it expires.
+   * The database keys are valid only until then: once it expires the app logs the
+   * user out and closes the database, online or offline, until a new online login.
    *
    * @generated from field: dental.v1.SignedOfflineGrant offline_grant = 7;
    */

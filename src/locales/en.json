@@ -18,7 +18,8 @@
     "subscriptions": "Subscriptions",
     "payments": "Payments",
     "paymentAccounts": "Payment accounts",
-    "patients": "Patients"
+    "patients": "Patients",
+    "settings": "Settings"
   },
   "theme": {
     "label": "Theme",
@@ -89,6 +90,8 @@
     "rials": "{{amount}} rials",
     "days_one": "{{days}} day",
     "days_other": "{{days}} days",
+    "hours_one": "{{hours}} hour",
+    "hours_other": "{{hours}} hours",
     "clinics_one": "{{clinics}} clinic",
     "clinics_other": "{{clinics}} clinics",
     "devicesPerClinic_one": "{{devices}} device per clinic",
@@ -340,7 +343,8 @@
         "computer": "Computer",
         "status": "Status",
         "appVersion": "App version",
-        "lastSeen": "Last seen"
+        "lastSeen": "Last seen",
+        "offlineAccess": "Offline access"
       },
       "details": "Full specs",
       "machine": "Machine {{id}}",
@@ -632,6 +636,46 @@
       "unknownUser": "Unknown account"
     }
   },
+  "settings": {
+    "title": "Settings",
+    "description": "Settings that apply to the whole server.",
+    "offlineAccess": {
+      "title": "Offline access",
+      "description": "How long a login on the desktop app keeps working, online or offline. When it ends, the app logs the user out.",
+      "value": "Duration",
+      "updatedAt": "Last changed",
+      "edit": "Change",
+      "rules": {
+        "nextLogin": "A change applies from each device's next login. Access already given keeps its end.",
+        "subscriptionEnd": "Access never lasts past the end of the clinic owner's subscription.",
+        "perDevice": "A device can have its own value, set in its clinic's device list."
+      }
+    }
+  },
+  "offlineAccess": {
+    "default": "Default",
+    "custom": "Custom",
+    "edit": "Change offline access",
+    "units": {
+      "hours": "Hours",
+      "days": "Days"
+    },
+    "dialog": {
+      "serverTitle": "Offline access for all devices",
+      "deviceTitle": "Offline access of",
+      "description": "Applies from the device's next login; access already given keeps its end. It never lasts past the end of the clinic owner's subscription.",
+      "useDefault": "Use the server-wide value",
+      "useDefaultHint": "Follows the value on the Settings page, and its later changes.",
+      "amount": "Duration",
+      "unit": "Unit",
+      "range": "From 1 hour to 30 days.",
+      "save": "Save",
+      "working": "Saving..."
+    },
+    "validation": {
+      "range": "Enter a whole number from 1 hour to 30 days."
+    }
+  },
   "errors": {
     "invalidCredentials": "Wrong username or password.",
     "userDisabled": "This account has been disabled.",
@@ -653,6 +697,7 @@
     "renewalQueued": "Another subscription was sold after this upgrade was reported, so it cannot be applied now. Reject the payment instead.",
     "paymentAccountNotFound": "This payment account no longer exists.",
     "patientNotFound": "This patient no longer exists.",
+    "installationNotFound": "This device no longer exists.",
     "usernameTaken": "This username is already taken.",
     "weakPassword": "The new password is too weak.",
     "passwordUnchanged": "The new password must be different from the current one.",

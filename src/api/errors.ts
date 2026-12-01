@@ -24,6 +24,8 @@ const REASONS: Record<string, ParseKeys> = {
   renewal_queued: "errors.renewalQueued",
   payment_account_not_found: "errors.paymentAccountNotFound",
   patient_not_found: "errors.patientNotFound",
+  // SetInstallationOfflineAccess: the device was deleted meanwhile.
+  installation_not_found: "errors.installationNotFound",
   // The administrator's own details and password (UpdateProfile, ChangePassword).
   username_taken: "errors.usernameTaken",
   weak_password: "errors.weakPassword",

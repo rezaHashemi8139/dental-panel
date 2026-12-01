@@ -1,6 +1,9 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { timestampDate, type Timestamp } from "@bufbuild/protobuf/wkt";
+import { durationMs, timestampDate, type Duration, type Timestamp } from "@bufbuild/protobuf/wkt";
+
+const HOUR_MS = 60 * 60 * 1000;
+const DAY_MS = 24 * HOUR_MS;
 
 type DateLike = Timestamp | Date | number;
 
@@ -29,6 +32,17 @@ export function useFormat() {
       /** An amount in Iranian rials, as the server keeps them. */
       rials: (value: bigint) => t("common.rials", { amount: number.format(value) }),
       days: (count: number) => t("common.days", { count, days: number.format(count) }),
+      /** A length of time: whole days, or else hours (to one decimal), e.g. "2 days", "36 hours". */
+      duration: (value: Duration | undefined) => {
+        if (value === undefined) return empty;
+        const ms = durationMs(value);
+        if (ms > 0 && ms % DAY_MS === 0) {
+          const count = ms / DAY_MS;
+          return t("common.days", { count, days: number.format(count) });
+        }
+        const count = Math.round((ms / HOUR_MS) * 10) / 10;
+        return t("common.hours", { count, hours: number.format(count) });
+      },
       /** A number of devices (installations), e.g. "2 devices". */
       devices: (count: number) => t("common.devices", { count, devices: number.format(count) }),
       /** A subscription's limits, e.g. "1 clinic, 2 devices per clinic". */

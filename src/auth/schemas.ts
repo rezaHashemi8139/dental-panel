@@ -1,5 +1,11 @@
 import { z } from "zod";
 import type { ParseKeys } from "i18next";
+import {
+  MAX_OFFLINE_ACCESS_SECONDS,
+  MIN_OFFLINE_ACCESS_SECONDS,
+  OFFLINE_ACCESS_UNITS,
+  offlineAccessSeconds,
+} from "@/lib/offline-access";
 import { CARD_NUMBER_PATTERN, IBAN_PATTERN, normalizeCardNumber, normalizeIban } from "@/lib/payment";
 
 /**
@@ -91,6 +97,27 @@ export const planSchema = z.object({
   active: z.boolean(),
 });
 export type PlanValues = z.infer<typeof planSchema>;
+
+// --- Offline access (src/components/offline-access-dialog.tsx) ---------------
+
+/**
+ * A whole number of hours or days, from 1 hour to 30 days like the server. With
+ * `useDefault` (a device following the server-wide value) nothing else is checked.
+ */
+export const offlineAccessSchema = z
+  .object({
+    useDefault: z.boolean(),
+    amount: z.string().trim(),
+    unit: z.enum(OFFLINE_ACCESS_UNITS),
+  })
+  .superRefine((v, ctx) => {
+    if (v.useDefault) return;
+    const seconds = /^[0-9]{1,6}$/.test(v.amount) ? offlineAccessSeconds(Number(v.amount), v.unit) : 0;
+    if (seconds < MIN_OFFLINE_ACCESS_SECONDS || seconds > MAX_OFFLINE_ACCESS_SECONDS) {
+      ctx.addIssue({ code: "custom", path: ["amount"], message: message("offlineAccess.validation.range") });
+    }
+  });
+export type OfflineAccessValues = z.infer<typeof offlineAccessSchema>;
 
 // --- Subscriptions (src/pages/subscriptions-page.tsx) -------------------------
 

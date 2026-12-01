@@ -18,7 +18,8 @@
     "subscriptions": "Abonnements",
     "payments": "Zahlungen",
     "paymentAccounts": "Zahlungskonten",
-    "patients": "Patienten"
+    "patients": "Patienten",
+    "settings": "Einstellungen"
   },
   "theme": {
     "label": "Design",
@@ -89,6 +90,8 @@
     "rials": "{{amount}} Rial",
     "days_one": "{{days}} Tag",
     "days_other": "{{days}} Tage",
+    "hours_one": "{{hours}} Stunde",
+    "hours_other": "{{hours}} Stunden",
     "clinics_one": "{{clinics}} Praxis",
     "clinics_other": "{{clinics}} Praxen",
     "devicesPerClinic_one": "{{devices}} Gerät pro Praxis",
@@ -340,7 +343,8 @@
         "computer": "Computer",
         "status": "Status",
         "appVersion": "App-Version",
-        "lastSeen": "Zuletzt gesehen"
+        "lastSeen": "Zuletzt gesehen",
+        "offlineAccess": "Offline-Zugang"
       },
       "details": "Alle Details",
       "machine": "Rechner {{id}}",
@@ -632,6 +636,46 @@
       "unknownUser": "Unbekanntes Konto"
     }
   },
+  "settings": {
+    "title": "Einstellungen",
+    "description": "Einstellungen, die für den gesamten Server gelten.",
+    "offlineAccess": {
+      "title": "Offline-Zugang",
+      "description": "Wie lange eine Anmeldung in der Desktop-App gilt, online wie offline. Danach meldet die App den Benutzer ab.",
+      "value": "Dauer",
+      "updatedAt": "Zuletzt geändert",
+      "edit": "Ändern",
+      "rules": {
+        "nextLogin": "Eine Änderung gilt ab der nächsten Anmeldung eines Geräts. Bereits erteilter Zugang behält sein Ende.",
+        "subscriptionEnd": "Der Zugang reicht nie über das Ende des Abonnements des Praxisinhabers hinaus.",
+        "perDevice": "Ein Gerät kann einen eigenen Wert haben, der in der Geräteliste seiner Praxis festgelegt wird."
+      }
+    }
+  },
+  "offlineAccess": {
+    "default": "Standard",
+    "custom": "Eigener Wert",
+    "edit": "Offline-Zugang ändern",
+    "units": {
+      "hours": "Stunden",
+      "days": "Tage"
+    },
+    "dialog": {
+      "serverTitle": "Offline-Zugang aller Geräte",
+      "deviceTitle": "Offline-Zugang von",
+      "description": "Gilt ab der nächsten Anmeldung des Geräts; bereits erteilter Zugang behält sein Ende. Er reicht nie über das Ende des Abonnements des Praxisinhabers hinaus.",
+      "useDefault": "Serverweiten Wert verwenden",
+      "useDefaultHint": "Folgt dem Wert auf der Einstellungsseite und dessen späteren Änderungen.",
+      "amount": "Dauer",
+      "unit": "Einheit",
+      "range": "Von 1 Stunde bis 30 Tage.",
+      "save": "Speichern",
+      "working": "Wird gespeichert..."
+    },
+    "validation": {
+      "range": "Geben Sie eine ganze Zahl von 1 Stunde bis 30 Tagen ein."
+    }
+  },
   "errors": {
     "invalidCredentials": "Falscher Benutzername oder falsches Passwort.",
     "userDisabled": "Dieses Konto wurde deaktiviert.",
@@ -653,6 +697,7 @@
     "renewalQueued": "Nach der Meldung dieses Upgrades wurde ein weiteres Abonnement verkauft, daher kann es nicht mehr angewendet werden. Lehnen Sie die Zahlung stattdessen ab.",
     "paymentAccountNotFound": "Dieses Zahlungskonto existiert nicht mehr.",
     "patientNotFound": "Dieser Patient existiert nicht mehr.",
+    "installationNotFound": "Dieses Gerät existiert nicht mehr.",
     "usernameTaken": "Dieser Benutzername ist bereits vergeben.",
     "weakPassword": "Das neue Passwort ist zu schwach.",
     "passwordUnchanged": "Das neue Passwort muss sich vom aktuellen unterscheiden.",

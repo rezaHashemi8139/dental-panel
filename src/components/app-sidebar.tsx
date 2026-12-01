@@ -6,6 +6,7 @@ import {
   LandmarkIcon,
   PackageIcon,
   ReceiptTextIcon,
+  SettingsIcon,
   UsersIcon,
   type LucideIcon,
 } from "lucide-react";
@@ -28,6 +29,7 @@ export function AppSidebar() {
         <SidebarLink to="/payments" icon={BanknoteIcon} label={t("nav.payments")} />
         <SidebarLink to="/payment-accounts" icon={LandmarkIcon} label={t("nav.paymentAccounts")} />
         <SidebarLink to="/patients" icon={UsersIcon} label={t("nav.patients")} />
+        <SidebarLink to="/settings" icon={SettingsIcon} label={t("nav.settings")} />
       </nav>
     </aside>
   );

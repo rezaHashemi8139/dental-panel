@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { durationMs } from "@bufbuild/protobuf/wkt";
 import { Link } from "@tanstack/react-router";
 import { cn } from "cn";
-import { ExternalLinkIcon, InfoIcon } from "lucide-react";
+import { ExternalLinkIcon, InfoIcon, PencilIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { ClinicDetail, ClinicMemberDetail, InstallationDetail } from "@/gen/dental/v1/admin_pb";
 import type { GeoLocation } from "@/gen/dental/v1/installation_pb";
@@ -11,12 +10,12 @@ import { useFormat } from "@/lib/format";
 import { fromPersonIdentity } from "@/lib/identity";
 import { toHex, uuidToString } from "@/lib/uuid";
 import { Detail } from "@/components/detail";
+import { OfflineAccessDialog } from "@/components/offline-access-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
-const DAY_MS = 24 * 60 * 60 * 1000;
 const GIB = 1024 ** 3;
 
 /**
@@ -85,6 +84,8 @@ export function DevicesTable({ installations }: { installations: readonly Instal
   const { t } = useTranslation();
   const format = useFormat();
   const [open, setOpen] = useState<InstallationDetail | null>(null);
+  // The device whose offline access is being changed.
+  const [editing, setEditing] = useState<InstallationDetail | null>(null);
 
   return (
     <>
@@ -95,6 +96,7 @@ export function DevicesTable({ installations }: { installations: readonly Instal
             <TableHead>{t("clinic.devices.columns.status")}</TableHead>
             <TableHead>{t("clinic.devices.columns.appVersion")}</TableHead>
             <TableHead>{t("clinic.devices.columns.lastSeen")}</TableHead>
+            <TableHead>{t("clinic.devices.columns.offlineAccess")}</TableHead>
             <TableHead />
           </TableRow>
         </TableHeader>
@@ -121,6 +123,23 @@ export function DevicesTable({ installations }: { installations: readonly Instal
                 <span dir="ltr">{installation.appVersion || t("common.empty")}</span>
               </TableCell>
               <TableCell>{format.dateTime(installation.lastSeenAt)}</TableCell>
+              <TableCell>
+                <span className="flex items-center gap-1">
+                  <OfflineAccess installation={installation} />
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    title={t("offlineAccess.edit")}
+                    aria-label={t("offlineAccess.edit")}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      setEditing(installation);
+                    }}
+                  >
+                    <PencilIcon />
+                  </Button>
+                </span>
+              </TableCell>
               <TableCell className="text-end">
                 {/* The row opens it too; the button is there for the keyboard. */}
                 <Button
@@ -140,7 +159,28 @@ export function DevicesTable({ installations }: { installations: readonly Instal
         </TableBody>
       </Table>
       {open && <DeviceDialog installation={open} onOpenChange={(next) => !next && setOpen(null)} />}
+      {editing && (
+        <OfflineAccessDialog
+          target={{ kind: "installation", installation: editing }}
+          onOpenChange={(next) => !next && setEditing(null)}
+        />
+      )}
     </>
+  );
+}
+
+/** How long a login on the device keeps working, and whether it is the device's own value. */
+function OfflineAccess({ installation }: { installation: InstallationDetail }) {
+  const { t } = useTranslation();
+  const format = useFormat();
+  const custom = !!installation.offlineAccessOverride;
+  return (
+    <span className="inline-flex flex-wrap items-center gap-1">
+      {format.duration(installation.offlineAccess)}
+      <Badge variant={custom ? "secondary" : "outline"}>
+        {t(custom ? "offlineAccess.custom" : "offlineAccess.default")}
+      </Badge>
+    </span>
   );
 }
 
@@ -240,9 +280,7 @@ function DeviceDialog({
             {installation.appVersion || empty}
           </Detail>
           <Detail label={t("clinic.devices.fields.offlineAccess")}>
-            {installation.offlineAccess
-              ? format.days(Math.round((durationMs(installation.offlineAccess) / DAY_MS) * 10) / 10)
-              : empty}
+            <OfflineAccess installation={installation} />
           </Detail>
           <Detail label={t("clinic.devices.fields.lastLogin")}>
             {installation.lastLoginAt ? format.dateTime(installation.lastLoginAt) : t("clinic.devices.neverLoggedIn")}

@@ -19,6 +19,7 @@ import { loadPaymentAccounts, PaymentAccountsPage } from "@/pages/payment-accoun
 import { loadPatients, parsePatientsSearch, PatientsPage, type PatientsSearch } from "@/pages/patients-page";
 import { loadPatient, PatientPage } from "@/pages/patient-page";
 import { loadUsers, parseUsersSearch, UsersPage, type UsersSearch } from "@/pages/users-page";
+import { loadSettings, SettingsPage } from "@/pages/settings-page";
 
 /**
  * Pages.
@@ -39,7 +40,8 @@ import { loadUsers, parseUsersSearch, UsersPage, type UsersSearch } from "@/page
  * /payments          │   ?status=approved|rejected|canceled|all (none: pending, the queue to review) &q=… &page=…
  * /payment-accounts  │
  * /patients          │   ?q=… &page=…
- * /patients/$id      ┘ one patient ($id: its UUID), with their medical alerts and every change to them
+ * /patients/$id      │ one patient ($id: its UUID), with their medical alerts and every change to them
+ * /settings          ┘ settings of the whole server (offline access)
  * anything else      → /
  *
  * Data is loaded by each route's loader, again on every visit; after a change, pages
@@ -160,6 +162,13 @@ const patientRoute = createRoute({
   component: PatientPage,
 });
 
+const settingsRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "settings",
+  loader: loadSettings,
+  component: SettingsPage,
+});
+
 const routeTree = rootRoute.addChildren([
   indexRoute,
   loginRoute,
@@ -174,6 +183,7 @@ const routeTree = rootRoute.addChildren([
     paymentAccountsRoute,
     patientsRoute,
     patientRoute,
+    settingsRoute,
   ]),
 ]);
 

@@ -168,8 +168,11 @@ export type OfflineGrant = Message<"dental.v1.OfflineGrant"> & {
   issuedAt?: Timestamp | undefined;
 
   /**
-   * After this, logging in needs the server again. Set per installation by the server,
-   * and never later than the end of the clinic owner's subscription.
+   * After this, logging in needs the server again, and a session opened with this
+   * grant ends at once: the app logs the user out and closes the database, offline
+   * too. issued_at + the installation's offline access (set by administrators, 48
+   * hours by default; see AdminService.UpdateServerSettings), and never later than
+   * the end of the clinic owner's subscription.
    *
    * @generated from field: google.protobuf.Timestamp expires_at = 7;
    */
