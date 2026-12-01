@@ -547,8 +547,14 @@ export const AuthService: GenService<{
    * - PERMISSION_DENIED "subscription_inactive": the clinic owner has no subscription in force;
    * - PERMISSION_DENIED "clinic_limit_exceeded": the owner has more clinics than the
    *   subscription allows, and this one is not among the oldest that fit;
-   * - PERMISSION_DENIED "device_limit_exceeded": the same for installations of the clinic
-   *   (revoked installations do not count).
+   * - PERMISSION_DENIED "device_limit_exceeded": no device slot for this installation
+   *   (see InstallationService). An active installation keeps its slot while it is
+   *   among the oldest active ones that fit (fewer fit after a smaller plan); one whose
+   *   access expired gets a slot only while the active ones number fewer than the
+   *   limit, so it never pushes out an active one. A successful login extends the
+   *   installation's access to the end of its new offline grant.
+   *
+   * A deactivated installation (InstallationService.Deactivate) fails like a revoked one.
    *
    * @generated from rpc dental.v1.AuthService.Login
    */

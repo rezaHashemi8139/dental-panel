@@ -295,7 +295,7 @@ function SubscriptionsListView({ list }: { list: SubscriptionsList }) {
                     {format.rials(purchase ? purchase.amountRials : subscription.priceRials)}
                   </TableCell>
                   <TableCell>
-                    {/* The owner's clinics now, with their devices that are not revoked. */}
+                    {/* The owner's clinics now, with their active devices (holding a slot). */}
                     {item.ownedClinics.length === 0
                       ? t("common.empty")
                       : item.ownedClinics.map((clinic) => (

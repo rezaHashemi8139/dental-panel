@@ -179,7 +179,7 @@ export type ClinicUsage = Message<"dental.v1.ClinicUsage"> & {
   city: string;
 
   /**
-   * Installations that are not revoked.
+   * Active installations: the ones holding a device slot (see InstallationService).
    *
    * @generated from field: uint32 installation_count = 5;
    */

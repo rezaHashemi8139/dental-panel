@@ -236,7 +236,7 @@
         "name": "Clinic name",
         "licenseNumber": "License number",
         "city": "City",
-        "installations": "Devices",
+        "installations": "Active devices",
         "createdAt": "Registered"
       }
     },
@@ -334,7 +334,7 @@
     },
     "devices": {
       "title": "Devices",
-      "description": "Every device of this clinic, active ones first. The device limit is the one of the subscription in force, as checked at login.",
+      "description": "Every device of this clinic, active ones first. A device holds one of the clinic's device slots while its access lasts; it frees the slot when its access expires, when the owner deactivates it in the app, or when it is revoked. The device limit is the one of the subscription in force, as checked at login.",
       "empty": "This clinic has no devices.",
       "columns": {
         "computer": "Computer",
@@ -347,7 +347,10 @@
       "neverLoggedIn": "Never",
       "active": "Active",
       "revoked": "Revoked",
-      "revokedAt": "Since {{date}}",
+      "deactivated": "Deactivated by owner",
+      "expired": "Access expired",
+      "since": "Since {{date}}",
+      "until": "Until {{date}}",
       "overLimit": "Beyond the device limit",
       "gigabytes": "{{size}} GB",
       "fields": {
@@ -362,6 +365,8 @@
         "createdAt": "Registered",
         "lastSeen": "Last seen",
         "lastLogin": "Last login",
+        "accessExpiresAt": "Access until",
+        "deactivatedAt": "Deactivated by owner",
         "revokedAt": "Revoked",
         "machineId": "Machine ID"
       }
@@ -515,7 +520,7 @@
       "subscription": "Subscription",
       "ownedClinics": "Owned clinics",
       "memberClinics": "Member clinics",
-      "installations": "Devices",
+      "installations": "Active devices",
       "lastLogin": "Last login",
       "createdAt": "Signed up"
     },

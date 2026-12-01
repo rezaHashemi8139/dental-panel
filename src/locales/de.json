@@ -236,7 +236,7 @@
         "name": "Praxisname",
         "licenseNumber": "Zulassungsnummer",
         "city": "Stadt",
-        "installations": "Geräte",
+        "installations": "Aktive Geräte",
         "createdAt": "Registriert"
       }
     },
@@ -334,7 +334,7 @@
     },
     "devices": {
       "title": "Geräte",
-      "description": "Alle Geräte dieser Praxis, aktive zuerst. Das Gerätelimit ist das des laufenden Abonnements, wie bei der Anmeldung geprüft.",
+      "description": "Alle Geräte dieser Praxis, aktive zuerst. Ein Gerät belegt einen der Geräteplätze der Praxis, solange sein Zugang gilt; der Platz wird frei, wenn der Zugang abläuft, der Praxisinhaber es in der App deaktiviert oder es gesperrt wird. Das Gerätelimit ist das des laufenden Abonnements, wie bei der Anmeldung geprüft.",
       "empty": "Diese Praxis hat keine Geräte.",
       "columns": {
         "computer": "Computer",
@@ -347,7 +347,10 @@
       "neverLoggedIn": "Nie",
       "active": "Aktiv",
       "revoked": "Gesperrt",
-      "revokedAt": "Seit {{date}}",
+      "deactivated": "Vom Inhaber deaktiviert",
+      "expired": "Zugang abgelaufen",
+      "since": "Seit {{date}}",
+      "until": "Bis {{date}}",
       "overLimit": "Über dem Gerätelimit",
       "gigabytes": "{{size}} GB",
       "fields": {
@@ -362,6 +365,8 @@
         "createdAt": "Registriert",
         "lastSeen": "Zuletzt gesehen",
         "lastLogin": "Letzte Anmeldung",
+        "accessExpiresAt": "Zugang bis",
+        "deactivatedAt": "Vom Inhaber deaktiviert am",
         "revokedAt": "Gesperrt am",
         "machineId": "Rechner-ID"
       }
@@ -515,7 +520,7 @@
       "subscription": "Abonnement",
       "ownedClinics": "Eigene Praxen",
       "memberClinics": "Mitglied in Praxen",
-      "installations": "Geräte",
+      "installations": "Aktive Geräte",
       "lastLogin": "Letzte Anmeldung",
       "createdAt": "Registriert"
     },

@@ -26,7 +26,8 @@ const GIB = 1024 ** 3;
 export function ClinicFacts({ clinic, maxDevices }: { clinic: ClinicDetail; maxDevices: number }) {
   const { t } = useTranslation();
   const format = useFormat();
-  const active = clinic.installations.filter((installation) => !installation.revokedAt).length;
+  // Devices holding a slot now, as the server counts them against the limit.
+  const active = clinic.installations.filter((installation) => installation.active).length;
 
   return (
     <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -77,7 +78,7 @@ function MapLink({ location }: { location: GeoLocation }) {
 }
 
 /**
- * Every device of a clinic, in the server's order (not revoked first, then newest
+ * Every device of a clinic, in the server's order (active first, then newest
  * first), with only what tells them apart; a row opens the device's full specs.
  */
 export function DevicesTable({ installations }: { installations: readonly InstallationDetail[] }) {
@@ -102,7 +103,7 @@ export function DevicesTable({ installations }: { installations: readonly Instal
             <TableRow
               key={uuidToString(installation.id)}
               onClick={() => setOpen(installation)}
-              className={cn("cursor-pointer", installation.revokedAt && "text-muted-foreground")}
+              className={cn("cursor-pointer", !installation.active && "text-muted-foreground")}
             >
               <TableCell>
                 <span dir="ltr" className="font-medium">
@@ -114,6 +115,7 @@ export function DevicesTable({ installations }: { installations: readonly Instal
               </TableCell>
               <TableCell>
                 <DeviceStatus installation={installation} />
+                <DeviceStatusDate installation={installation} />
               </TableCell>
               <TableCell>
                 <span dir="ltr">{installation.appVersion || t("common.empty")}</span>
@@ -142,19 +144,55 @@ export function DevicesTable({ installations }: { installations: readonly Instal
   );
 }
 
-/** Active or revoked, and whether it is beyond the device limit. */
+type DeviceState = "revoked" | "deactivated" | "active" | "expired";
+
+/**
+ * Whether a device holds a slot of the clinic's device limit, most decisive first:
+ * revoked by an admin, deactivated by the clinic owner, active (the server's own
+ * clock decides), or its access expired until it logs in again.
+ */
+function deviceState(installation: InstallationDetail): DeviceState {
+  if (installation.revokedAt) return "revoked";
+  if (installation.deactivatedAt) return "deactivated";
+  return installation.active ? "active" : "expired";
+}
+
+/** The state as a badge, and whether it is beyond the device limit. */
 function DeviceStatus({ installation }: { installation: InstallationDetail }) {
   const { t } = useTranslation();
+  const state = deviceState(installation);
   return (
     <span className="flex flex-wrap items-center gap-1">
-      {installation.revokedAt ? (
+      {state === "revoked" ? (
         <Badge variant="destructive">{t("clinic.devices.revoked")}</Badge>
-      ) : (
+      ) : state === "deactivated" ? (
+        <Badge variant="secondary">{t("clinic.devices.deactivated")}</Badge>
+      ) : state === "active" ? (
         <Badge>{t("clinic.devices.active")}</Badge>
+      ) : (
+        <Badge variant="outline">{t("clinic.devices.expired")}</Badge>
       )}
       {installation.overDeviceLimit && <Badge variant="destructive">{t("clinic.devices.overLimit")}</Badge>}
     </span>
   );
+}
+
+/** When the state ends (an active device's access) or since when it holds. */
+function DeviceStatusDate({ installation }: { installation: InstallationDetail }) {
+  const { t } = useTranslation();
+  const format = useFormat();
+  const state = deviceState(installation);
+  const text =
+    state === "revoked" && installation.revokedAt
+      ? t("clinic.devices.since", { date: format.date(installation.revokedAt) })
+      : state === "deactivated" && installation.deactivatedAt
+        ? t("clinic.devices.since", { date: format.date(installation.deactivatedAt) })
+        : state === "active" && installation.accessExpiresAt
+          ? t("clinic.devices.until", { date: format.date(installation.accessExpiresAt) })
+          : state === "expired" && installation.accessExpiresAt
+            ? t("clinic.devices.since", { date: format.date(installation.accessExpiresAt) })
+            : null;
+  return text && <span className="mt-1 block text-xs text-muted-foreground">{text}</span>;
 }
 
 /** Everything the server knows about one device. */
@@ -216,6 +254,14 @@ function DeviceDialog({
           </Detail>
           <Detail label={t("clinic.devices.fields.lastSeen")}>{format.dateTime(installation.lastSeenAt)}</Detail>
           <Detail label={t("clinic.devices.fields.createdAt")}>{format.dateTime(installation.createdAt)}</Detail>
+          <Detail label={t("clinic.devices.fields.accessExpiresAt")}>
+            {installation.accessExpiresAt ? format.dateTime(installation.accessExpiresAt) : empty}
+          </Detail>
+          {installation.deactivatedAt && (
+            <Detail label={t("clinic.devices.fields.deactivatedAt")}>
+              {format.dateTime(installation.deactivatedAt)}
+            </Detail>
+          )}
           {installation.revokedAt && (
             <Detail label={t("clinic.devices.fields.revokedAt")}>{format.dateTime(installation.revokedAt)}</Detail>
           )}

@@ -145,7 +145,7 @@ export function UsersPage() {
                     </TableCell>
                     <TableCell>{format.number(item.ownedClinicCount)}</TableCell>
                     <TableCell>{format.number(item.memberClinicCount)}</TableCell>
-                    {/* Devices not revoked, across the clinics the account owns. */}
+                    {/* Active devices (holding a slot), across the clinics the account owns. */}
                     <TableCell>{format.number(item.installationCount)}</TableCell>
                     <TableCell>
                       {item.lastLoginAt ? format.dateTime(item.lastLoginAt) : t("users.neverLoggedIn")}
