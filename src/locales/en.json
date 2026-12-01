@@ -562,6 +562,7 @@
       "birthDate": "Date of birth",
       "age": "Age",
       "gender": "Gender",
+      "bloodType": "Blood type",
       "clinics": "Clinics",
       "treatments": "Treatments",
       "medicalAlerts": "Medical alerts",

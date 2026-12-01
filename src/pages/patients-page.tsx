@@ -2,7 +2,7 @@ import { getRouteApi, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { adminClient } from "@/api/client";
 import type { PatientListItem } from "@/gen/dental/v1/admin_pb";
-import { Gender } from "@/gen/dental/v1/patient_pb";
+import { BloodType, Gender } from "@/gen/dental/v1/patient_pb";
 import { ageInYears, parseBirthDate } from "@/lib/birth-date";
 import { useFormat } from "@/lib/format";
 import { fromPersonIdentity } from "@/lib/identity";
@@ -47,6 +47,30 @@ export const GENDER_KEYS = {
   [Gender.FEMALE]: "patients.gender.female",
 } as const;
 
+/**
+ * Blood types as the same symbols in every language (U+2212 minus sign). Like a phone
+ * number, they are data, not text to translate, so they are not in src/locales.
+ */
+const BLOOD_TYPE_SYMBOLS: Partial<Record<BloodType, string>> = {
+  [BloodType.A_POSITIVE]: "A+",
+  [BloodType.A_NEGATIVE]: "A−",
+  [BloodType.B_POSITIVE]: "B+",
+  [BloodType.B_NEGATIVE]: "B−",
+  [BloodType.AB_POSITIVE]: "AB+",
+  [BloodType.AB_NEGATIVE]: "AB−",
+  [BloodType.O_POSITIVE]: "O+",
+  [BloodType.O_NEGATIVE]: "O−",
+};
+
+/** A patient's blood type as a symbol such as "A+", or the empty mark when not recorded. */
+export function BloodTypeLabel({ bloodType }: { bloodType: BloodType }) {
+  const { t } = useTranslation();
+  const symbol = BLOOD_TYPE_SYMBOLS[bloodType];
+  if (!symbol) return t("common.empty");
+  // Symbols such as "A+" keep their order in right-to-left text.
+  return <bdi dir="ltr">{symbol}</bdi>;
+}
+
 export function PatientsPage() {
   const { t } = useTranslation();
   const format = useFormat();
@@ -78,6 +102,7 @@ export function PatientsPage() {
                 <TableHead>{t("patients.columns.birthDate")}</TableHead>
                 <TableHead>{t("patients.columns.age")}</TableHead>
                 <TableHead>{t("patients.columns.gender")}</TableHead>
+                <TableHead>{t("patients.columns.bloodType")}</TableHead>
                 <TableHead>{t("patients.columns.clinics")}</TableHead>
                 <TableHead>{t("patients.columns.treatments")}</TableHead>
                 <TableHead>{t("patients.columns.medicalAlerts")}</TableHead>
@@ -114,6 +139,9 @@ export function PatientsPage() {
                       {patient.gender === Gender.MALE || patient.gender === Gender.FEMALE
                         ? t(GENDER_KEYS[patient.gender])
                         : t("common.empty")}
+                    </TableCell>
+                    <TableCell>
+                      <BloodTypeLabel bloodType={patient.bloodType} />
                     </TableCell>
                     <TableCell>{format.number(patient.clinicCount)}</TableCell>
                     <TableCell>{format.number(patient.treatmentCount)}</TableCell>

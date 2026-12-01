@@ -5,7 +5,7 @@
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_buf_validate_validate } from "../../buf/validate/validate_pb";
-import type { MedicalAlert, MedicalAlertRecord, Patient, Treatment } from "./patient_pb";
+import type { MedicalAlert, Patient, Treatment } from "./patient_pb";
 import { file_dental_v1_patient } from "./patient_pb";
 import type { Message } from "@bufbuild/protobuf";
 
@@ -13,7 +13,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file dental/v1/sync.proto.
  */
 export const file_dental_v1_sync: GenFile = /*@__PURE__*/
-  fileDesc("ChRkZW50YWwvdjEvc3luYy5wcm90bxIJZGVudGFsLnYxIrMCCgtQdXNoUmVxdWVzdBIvCghwYXRpZW50cxgBIAMoCzISLmRlbnRhbC52MS5QYXRpZW50Qgm6SAaSAQMQ9AMSMwoKdHJlYXRtZW50cxgCIAMoCzIULmRlbnRhbC52MS5UcmVhdG1lbnRCCbpIBpIBAxD0AxI6Cg5tZWRpY2FsX2FsZXJ0cxgDIAMoCzIXLmRlbnRhbC52MS5NZWRpY2FsQWxlcnRCCbpIBpIBAxD0AzqBAbpIfhp8CglwdXNoX3NpemUSH2F0IG1vc3QgNTAwIHJlY29yZHMgcGVyIHJlcXVlc3QaTnNpemUodGhpcy5wYXRpZW50cykgKyBzaXplKHRoaXMudHJlYXRtZW50cykgKyBzaXplKHRoaXMubWVkaWNhbF9hbGVydHMpIDw9IDUwMCIsCg5SZWplY3RlZFJlY29yZBIKCgJpZBgBIAEoDBIOCgZyZWFzb24YAiABKAkiTQoMUHVzaFJlc3BvbnNlEhAKCGFjY2VwdGVkGAEgASgNEisKCHJlamVjdGVkGAIgAygLMhkuZGVudGFsLnYxLlJlamVjdGVkUmVjb3JkIi4KC1B1bGxSZXF1ZXN0Eh8KDnNpbmNlX3JldmlzaW9uGAEgASgDQge6SAQiAigAIrkBCgxQdWxsUmVzcG9uc2USJAoIcGF0aWVudHMYASADKAsyEi5kZW50YWwudjEuUGF0aWVudBIoCgp0cmVhdG1lbnRzGAIgAygLMhQuZGVudGFsLnYxLlRyZWF0bWVudBIQCghyZXZpc2lvbhgDIAEoAxIQCghoYXNfbW9yZRgEIAEoCBI1Cg5tZWRpY2FsX2FsZXJ0cxgFIAMoCzIdLmRlbnRhbC52MS5NZWRpY2FsQWxlcnRSZWNvcmQygwEKC1N5bmNTZXJ2aWNlEjkKBFB1c2gSFi5kZW50YWwudjEuUHVzaFJlcXVlc3QaFy5kZW50YWwudjEuUHVzaFJlc3BvbnNlIgASOQoEUHVsbBIWLmRlbnRhbC52MS5QdWxsUmVxdWVzdBoXLmRlbnRhbC52MS5QdWxsUmVzcG9uc2UiAGIGcHJvdG8z", [file_buf_validate_validate, file_dental_v1_patient]);
+  fileDesc("ChRkZW50YWwvdjEvc3luYy5wcm90bxIJZGVudGFsLnYxIrMCCgtQdXNoUmVxdWVzdBIvCghwYXRpZW50cxgBIAMoCzISLmRlbnRhbC52MS5QYXRpZW50Qgm6SAaSAQMQ9AMSMwoKdHJlYXRtZW50cxgCIAMoCzIULmRlbnRhbC52MS5UcmVhdG1lbnRCCbpIBpIBAxD0AxI6Cg5tZWRpY2FsX2FsZXJ0cxgDIAMoCzIXLmRlbnRhbC52MS5NZWRpY2FsQWxlcnRCCbpIBpIBAxD0AzqBAbpIfhp8CglwdXNoX3NpemUSH2F0IG1vc3QgNTAwIHJlY29yZHMgcGVyIHJlcXVlc3QaTnNpemUodGhpcy5wYXRpZW50cykgKyBzaXplKHRoaXMudHJlYXRtZW50cykgKyBzaXplKHRoaXMubWVkaWNhbF9hbGVydHMpIDw9IDUwMCIsCg5SZWplY3RlZFJlY29yZBIKCgJpZBgBIAEoDBIOCgZyZWFzb24YAiABKAkiTQoMUHVzaFJlc3BvbnNlEhAKCGFjY2VwdGVkGAEgASgNEisKCHJlamVjdGVkGAIgAygLMhkuZGVudGFsLnYxLlJlamVjdGVkUmVjb3JkIi4KC1B1bGxSZXF1ZXN0Eh8KDnNpbmNlX3JldmlzaW9uGAEgASgDQge6SAQiAigAIrMBCgxQdWxsUmVzcG9uc2USJAoIcGF0aWVudHMYASADKAsyEi5kZW50YWwudjEuUGF0aWVudBIoCgp0cmVhdG1lbnRzGAIgAygLMhQuZGVudGFsLnYxLlRyZWF0bWVudBIQCghyZXZpc2lvbhgDIAEoAxIQCghoYXNfbW9yZRgEIAEoCBIvCg5tZWRpY2FsX2FsZXJ0cxgFIAMoCzIXLmRlbnRhbC52MS5NZWRpY2FsQWxlcnQygwEKC1N5bmNTZXJ2aWNlEjkKBFB1c2gSFi5kZW50YWwudjEuUHVzaFJlcXVlc3QaFy5kZW50YWwudjEuUHVzaFJlc3BvbnNlIgASOQoEUHVsbBIWLmRlbnRhbC52MS5QdWxsUmVxdWVzdBoXLmRlbnRhbC52MS5QdWxsUmVzcG9uc2UiAGIGcHJvdG8z", [file_buf_validate_validate, file_dental_v1_patient]);
 
 /**
  * @generated from message dental.v1.PushRequest
@@ -155,12 +155,16 @@ export type PullResponse = Message<"dental.v1.PullResponse"> & {
   hasMore: boolean;
 
   /**
-   * New medical alert versions of the clinic's patients. A clinic that just got a
-   * patient receives every version of the patient's alerts.
+   * The current version (see MedicalAlert) of each alert of the clinic's patients
+   * that changed, one per entry_id: it replaces what the installation had for that
+   * entry_id. When it has removed = true the alert no longer applies: drop it. A
+   * clinic that just got a patient receives the current version of each of the
+   * patient's alerts. Older versions, who recorded them and where are never sent
+   * (recorded_by is empty): only the admin panel shows those.
    *
-   * @generated from field: repeated dental.v1.MedicalAlertRecord medical_alerts = 5;
+   * @generated from field: repeated dental.v1.MedicalAlert medical_alerts = 5;
    */
-  medicalAlerts: MedicalAlertRecord[];
+  medicalAlerts: MedicalAlert[];
 };
 
 /**
@@ -181,7 +185,9 @@ export const PullResponseSchema: GenMessage<PullResponse> = /*@__PURE__*/
  * - Treatments belong to the clinic that recorded them; only that clinic's
  *   installations receive or change them.
  * - Medical alerts (MedicalAlert) go with their patient: every clinic that gets
- *   the patient gets every version of the patient's alerts. Versions never change.
+ *   the patient gets the current version of each of the patient's alerts. The
+ *   server keeps every version (the admin panel shows them); clinics only get the
+ *   latest. Versions never change.
  * - The latest change wins (by `updated_at`), record by record.
  * - Financial data is never synced: these messages have no field for it.
  *

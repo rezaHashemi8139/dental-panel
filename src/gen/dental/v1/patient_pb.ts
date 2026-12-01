@@ -15,7 +15,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file dental/v1/patient.proto.
  */
 export const file_dental_v1_patient: GenFile = /*@__PURE__*/
-  fileDesc("ChdkZW50YWwvdjEvcGF0aWVudC5wcm90bxIJZGVudGFsLnYxIrYDCgdQYXRpZW50EhMKAmlkGAEgASgMQge6SAR6AmgQEjMKCGlkZW50aXR5GAIgASgLMhkuZGVudGFsLnYxLlBlcnNvbklkZW50aXR5Qga6SAPIAQESHQoKZmlyc3RfbmFtZRgDIAEoCUIJukgGcgQQARhkEhwKCWxhc3RfbmFtZRgEIAEoCUIJukgGcgQQARhkEjoKCmJpcnRoX2RhdGUYBSABKAlCJrpII3IhMh9eKFswLTldezR9LVswLTldezJ9LVswLTldezJ9KT8kEisKBmdlbmRlchgGIAEoDjIRLmRlbnRhbC52MS5HZW5kZXJCCLpIBYIBAhABEikKBXBob25lGAcgASgJQhq6SBdyFTITXihcKz9bMC05XXs3LDE1fSk/JBIZCgdhZGRyZXNzGAggASgJQgi6SAVyAxj0AxIfCg1tZWRpY2FsX25vdGVzGAkgASgJQgi6SAVyAxiIJxI2Cgp1cGRhdGVkX2F0GAogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIGukgDyAEBEhwKBWVtYWlsGAsgASgJQg26SArYAQFyBRj+AWABIqIDCglUcmVhdG1lbnQSEwoCaWQYASABKAxCB7pIBHoCaBASGwoKcGF0aWVudF9pZBgCIAEoDEIHukgEegJoEBJxCgxwZXJmb3JtZWRfYnkYAyABKAxCW7pIWLoBVQoTcGVyZm9ybWVkX2J5X2xlbmd0aBIZbXVzdCBiZSBlbXB0eSBvciAxNiBieXRlcxojc2l6ZSh0aGlzKSA9PSAwIHx8IHNpemUodGhpcykgPT0gMTYSOAoMcGVyZm9ybWVkX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIGukgDyAEBEhYKBXRvb3RoGAUgASgJQge6SARyAhgUEh0KCXByb2NlZHVyZRgGIAEoCUIKukgHcgUQARjIARIXCgVub3RlcxgHIAEoCUIIukgFcgMYiCcSNgoKdXBkYXRlZF9hdBgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBCBrpIA8gBARIuCgpkZWxldGVkX2F0GAkgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCKYBQoMTWVkaWNhbEFsZXJ0EhMKAmlkGAEgASgMQge6SAR6AmgQEhkKCGVudHJ5X2lkGAIgASgMQge6SAR6AmgQEm8KC3JlcGxhY2VzX2lkGAMgASgMQlq6SFe6AVQKEnJlcGxhY2VzX2lkX2xlbmd0aBIZbXVzdCBiZSBlbXB0eSBvciAxNiBieXRlcxojc2l6ZSh0aGlzKSA9PSAwIHx8IHNpemUodGhpcykgPT0gMTYSGwoKcGF0aWVudF9pZBgEIAEoDEIHukgEegJoEBI9CghjYXRlZ29yeRgFIAEoDjIfLmRlbnRhbC52MS5NZWRpY2FsQWxlcnRDYXRlZ29yeUIKukgHggEEEAEgABI9CghzZXZlcml0eRgGIAEoDjIfLmRlbnRhbC52MS5NZWRpY2FsQWxlcnRTZXZlcml0eUIKukgHggEEEAEgABIkCgV0aXRsZRgHIAEoCUIVukgSchAYyAEyC15cUyguKlxTKT8kEhkKB2RldGFpbHMYCCABKAlCCLpIBXIDGNAPEg8KB3JlbW92ZWQYCSABKAgSNwoLcmVjb3JkZWRfYXQYCiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQga6SAPIAQESHAoLcmVjb3JkZWRfYnkYCyABKAxCB7pIBHoCaBA6ogG6SJ4BGpsBCg1maXJzdF92ZXJzaW9uEk10aGUgZmlyc3QgdmVyc2lvbiAoZW50cnlfaWQgPSBpZCkgcmVwbGFjZXMgbm9uZTsgZXZlcnkgbGF0ZXIgb25lIHJlcGxhY2VzIG9uZRo7KHRoaXMuZW50cnlfaWQgPT0gdGhpcy5pZCkgPT0gKHNpemUodGhpcy5yZXBsYWNlc19pZCkgPT0gMCkigQIKEk1lZGljYWxBbGVydFJlY29yZBImCgVhbGVydBgBIAEoCzIXLmRlbnRhbC52MS5NZWRpY2FsQWxlcnQSGAoQcmVjb3JkZWRfYnlfbmFtZRgCIAEoCRIRCgljbGluaWNfaWQYAyABKAwSEwoLY2xpbmljX25hbWUYBCABKAkSFwoPaW5zdGFsbGF0aW9uX2lkGAUgASgMEhkKEWluc3RhbGxhdGlvbl9uYW1lGAYgASgJEi8KC3JlY2VpdmVkX2F0GAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIcChRyZWNvcmRlZF9ieV91c2VybmFtZRgIIAEoCSJPChhHZXRQYXRpZW50SGlzdG9yeVJlcXVlc3QSMwoIaWRlbnRpdHkYASABKAsyGS5kZW50YWwudjEuUGVyc29uSWRlbnRpdHlCBrpIA8gBASKFAQoVVHJlYXRtZW50SGlzdG9yeUVudHJ5EicKCXRyZWF0bWVudBgBIAEoCzIULmRlbnRhbC52MS5UcmVhdG1lbnQSEwoLY2xpbmljX25hbWUYAiABKAkSEwoLY2xpbmljX2NpdHkYAyABKAkSGQoRcGVyZm9ybWVkX2J5X25hbWUYBCABKAkirQEKGUdldFBhdGllbnRIaXN0b3J5UmVzcG9uc2USIwoHcGF0aWVudBgBIAEoCzISLmRlbnRhbC52MS5QYXRpZW50EjQKCnRyZWF0bWVudHMYAiADKAsyIC5kZW50YWwudjEuVHJlYXRtZW50SGlzdG9yeUVudHJ5EjUKDm1lZGljYWxfYWxlcnRzGAMgAygLMh0uZGVudGFsLnYxLk1lZGljYWxBbGVydFJlY29yZCpECgZHZW5kZXISFgoSR0VOREVSX1VOU1BFQ0lGSUVEEAASDwoLR0VOREVSX01BTEUQARIRCg1HRU5ERVJfRkVNQUxFEAIq0AEKFE1lZGljYWxBbGVydENhdGVnb3J5EiYKIk1FRElDQUxfQUxFUlRfQ0FURUdPUllfVU5TUEVDSUZJRUQQABIiCh5NRURJQ0FMX0FMRVJUX0NBVEVHT1JZX0FMTEVSR1kQARIlCiFNRURJQ0FMX0FMRVJUX0NBVEVHT1JZX01FRElDQVRJT04QAhIkCiBNRURJQ0FMX0FMRVJUX0NBVEVHT1JZX0NPTkRJVElPThADEh8KG01FRElDQUxfQUxFUlRfQ0FURUdPUllfTk9URRAEKqgBChRNZWRpY2FsQWxlcnRTZXZlcml0eRImCiJNRURJQ0FMX0FMRVJUX1NFVkVSSVRZX1VOU1BFQ0lGSUVEEAASHwobTUVESUNBTF9BTEVSVF9TRVZFUklUWV9JTkZPEAESIgoeTUVESUNBTF9BTEVSVF9TRVZFUklUWV9XQVJOSU5HEAISIwofTUVESUNBTF9BTEVSVF9TRVZFUklUWV9DUklUSUNBTBADMnIKDlBhdGllbnRTZXJ2aWNlEmAKEUdldFBhdGllbnRIaXN0b3J5EiMuZGVudGFsLnYxLkdldFBhdGllbnRIaXN0b3J5UmVxdWVzdBokLmRlbnRhbC52MS5HZXRQYXRpZW50SGlzdG9yeVJlc3BvbnNlIgBiBnByb3RvMw", [file_buf_validate_validate, file_dental_v1_person, file_google_protobuf_timestamp]);
+  fileDesc("ChdkZW50YWwvdjEvcGF0aWVudC5wcm90bxIJZGVudGFsLnYxIuoDCgdQYXRpZW50EhMKAmlkGAEgASgMQge6SAR6AmgQEjMKCGlkZW50aXR5GAIgASgLMhkuZGVudGFsLnYxLlBlcnNvbklkZW50aXR5Qga6SAPIAQESHQoKZmlyc3RfbmFtZRgDIAEoCUIJukgGcgQQARhkEhwKCWxhc3RfbmFtZRgEIAEoCUIJukgGcgQQARhkEjoKCmJpcnRoX2RhdGUYBSABKAlCJrpII3IhMh9eKFswLTldezR9LVswLTldezJ9LVswLTldezJ9KT8kEisKBmdlbmRlchgGIAEoDjIRLmRlbnRhbC52MS5HZW5kZXJCCLpIBYIBAhABEikKBXBob25lGAcgASgJQhq6SBdyFTITXihcKz9bMC05XXs3LDE1fSk/JBIZCgdhZGRyZXNzGAggASgJQgi6SAVyAxj0AxIfCg1tZWRpY2FsX25vdGVzGAkgASgJQgi6SAVyAxiIJxI2Cgp1cGRhdGVkX2F0GAogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIGukgDyAEBEhwKBWVtYWlsGAsgASgJQg26SArYAQFyBRj+AWABEjIKCmJsb29kX3R5cGUYDCABKA4yFC5kZW50YWwudjEuQmxvb2RUeXBlQgi6SAWCAQIQASKiAwoJVHJlYXRtZW50EhMKAmlkGAEgASgMQge6SAR6AmgQEhsKCnBhdGllbnRfaWQYAiABKAxCB7pIBHoCaBAScQoMcGVyZm9ybWVkX2J5GAMgASgMQlu6SFi6AVUKE3BlcmZvcm1lZF9ieV9sZW5ndGgSGW11c3QgYmUgZW1wdHkgb3IgMTYgYnl0ZXMaI3NpemUodGhpcykgPT0gMCB8fCBzaXplKHRoaXMpID09IDE2EjgKDHBlcmZvcm1lZF9hdBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBCBrpIA8gBARIWCgV0b290aBgFIAEoCUIHukgEcgIYFBIdCglwcm9jZWR1cmUYBiABKAlCCrpIB3IFEAEYyAESFwoFbm90ZXMYByABKAlCCLpIBXIDGIgnEjYKCnVwZGF0ZWRfYXQYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQga6SAPIAQESLgoKZGVsZXRlZF9hdBgJIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAi6QUKDE1lZGljYWxBbGVydBITCgJpZBgBIAEoDEIHukgEegJoEBIZCghlbnRyeV9pZBgCIAEoDEIHukgEegJoEBJvCgtyZXBsYWNlc19pZBgDIAEoDEJaukhXugFUChJyZXBsYWNlc19pZF9sZW5ndGgSGW11c3QgYmUgZW1wdHkgb3IgMTYgYnl0ZXMaI3NpemUodGhpcykgPT0gMCB8fCBzaXplKHRoaXMpID09IDE2EhsKCnBhdGllbnRfaWQYBCABKAxCB7pIBHoCaBASPQoIY2F0ZWdvcnkYBSABKA4yHy5kZW50YWwudjEuTWVkaWNhbEFsZXJ0Q2F0ZWdvcnlCCrpIB4IBBBABIAASPQoIc2V2ZXJpdHkYBiABKA4yHy5kZW50YWwudjEuTWVkaWNhbEFsZXJ0U2V2ZXJpdHlCCrpIB4IBBBABIAASJAoFdGl0bGUYByABKAlCFbpIEnIQGMgBMgteXFMoLipcUyk/JBIZCgdkZXRhaWxzGAggASgJQgi6SAVyAxjQDxIPCgdyZW1vdmVkGAkgASgIEjcKC3JlY29yZGVkX2F0GAogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIGukgDyAEBEhwKC3JlY29yZGVkX2J5GAsgASgMQge6SAR6AmgQOvMBukjvARqbAQoNZmlyc3RfdmVyc2lvbhJNdGhlIGZpcnN0IHZlcnNpb24gKGVudHJ5X2lkID0gaWQpIHJlcGxhY2VzIG5vbmU7IGV2ZXJ5IGxhdGVyIG9uZSByZXBsYWNlcyBvbmUaOyh0aGlzLmVudHJ5X2lkID09IHRoaXMuaWQpID09IChzaXplKHRoaXMucmVwbGFjZXNfaWQpID09IDApGk8KD3JlcGxhY2VzX2l0c2VsZhIfYSB2ZXJzaW9uIGNhbm5vdCByZXBsYWNlIGl0c2VsZhobdGhpcy5yZXBsYWNlc19pZCAhPSB0aGlzLmlkIoECChJNZWRpY2FsQWxlcnRSZWNvcmQSJgoFYWxlcnQYASABKAsyFy5kZW50YWwudjEuTWVkaWNhbEFsZXJ0EhgKEHJlY29yZGVkX2J5X25hbWUYAiABKAkSEQoJY2xpbmljX2lkGAMgASgMEhMKC2NsaW5pY19uYW1lGAQgASgJEhcKD2luc3RhbGxhdGlvbl9pZBgFIAEoDBIZChFpbnN0YWxsYXRpb25fbmFtZRgGIAEoCRIvCgtyZWNlaXZlZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASHAoUcmVjb3JkZWRfYnlfdXNlcm5hbWUYCCABKAkiTwoYR2V0UGF0aWVudEhpc3RvcnlSZXF1ZXN0EjMKCGlkZW50aXR5GAEgASgLMhkuZGVudGFsLnYxLlBlcnNvbklkZW50aXR5Qga6SAPIAQEihQEKFVRyZWF0bWVudEhpc3RvcnlFbnRyeRInCgl0cmVhdG1lbnQYASABKAsyFC5kZW50YWwudjEuVHJlYXRtZW50EhMKC2NsaW5pY19uYW1lGAIgASgJEhMKC2NsaW5pY19jaXR5GAMgASgJEhkKEXBlcmZvcm1lZF9ieV9uYW1lGAQgASgJIqcBChlHZXRQYXRpZW50SGlzdG9yeVJlc3BvbnNlEiMKB3BhdGllbnQYASABKAsyEi5kZW50YWwudjEuUGF0aWVudBI0Cgp0cmVhdG1lbnRzGAIgAygLMiAuZGVudGFsLnYxLlRyZWF0bWVudEhpc3RvcnlFbnRyeRIvCg5tZWRpY2FsX2FsZXJ0cxgDIAMoCzIXLmRlbnRhbC52MS5NZWRpY2FsQWxlcnQqRAoGR2VuZGVyEhYKEkdFTkRFUl9VTlNQRUNJRklFRBAAEg8KC0dFTkRFUl9NQUxFEAESEQoNR0VOREVSX0ZFTUFMRRACKoECCglCbG9vZFR5cGUSGgoWQkxPT0RfVFlQRV9VTlNQRUNJRklFRBAAEhkKFUJMT09EX1RZUEVfQV9QT1NJVElWRRABEhkKFUJMT09EX1RZUEVfQV9ORUdBVElWRRACEhkKFUJMT09EX1RZUEVfQl9QT1NJVElWRRADEhkKFUJMT09EX1RZUEVfQl9ORUdBVElWRRAEEhoKFkJMT09EX1RZUEVfQUJfUE9TSVRJVkUQBRIaChZCTE9PRF9UWVBFX0FCX05FR0FUSVZFEAYSGQoVQkxPT0RfVFlQRV9PX1BPU0lUSVZFEAcSGQoVQkxPT0RfVFlQRV9PX05FR0FUSVZFEAgq0AEKFE1lZGljYWxBbGVydENhdGVnb3J5EiYKIk1FRElDQUxfQUxFUlRfQ0FURUdPUllfVU5TUEVDSUZJRUQQABIiCh5NRURJQ0FMX0FMRVJUX0NBVEVHT1JZX0FMTEVSR1kQARIlCiFNRURJQ0FMX0FMRVJUX0NBVEVHT1JZX01FRElDQVRJT04QAhIkCiBNRURJQ0FMX0FMRVJUX0NBVEVHT1JZX0NPTkRJVElPThADEh8KG01FRElDQUxfQUxFUlRfQ0FURUdPUllfTk9URRAEKqgBChRNZWRpY2FsQWxlcnRTZXZlcml0eRImCiJNRURJQ0FMX0FMRVJUX1NFVkVSSVRZX1VOU1BFQ0lGSUVEEAASHwobTUVESUNBTF9BTEVSVF9TRVZFUklUWV9JTkZPEAESIgoeTUVESUNBTF9BTEVSVF9TRVZFUklUWV9XQVJOSU5HEAISIwofTUVESUNBTF9BTEVSVF9TRVZFUklUWV9DUklUSUNBTBADMnIKDlBhdGllbnRTZXJ2aWNlEmAKEUdldFBhdGllbnRIaXN0b3J5EiMuZGVudGFsLnYxLkdldFBhdGllbnRIaXN0b3J5UmVxdWVzdBokLmRlbnRhbC52MS5HZXRQYXRpZW50SGlzdG9yeVJlc3BvbnNlIgBiBnByb3RvMw", [file_buf_validate_validate, file_dental_v1_person, file_google_protobuf_timestamp]);
 
 /**
  * A patient's own details, shared by every clinic that treats them. Text is sent trimmed.
@@ -79,7 +79,7 @@ export type Patient = Message<"dental.v1.Patient"> & {
 
   /**
    * Medical history, allergies, medications... At most 5000 characters. Free text
-   * that keeps no history: what a dentist must know before treating is better
+   * that keeps no history: what a doctor must know before treating is better
    * recorded as medical alerts (MedicalAlert), which keep every version.
    *
    * @generated from field: string medical_notes = 9;
@@ -102,6 +102,14 @@ export type Patient = Message<"dental.v1.Patient"> & {
    * @generated from field: string email = 11;
    */
   email: string;
+
+  /**
+   * Optional: UNSPECIFIED if unknown. Changed together with the other details: the
+   * latest change wins, so a client must send the blood type it has, not an empty one.
+   *
+   * @generated from field: dental.v1.BloodType blood_type = 12;
+   */
+  bloodType: BloodType;
 };
 
 /**
@@ -189,17 +197,25 @@ export const TreatmentSchema: GenMessage<Treatment> = /*@__PURE__*/
   messageDesc(file_dental_v1_patient, 1);
 
 /**
- * One version of a medical alert: what a dentist must know about a patient before
+ * One version of a medical alert: what a doctor must know about a patient before
  * treating them (allergies, medications, conditions, important notes). Shared by
  * every clinic that treats the patient, like Patient.
  *
  * Versions are never changed or deleted. Editing an alert records a new version
  * with the same entry_id; removing it records a version with removed = true. The
- * current state of an alert is its version with the latest recorded_at (ties: the
- * larger id); the alert no longer applies when that version is removed.
+ * current state of an alert is its version that no other version replaces (see
+ * replaces_id); when there are several (edited at the same time on different
+ * installations), the one with the latest recorded_at (ties: the larger id). A
+ * replaced version is never current, whatever its recorded_at: times on a clock
+ * running ahead are all taken as the server's time, so they cannot order a chain
+ * of edits. The alert no longer applies when its current version is removed. Clinics
+ * only receive current versions (SyncService.Pull, PatientService); every version
+ * is shown in the admin panel (AdminService.GetPatient).
  *
  * Who recorded it is set by the client (recorded_by); the clinic, the installation
  * and the time the server received it are set by the server (MedicalAlertRecord).
+ * Who recorded a version and where are shown only in the admin panel: clinics
+ * receive alerts without recorded_by and without a MedicalAlertRecord.
  * Text is sent trimmed; lengths count characters, not bytes.
  *
  * @generated from message dental.v1.MedicalAlert
@@ -220,8 +236,9 @@ export type MedicalAlert = Message<"dental.v1.MedicalAlert"> & {
   entryId: Uint8Array;
 
   /**
-   * The version this one edits, or empty for the first version. Two versions
-   * replacing the same one were made at the same time on different installations.
+   * The version this one edits (the current one the installation had), or empty
+   * for the first version. Two versions replacing the same one were made at the
+   * same time on different installations.
    *
    * @generated from field: bytes replaces_id = 3;
    */
@@ -274,7 +291,8 @@ export type MedicalAlert = Message<"dental.v1.MedicalAlert"> & {
 
   /**
    * The account logged in on the installation when it was recorded (16 bytes),
-   * offline too: it may differ from the session that pushes it.
+   * offline too: it may differ from the session that pushes it. Always empty in
+   * what clinics receive (SyncService.Pull, PatientService).
    *
    * @generated from field: bytes recorded_by = 11;
    */
@@ -290,8 +308,10 @@ export const MedicalAlertSchema: GenMessage<MedicalAlert> = /*@__PURE__*/
 
 /**
  * A medical alert version as the server stores it, with what only the server
- * sets. Names are the ones at the time the server received it, so they stay
- * even if the account, clinic or installation is renamed or deleted later.
+ * sets: who recorded it and where. Only the admin panel receives it
+ * (AdminService.GetPatient). Names are the ones at the time the server received
+ * it, so they stay even if the account, clinic or installation is renamed or
+ * deleted later.
  *
  * @generated from message dental.v1.MedicalAlertRecord
  */
@@ -427,12 +447,14 @@ export type GetPatientHistoryResponse = Message<"dental.v1.GetPatientHistoryResp
   treatments: TreatmentHistoryEntry[];
 
   /**
-   * Every version of every medical alert of the patient, from every clinic, the
-   * latest recorded first (removed alerts too: see MedicalAlert).
+   * The current version of each medical alert of the patient that still applies
+   * (removed ones left out; see MedicalAlert), from every clinic, the latest
+   * recorded first. Without who recorded them or where (recorded_by is empty):
+   * that and older versions are only shown in the admin panel.
    *
-   * @generated from field: repeated dental.v1.MedicalAlertRecord medical_alerts = 3;
+   * @generated from field: repeated dental.v1.MedicalAlert medical_alerts = 3;
    */
-  medicalAlerts: MedicalAlertRecord[];
+  medicalAlerts: MedicalAlert[];
 };
 
 /**
@@ -469,6 +491,64 @@ export const GenderSchema: GenEnum<Gender> = /*@__PURE__*/
   enumDesc(file_dental_v1_patient, 0);
 
 /**
+ * ABO blood group and Rh factor.
+ *
+ * @generated from enum dental.v1.BloodType
+ */
+export enum BloodType {
+  /**
+   * @generated from enum value: BLOOD_TYPE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: BLOOD_TYPE_A_POSITIVE = 1;
+   */
+  A_POSITIVE = 1,
+
+  /**
+   * @generated from enum value: BLOOD_TYPE_A_NEGATIVE = 2;
+   */
+  A_NEGATIVE = 2,
+
+  /**
+   * @generated from enum value: BLOOD_TYPE_B_POSITIVE = 3;
+   */
+  B_POSITIVE = 3,
+
+  /**
+   * @generated from enum value: BLOOD_TYPE_B_NEGATIVE = 4;
+   */
+  B_NEGATIVE = 4,
+
+  /**
+   * @generated from enum value: BLOOD_TYPE_AB_POSITIVE = 5;
+   */
+  AB_POSITIVE = 5,
+
+  /**
+   * @generated from enum value: BLOOD_TYPE_AB_NEGATIVE = 6;
+   */
+  AB_NEGATIVE = 6,
+
+  /**
+   * @generated from enum value: BLOOD_TYPE_O_POSITIVE = 7;
+   */
+  O_POSITIVE = 7,
+
+  /**
+   * @generated from enum value: BLOOD_TYPE_O_NEGATIVE = 8;
+   */
+  O_NEGATIVE = 8,
+}
+
+/**
+ * Describes the enum dental.v1.BloodType.
+ */
+export const BloodTypeSchema: GenEnum<BloodType> = /*@__PURE__*/
+  enumDesc(file_dental_v1_patient, 1);
+
+/**
  * @generated from enum dental.v1.MedicalAlertCategory
  */
 export enum MedicalAlertCategory {
@@ -499,7 +579,7 @@ export enum MedicalAlertCategory {
   CONDITION = 3,
 
   /**
-   * Anything else a dentist must know before treating.
+   * Anything else a doctor must know before treating.
    *
    * @generated from enum value: MEDICAL_ALERT_CATEGORY_NOTE = 4;
    */
@@ -510,7 +590,7 @@ export enum MedicalAlertCategory {
  * Describes the enum dental.v1.MedicalAlertCategory.
  */
 export const MedicalAlertCategorySchema: GenEnum<MedicalAlertCategory> = /*@__PURE__*/
-  enumDesc(file_dental_v1_patient, 1);
+  enumDesc(file_dental_v1_patient, 2);
 
 /**
  * @generated from enum dental.v1.MedicalAlertSeverity
@@ -541,7 +621,7 @@ export enum MedicalAlertSeverity {
  * Describes the enum dental.v1.MedicalAlertSeverity.
  */
 export const MedicalAlertSeveritySchema: GenEnum<MedicalAlertSeverity> = /*@__PURE__*/
-  enumDesc(file_dental_v1_patient, 2);
+  enumDesc(file_dental_v1_patient, 3);
 
 /**
  * Patients are people, unique across the whole system by their identification

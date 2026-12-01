@@ -17,7 +17,7 @@ import { AlertLogTable, CurrentAlertsTable } from "@/components/medical-alerts";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { GENDER_KEYS } from "@/pages/patients-page";
+import { BloodTypeLabel, GENDER_KEYS } from "@/pages/patients-page";
 
 const patientRoute = getRouteApi("/app/patients/$patientId");
 
@@ -96,6 +96,9 @@ export function PatientPage() {
               {patient.gender === Gender.MALE || patient.gender === Gender.FEMALE
                 ? t(GENDER_KEYS[patient.gender])
                 : t("common.empty")}
+            </Detail>
+            <Detail label={t("patients.columns.bloodType")}>
+              <BloodTypeLabel bloodType={patient.bloodType} />
             </Detail>
             <Detail label={t("patients.columns.clinics")}>{format.number(patient.clinicCount)}</Detail>
             <Detail label={t("patients.columns.treatments")}>{format.number(patient.treatmentCount)}</Detail>
