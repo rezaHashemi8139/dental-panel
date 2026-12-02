@@ -521,6 +521,7 @@
       "phone": "Phone",
       "email": "Email",
       "age": "Age",
+      "doctor": "Doctor",
       "subscription": "Subscription",
       "ownedClinics": "Owned clinics",
       "memberClinics": "Member clinics",
@@ -530,6 +531,11 @@
     },
     "disabled": "Disabled",
     "noSubscription": "No subscription",
+    "doctor": {
+      "badge": "Doctor",
+      "hint": "Only doctors can be chosen in the app as who performed a treatment.",
+      "toggle": "{{name}} is a doctor"
+    },
     "paidUntil": "Until {{date}}",
     "neverLoggedIn": "Never",
     "delete": {

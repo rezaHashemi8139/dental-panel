@@ -10,6 +10,7 @@ import { fromPersonIdentity } from "@/lib/identity";
 import { PAGE_SIZE, parsePage, parseQuery } from "@/lib/pagination";
 import { uuidToString } from "@/lib/uuid";
 import { DeleteUserDialog } from "@/components/delete-user-dialog";
+import { DoctorSwitch } from "@/components/doctor-switch";
 import { ListEmpty, ListFilters, ListPage, ListResults } from "@/components/list-page";
 import { ListPagination } from "@/components/list-pagination";
 import { ListSearch } from "@/components/list-search";
@@ -79,6 +80,7 @@ export function UsersPage() {
                 <TableHead>{t("users.columns.phone")}</TableHead>
                 <TableHead>{t("users.columns.email")}</TableHead>
                 <TableHead>{t("users.columns.age")}</TableHead>
+                <TableHead>{t("users.columns.doctor")}</TableHead>
                 <TableHead>{t("users.columns.subscription")}</TableHead>
                 <TableHead>{t("users.columns.ownedClinics")}</TableHead>
                 <TableHead>{t("users.columns.memberClinics")}</TableHead>
@@ -128,6 +130,9 @@ export function UsersPage() {
                     {/* The birth date itself on hover. */}
                     <TableCell title={age === undefined ? undefined : format.date(parseBirthDate(item.birthDate))}>
                       {age === undefined ? t("common.empty") : format.number(age)}
+                    </TableCell>
+                    <TableCell>
+                      <DoctorSwitch user={user} isDoctor={item.isDoctor} />
                     </TableCell>
                     <TableCell>
                       {item.planName ? (

@@ -38,6 +38,7 @@ import { CancelSubscriptionDialog } from "@/components/cancel-subscription-dialo
 import { DeleteSubscriptionDialog } from "@/components/delete-subscription-dialog";
 import { DeleteUserDialog } from "@/components/delete-user-dialog";
 import { Detail } from "@/components/detail";
+import { DoctorSwitch } from "@/components/doctor-switch";
 import { ListEmpty, ListFilters, ListPage, ListResults } from "@/components/list-page";
 import { ListPagination } from "@/components/list-pagination";
 import { ListSearch } from "@/components/list-search";
@@ -418,6 +419,12 @@ function UserDetails({
               {user.email || t("common.empty")}
             </Detail>
             <Detail label={t("subscriptions.user.createdAt")}>{format.date(user.createdAt)}</Detail>
+            {user.user && (
+              <Detail label={t("users.columns.doctor")}>
+                <DoctorSwitch user={user.user} isDoctor={user.isDoctor} />
+                <span className="block text-xs font-normal text-muted-foreground">{t("users.doctor.hint")}</span>
+              </Detail>
+            )}
           </dl>
         </CardContent>
       </Card>

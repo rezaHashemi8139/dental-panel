@@ -17,7 +17,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file dental/v1/member.proto.
  */
 export const file_dental_v1_member: GenFile = /*@__PURE__*/
-  fileDesc("ChZkZW50YWwvdjEvbWVtYmVyLnByb3RvEglkZW50YWwudjEijQEKBk1lbWJlchIdCgR1c2VyGAEgASgLMg8uZGVudGFsLnYxLlVzZXISEAoIaXNfb3duZXIYAiABKAgSEAoIaXNfYWRtaW4YAyABKAgSLAoIYWRkZWRfYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhIKCmJpcnRoX2RhdGUYBSABKAkiFAoSTGlzdE1lbWJlcnNSZXF1ZXN0IjkKE0xpc3RNZW1iZXJzUmVzcG9uc2USIgoHbWVtYmVycxgBIAMoCzIRLmRlbnRhbC52MS5NZW1iZXIiRgoPRmluZFVzZXJSZXF1ZXN0EjMKCGlkZW50aXR5GAEgASgLMhkuZGVudGFsLnYxLlBlcnNvbklkZW50aXR5Qga6SAPIAQEiMQoQRmluZFVzZXJSZXNwb25zZRIdCgR1c2VyGAEgASgLMg8uZGVudGFsLnYxLlVzZXIiywMKEUNyZWF0ZVVzZXJSZXF1ZXN0EjMKCGlkZW50aXR5GAEgASgLMhkuZGVudGFsLnYxLlBlcnNvbklkZW50aXR5Qga6SAPIAQESLwoIdXNlcm5hbWUYAiABKAlCHbpIGnIYMhZeW0EtWmEtejAtOS5fLV17MywzMn0kEusBChJ0ZW1wb3JhcnlfcGFzc3dvcmQYAyABKAlCzgG6SMoBugHBAQoNd2Vha19wYXNzd29yZBJUbXVzdCBoYXZlIGF0IGxlYXN0IDggY2hhcmFjdGVycywgYSBsb3dlcmNhc2UgbGV0dGVyLCBhbiB1cHBlcmNhc2UgbGV0dGVyIGFuZCBhIGRpZ2l0GlpzaXplKHRoaXMpID49IDggJiYgdGhpcy5tYXRjaGVzKCdbYS16XScpICYmIHRoaXMubWF0Y2hlcygnW0EtWl0nKSAmJiB0aGlzLm1hdGNoZXMoJ1swLTldJylyAxiAAhIcCglmdWxsX25hbWUYBCABKAlCCbpIBnIEEAEYZBImCgVwaG9uZRgFIAEoCUIXukgUchIyEF5cKz9bMC05XXs3LDE1fSQSHAoFZW1haWwYBiABKAlCDbpICtgBAXIFGP4BYAEiRAoSQ3JlYXRlVXNlclJlc3BvbnNlEh0KBHVzZXIYASABKAsyDy5kZW50YWwudjEuVXNlchIPCgdjcmVhdGVkGAIgASgIIk4KEEFkZE1lbWJlclJlcXVlc3QSEAoIaXNfYWRtaW4YAiABKAgSGAoHdXNlcl9pZBgDIAEoDEIHukgEegJoEEoECAEQAlIIdXNlcm5hbWUiNgoRQWRkTWVtYmVyUmVzcG9uc2USIQoGbWVtYmVyGAEgASgLMhEuZGVudGFsLnYxLk1lbWJlciIvChNSZW1vdmVNZW1iZXJSZXF1ZXN0EhgKB3VzZXJfaWQYASABKAxCB7pIBHoCaBAiFgoUUmVtb3ZlTWVtYmVyUmVzcG9uc2UiQwoVU2V0TWVtYmVyQWRtaW5SZXF1ZXN0EhgKB3VzZXJfaWQYASABKAxCB7pIBHoCaBASEAoIaXNfYWRtaW4YAiABKAgiOwoWU2V0TWVtYmVyQWRtaW5SZXNwb25zZRIhCgZtZW1iZXIYASABKAsyES5kZW50YWwudjEuTWVtYmVyInEKGVNldE1lbWJlckJpcnRoRGF0ZVJlcXVlc3QSGAoHdXNlcl9pZBgBIAEoDEIHukgEegJoEBI6CgpiaXJ0aF9kYXRlGAIgASgJQia6SCNyITIfXihbMC05XXs0fS1bMC05XXsyfS1bMC05XXsyfSk/JCI/ChpTZXRNZW1iZXJCaXJ0aERhdGVSZXNwb25zZRIhCgZtZW1iZXIYASABKAsyES5kZW50YWwudjEuTWVtYmVyMs4ECg1NZW1iZXJTZXJ2aWNlEk4KC0xpc3RNZW1iZXJzEh0uZGVudGFsLnYxLkxpc3RNZW1iZXJzUmVxdWVzdBoeLmRlbnRhbC52MS5MaXN0TWVtYmVyc1Jlc3BvbnNlIgASRQoIRmluZFVzZXISGi5kZW50YWwudjEuRmluZFVzZXJSZXF1ZXN0GhsuZGVudGFsLnYxLkZpbmRVc2VyUmVzcG9uc2UiABJLCgpDcmVhdGVVc2VyEhwuZGVudGFsLnYxLkNyZWF0ZVVzZXJSZXF1ZXN0Gh0uZGVudGFsLnYxLkNyZWF0ZVVzZXJSZXNwb25zZSIAEkgKCUFkZE1lbWJlchIbLmRlbnRhbC52MS5BZGRNZW1iZXJSZXF1ZXN0GhwuZGVudGFsLnYxLkFkZE1lbWJlclJlc3BvbnNlIgASUQoMUmVtb3ZlTWVtYmVyEh4uZGVudGFsLnYxLlJlbW92ZU1lbWJlclJlcXVlc3QaHy5kZW50YWwudjEuUmVtb3ZlTWVtYmVyUmVzcG9uc2UiABJXCg5TZXRNZW1iZXJBZG1pbhIgLmRlbnRhbC52MS5TZXRNZW1iZXJBZG1pblJlcXVlc3QaIS5kZW50YWwudjEuU2V0TWVtYmVyQWRtaW5SZXNwb25zZSIAEmMKElNldE1lbWJlckJpcnRoRGF0ZRIkLmRlbnRhbC52MS5TZXRNZW1iZXJCaXJ0aERhdGVSZXF1ZXN0GiUuZGVudGFsLnYxLlNldE1lbWJlckJpcnRoRGF0ZVJlc3BvbnNlIgBiBnByb3RvMw", [file_buf_validate_validate, file_dental_v1_auth, file_dental_v1_person, file_google_protobuf_timestamp]);
+  fileDesc("ChZkZW50YWwvdjEvbWVtYmVyLnByb3RvEglkZW50YWwudjEioAEKBk1lbWJlchIdCgR1c2VyGAEgASgLMg8uZGVudGFsLnYxLlVzZXISEAoIaXNfb3duZXIYAiABKAgSEAoIaXNfYWRtaW4YAyABKAgSLAoIYWRkZWRfYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhIKCmJpcnRoX2RhdGUYBSABKAkSEQoJaXNfZG9jdG9yGAYgASgIIhQKEkxpc3RNZW1iZXJzUmVxdWVzdCI5ChNMaXN0TWVtYmVyc1Jlc3BvbnNlEiIKB21lbWJlcnMYASADKAsyES5kZW50YWwudjEuTWVtYmVyIkYKD0ZpbmRVc2VyUmVxdWVzdBIzCghpZGVudGl0eRgBIAEoCzIZLmRlbnRhbC52MS5QZXJzb25JZGVudGl0eUIGukgDyAEBIkQKEEZpbmRVc2VyUmVzcG9uc2USHQoEdXNlchgBIAEoCzIPLmRlbnRhbC52MS5Vc2VyEhEKCWlzX2RvY3RvchgCIAEoCCLeAwoRQ3JlYXRlVXNlclJlcXVlc3QSMwoIaWRlbnRpdHkYASABKAsyGS5kZW50YWwudjEuUGVyc29uSWRlbnRpdHlCBrpIA8gBARIvCgh1c2VybmFtZRgCIAEoCUIdukgachgyFl5bQS1aYS16MC05Ll8tXXszLDMyfSQS6wEKEnRlbXBvcmFyeV9wYXNzd29yZBgDIAEoCULOAbpIygG6AcEBCg13ZWFrX3Bhc3N3b3JkElRtdXN0IGhhdmUgYXQgbGVhc3QgOCBjaGFyYWN0ZXJzLCBhIGxvd2VyY2FzZSBsZXR0ZXIsIGFuIHVwcGVyY2FzZSBsZXR0ZXIgYW5kIGEgZGlnaXQaWnNpemUodGhpcykgPj0gOCAmJiB0aGlzLm1hdGNoZXMoJ1thLXpdJykgJiYgdGhpcy5tYXRjaGVzKCdbQS1aXScpICYmIHRoaXMubWF0Y2hlcygnWzAtOV0nKXIDGIACEhwKCWZ1bGxfbmFtZRgEIAEoCUIJukgGcgQQARhkEiYKBXBob25lGAUgASgJQhe6SBRyEjIQXlwrP1swLTldezcsMTV9JBIcCgVlbWFpbBgGIAEoCUINukgK2AEBcgUY/gFgARIRCglpc19kb2N0b3IYByABKAgiVwoSQ3JlYXRlVXNlclJlc3BvbnNlEh0KBHVzZXIYASABKAsyDy5kZW50YWwudjEuVXNlchIPCgdjcmVhdGVkGAIgASgIEhEKCWlzX2RvY3RvchgDIAEoCCJOChBBZGRNZW1iZXJSZXF1ZXN0EhAKCGlzX2FkbWluGAIgASgIEhgKB3VzZXJfaWQYAyABKAxCB7pIBHoCaBBKBAgBEAJSCHVzZXJuYW1lIjYKEUFkZE1lbWJlclJlc3BvbnNlEiEKBm1lbWJlchgBIAEoCzIRLmRlbnRhbC52MS5NZW1iZXIiLwoTUmVtb3ZlTWVtYmVyUmVxdWVzdBIYCgd1c2VyX2lkGAEgASgMQge6SAR6AmgQIhYKFFJlbW92ZU1lbWJlclJlc3BvbnNlIkMKFVNldE1lbWJlckFkbWluUmVxdWVzdBIYCgd1c2VyX2lkGAEgASgMQge6SAR6AmgQEhAKCGlzX2FkbWluGAIgASgIIjsKFlNldE1lbWJlckFkbWluUmVzcG9uc2USIQoGbWVtYmVyGAEgASgLMhEuZGVudGFsLnYxLk1lbWJlciJxChlTZXRNZW1iZXJCaXJ0aERhdGVSZXF1ZXN0EhgKB3VzZXJfaWQYASABKAxCB7pIBHoCaBASOgoKYmlydGhfZGF0ZRgCIAEoCUImukgjciEyH14oWzAtOV17NH0tWzAtOV17Mn0tWzAtOV17Mn0pPyQiPwoaU2V0TWVtYmVyQmlydGhEYXRlUmVzcG9uc2USIQoGbWVtYmVyGAEgASgLMhEuZGVudGFsLnYxLk1lbWJlciJFChZTZXRNZW1iZXJEb2N0b3JSZXF1ZXN0EhgKB3VzZXJfaWQYASABKAxCB7pIBHoCaBASEQoJaXNfZG9jdG9yGAIgASgIIjwKF1NldE1lbWJlckRvY3RvclJlc3BvbnNlEiEKBm1lbWJlchgBIAEoCzIRLmRlbnRhbC52MS5NZW1iZXIyqgUKDU1lbWJlclNlcnZpY2USTgoLTGlzdE1lbWJlcnMSHS5kZW50YWwudjEuTGlzdE1lbWJlcnNSZXF1ZXN0Gh4uZGVudGFsLnYxLkxpc3RNZW1iZXJzUmVzcG9uc2UiABJFCghGaW5kVXNlchIaLmRlbnRhbC52MS5GaW5kVXNlclJlcXVlc3QaGy5kZW50YWwudjEuRmluZFVzZXJSZXNwb25zZSIAEksKCkNyZWF0ZVVzZXISHC5kZW50YWwudjEuQ3JlYXRlVXNlclJlcXVlc3QaHS5kZW50YWwudjEuQ3JlYXRlVXNlclJlc3BvbnNlIgASSAoJQWRkTWVtYmVyEhsuZGVudGFsLnYxLkFkZE1lbWJlclJlcXVlc3QaHC5kZW50YWwudjEuQWRkTWVtYmVyUmVzcG9uc2UiABJRCgxSZW1vdmVNZW1iZXISHi5kZW50YWwudjEuUmVtb3ZlTWVtYmVyUmVxdWVzdBofLmRlbnRhbC52MS5SZW1vdmVNZW1iZXJSZXNwb25zZSIAElcKDlNldE1lbWJlckFkbWluEiAuZGVudGFsLnYxLlNldE1lbWJlckFkbWluUmVxdWVzdBohLmRlbnRhbC52MS5TZXRNZW1iZXJBZG1pblJlc3BvbnNlIgASYwoSU2V0TWVtYmVyQmlydGhEYXRlEiQuZGVudGFsLnYxLlNldE1lbWJlckJpcnRoRGF0ZVJlcXVlc3QaJS5kZW50YWwudjEuU2V0TWVtYmVyQmlydGhEYXRlUmVzcG9uc2UiABJaCg9TZXRNZW1iZXJEb2N0b3ISIS5kZW50YWwudjEuU2V0TWVtYmVyRG9jdG9yUmVxdWVzdBoiLmRlbnRhbC52MS5TZXRNZW1iZXJEb2N0b3JSZXNwb25zZSIAYgZwcm90bzM", [file_buf_validate_validate, file_dental_v1_auth, file_dental_v1_person, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message dental.v1.Member
@@ -53,6 +53,13 @@ export type Member = Message<"dental.v1.Member"> & {
    * @generated from field: string birth_date = 5;
    */
   birthDate: string;
+
+  /**
+   * The account is a doctor: it may be chosen as Treatment.performed_by.
+   *
+   * @generated from field: bool is_doctor = 6;
+   */
+  isDoctor: boolean;
 };
 
 /**
@@ -117,6 +124,13 @@ export type FindUserResponse = Message<"dental.v1.FindUserResponse"> & {
    * @generated from field: dental.v1.User user = 1;
    */
   user?: User | undefined;
+
+  /**
+   * The account is a doctor: it may be chosen as Treatment.performed_by.
+   *
+   * @generated from field: bool is_doctor = 2;
+   */
+  isDoctor: boolean;
 };
 
 /**
@@ -170,6 +184,13 @@ export type CreateUserRequest = Message<"dental.v1.CreateUserRequest"> & {
    * @generated from field: string email = 6;
    */
   email: string;
+
+  /**
+   * The person is a doctor (see Member.is_doctor).
+   *
+   * @generated from field: bool is_doctor = 7;
+   */
+  isDoctor: boolean;
 };
 
 /**
@@ -194,6 +215,14 @@ export type CreateUserResponse = Message<"dental.v1.CreateUserResponse"> & {
    * @generated from field: bool created = 2;
    */
   created: boolean;
+
+  /**
+   * The account is a doctor: as asked for a new account; for an existing one, as
+   * it already was (CreateUser changes nothing; see SetMemberDoctor).
+   *
+   * @generated from field: bool is_doctor = 3;
+   */
+  isDoctor: boolean;
 };
 
 /**
@@ -361,15 +390,58 @@ export const SetMemberBirthDateResponseSchema: GenMessage<SetMemberBirthDateResp
   messageDesc(file_dental_v1_member, 14);
 
 /**
+ * @generated from message dental.v1.SetMemberDoctorRequest
+ */
+export type SetMemberDoctorRequest = Message<"dental.v1.SetMemberDoctorRequest"> & {
+  /**
+   * 16 raw UUID bytes.
+   *
+   * @generated from field: bytes user_id = 1;
+   */
+  userId: Uint8Array;
+
+  /**
+   * @generated from field: bool is_doctor = 2;
+   */
+  isDoctor: boolean;
+};
+
+/**
+ * Describes the message dental.v1.SetMemberDoctorRequest.
+ * Use `create(SetMemberDoctorRequestSchema)` to create a new message.
+ */
+export const SetMemberDoctorRequestSchema: GenMessage<SetMemberDoctorRequest> = /*@__PURE__*/
+  messageDesc(file_dental_v1_member, 15);
+
+/**
+ * @generated from message dental.v1.SetMemberDoctorResponse
+ */
+export type SetMemberDoctorResponse = Message<"dental.v1.SetMemberDoctorResponse"> & {
+  /**
+   * @generated from field: dental.v1.Member member = 1;
+   */
+  member?: Member | undefined;
+};
+
+/**
+ * Describes the message dental.v1.SetMemberDoctorResponse.
+ * Use `create(SetMemberDoctorResponseSchema)` to create a new message.
+ */
+export const SetMemberDoctorResponseSchema: GenMessage<SetMemberDoctorResponse> = /*@__PURE__*/
+  messageDesc(file_dental_v1_member, 16);
+
+/**
  * Accounts and who may use a clinic's app. Membership is per clinic: a member may
  * log in on every installation of the clinic. Every call works on the clinic of
  * the session's installation and needs a session of an admin of that clinic,
  * except ListMembers which any member may call.
  *
- * The server only knows the owner, the members and the admin flag. Roles (doctor,
- * secretary, accountant...) and their permissions live in the local database, so
- * a clinic can also keep people who have an account but no access to its app,
- * e.g. a doctor who only treats patients there (FindUser / CreateUser give their id).
+ * The server only knows the owner, the members, the admin flag and which accounts
+ * are doctors (is_doctor: who may perform treatments, see Treatment.performed_by).
+ * Other roles (secretary, accountant...) and their permissions live in the local
+ * database, so a clinic can also keep people who have an account but no access to
+ * its app, e.g. a doctor who only treats patients there (FindUser / CreateUser give
+ * their id).
  *
  * Accounts are unique by identification code (PersonIdentity): the same person has
  * one account in every clinic.
@@ -450,6 +522,19 @@ export const MemberService: GenService<{
     methodKind: "unary";
     input: typeof SetMemberBirthDateRequestSchema;
     output: typeof SetMemberBirthDateResponseSchema;
+  },
+  /**
+   * Marks a member as a doctor or not (also themself). It belongs to the account,
+   * like the birth date, so the member's other clinics see it too; system
+   * administrators can also change it (AdminService.SetUserDoctor). Treatments
+   * already recorded keep who performed them. Fails with NOT_FOUND "user_not_found".
+   *
+   * @generated from rpc dental.v1.MemberService.SetMemberDoctor
+   */
+  setMemberDoctor: {
+    methodKind: "unary";
+    input: typeof SetMemberDoctorRequestSchema;
+    output: typeof SetMemberDoctorResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_dental_v1_member, 0);

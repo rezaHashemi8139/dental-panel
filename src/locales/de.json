@@ -521,6 +521,7 @@
       "phone": "Telefon",
       "email": "E-Mail",
       "age": "Alter",
+      "doctor": "Arzt",
       "subscription": "Abonnement",
       "ownedClinics": "Eigene Praxen",
       "memberClinics": "Mitglied in Praxen",
@@ -530,6 +531,11 @@
     },
     "disabled": "Deaktiviert",
     "noSubscription": "Kein Abonnement",
+    "doctor": {
+      "badge": "Arzt",
+      "hint": "Nur Ärzte können in der App als behandelnde Person ausgewählt werden.",
+      "toggle": "{{name}} ist Arzt"
+    },
     "paidUntil": "Bis {{date}}",
     "neverLoggedIn": "Nie",
     "delete": {

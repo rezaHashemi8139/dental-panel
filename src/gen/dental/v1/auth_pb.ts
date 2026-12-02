@@ -567,6 +567,15 @@ export const UpdateProfileResponseSchema: GenMessage<UpdateProfileResponse> = /*
  * works again once those 15 minutes have passed. A correct password clears the
  * account's count. Administrators are counted apart from users.
  *
+ * Login is also locked per installation, whatever the account and address: on the
+ * 10th wrong password in a row there (for any accounts), Login on that installation
+ * fails with RESOURCE_EXHAUSTED "installation_locked", without checking the password
+ * or counting the attempt, for 5 minutes; each further lock lasts twice the one
+ * before, up to 24 hours. The 10th wrong password itself already fails with
+ * "installation_locked". A successful Login on the installation (billing-only too)
+ * clears all of it. InstallationService.GetLoginLockout says until when it is locked.
+ * This is kept in the database and counted in server time.
+ *
  * @generated from service dental.v1.AuthService
  */
 export const AuthService: GenService<{
@@ -593,7 +602,7 @@ export const AuthService: GenService<{
    * force that covers this clinic and this installation.
    *
    * Fails with:
-   * - RESOURCE_EXHAUSTED "too_many_attempts" (see above);
+   * - RESOURCE_EXHAUSTED "too_many_attempts" / "installation_locked" (see above);
    * - UNAUTHENTICATED "invalid_installation" / "invalid_credentials";
    * - PERMISSION_DENIED "installation_revoked" / "user_disabled" / "not_a_member";
    * - FAILED_PRECONDITION "no_clinic": the installation was registered before clinics

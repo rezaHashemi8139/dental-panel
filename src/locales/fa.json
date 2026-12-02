@@ -521,6 +521,7 @@
       "phone": "تلفن",
       "email": "ایمیل",
       "age": "سن",
+      "doctor": "پزشک",
       "subscription": "اشتراک",
       "ownedClinics": "مطب‌های مالک",
       "memberClinics": "مطب‌های عضو",
@@ -530,6 +531,11 @@
     },
     "disabled": "غیرفعال",
     "noSubscription": "بدون اشتراک",
+    "doctor": {
+      "badge": "پزشک",
+      "hint": "فقط پزشکان را می‌توان در برنامه به‌عنوان انجام‌دهندهٔ درمان انتخاب کرد.",
+      "toggle": "{{name}} پزشک است"
+    },
     "paidUntil": "تا {{date}}",
     "neverLoggedIn": "وارد نشده",
     "delete": {

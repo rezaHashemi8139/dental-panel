@@ -19,7 +19,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file dental/v1/installation.proto.
  */
 export const file_dental_v1_installation: GenFile = /*@__PURE__*/
-  fileDesc("ChxkZW50YWwvdjEvaW5zdGFsbGF0aW9uLnByb3RvEglkZW50YWwudjEiEwoRRGVhY3RpdmF0ZVJlcXVlc3QiFAoSRGVhY3RpdmF0ZVJlc3BvbnNlIo0CCgtNYWNoaW5lSW5mbxIgCg9tYWNoaW5lX2lkX2hhc2gYASABKAxCB7pIBHoCaCASGgoIaG9zdG5hbWUYAiABKAlCCLpIBXIDGP8BEhgKB29zX25hbWUYAyABKAlCB7pIBHICGGQSGwoKb3NfdmVyc2lvbhgEIAEoCUIHukgEcgIYMhIbCgljcHVfbW9kZWwYBSABKAlCCLpIBXIDGMgBEhEKCWNwdV9jb3JlcxgGIAEoDRIUCgxtZW1vcnlfYnl0ZXMYByABKAQSJQoNbWFjX2FkZHJlc3NlcxgIIAMoCUIOukgLkgEIECAiBHICGEASHAoLYXBwX3ZlcnNpb24YCSABKAlCB7pIBHICGDIiqAIKCkNsaW5pY0luZm8SGAoEbmFtZRgBIAEoCUIKukgHcgUQARjIARI1Cg5saWNlbnNlX251bWJlchgCIAEoCUIdukgachgyFl5bQS1aYS16MC05Li8tXXszLDMyfSQSJgoFcGhvbmUYAyABKAlCF7pIFHISMhBeXCs/WzAtOV17NywxNX0kEhgKB2NpdHlfaWQYCCABKA1CB7pIBCoCIAASGwoHYWRkcmVzcxgFIAEoCUIKukgHcgUQARj0AxIsCgtwb3N0YWxfY29kZRgGIAEoCUIXukgUchIyEF4oWzAtOV17NSwxMH0pPyQSMAoIbG9jYXRpb24YByABKAsyFi5kZW50YWwudjEuR2VvTG9jYXRpb25CBrpIA8gBAUoECAQQBVIEY2l0eSLTAQoLR2VvTG9jYXRpb24SKQoIbGF0aXR1ZGUYASABKAFCF7pIFBISGQAAAAAAgFZAKQAAAAAAgFbAEioKCWxvbmdpdHVkZRgCIAEoAUIXukgUEhIZAAAAAACAZkApAAAAAACAZsA6bbpIahpoCgxsb2NhdGlvbl9zZXQSKWxhdGl0dWRlIGFuZCBsb25naXR1ZGUgbXVzdCBub3QgYm90aCBiZSAwGi10aGlzLmxhdGl0dWRlICE9IDAuMCB8fCB0aGlzLmxvbmdpdHVkZSAhPSAwLjAiywMKCE5ld093bmVyEi8KCHVzZXJuYW1lGAEgASgJQh26SBpyGDIWXltBLVphLXowLTkuXy1dezMsMzJ9JBLhAQoIcGFzc3dvcmQYAiABKAlCzgG6SMoBugHBAQoNd2Vha19wYXNzd29yZBJUbXVzdCBoYXZlIGF0IGxlYXN0IDggY2hhcmFjdGVycywgYSBsb3dlcmNhc2UgbGV0dGVyLCBhbiB1cHBlcmNhc2UgbGV0dGVyIGFuZCBhIGRpZ2l0GlpzaXplKHRoaXMpID49IDggJiYgdGhpcy5tYXRjaGVzKCdbYS16XScpICYmIHRoaXMubWF0Y2hlcygnW0EtWl0nKSAmJiB0aGlzLm1hdGNoZXMoJ1swLTldJylyAxiAAhIcCglmdWxsX25hbWUYAyABKAlCCbpIBnIEEAEYZBImCgVwaG9uZRgFIAEoCUIXukgUchIyEF5cKz9bMC05XXs3LDE1fSQSMwoIaWRlbnRpdHkYBiABKAsyGS5kZW50YWwudjEuUGVyc29uSWRlbnRpdHlCBrpIA8gBARIcCgVlbWFpbBgHIAEoCUINukgK2AEBcgUY/gFgAUoECAQQBVILbmF0aW9uYWxfaWQiiAEKDUV4aXN0aW5nT3duZXISGwoIdXNlcm5hbWUYASABKAlCCbpIBnIEEAEYQBIaCghwYXNzd29yZBgCIAEoCUIIukgFcgMogAgSKwoIaWRlbnRpdHkYBCABKAsyGS5kZW50YWwudjEuUGVyc29uSWRlbnRpdHlKBAgDEARSC25hdGlvbmFsX2lkIkcKDkV4aXN0aW5nQ2xpbmljEjUKDmxpY2Vuc2VfbnVtYmVyGAEgASgJQh26SBpyGDIWXltBLVphLXowLTkuLy1dezMsMzJ9JCKgAgoPUmVnaXN0ZXJSZXF1ZXN0Ei8KB21hY2hpbmUYASABKAsyFi5kZW50YWwudjEuTWFjaGluZUluZm9CBrpIA8gBARInCgZjbGluaWMYAiABKAsyFS5kZW50YWwudjEuQ2xpbmljSW5mb0gAEjQKD2V4aXN0aW5nX2NsaW5pYxgGIAEoCzIZLmRlbnRhbC52MS5FeGlzdGluZ0NsaW5pY0gAEigKCW5ld19vd25lchgDIAEoCzITLmRlbnRhbC52MS5OZXdPd25lckgBEjIKDmV4aXN0aW5nX293bmVyGAQgASgLMhguZGVudGFsLnYxLkV4aXN0aW5nT3duZXJIAUIPCgZ0YXJnZXQSBbpIAggBQg4KBW93bmVyEgW6SAIIASL3AQoQUmVnaXN0ZXJSZXNwb25zZRIXCg9pbnN0YWxsYXRpb25faWQYASABKAwSGwoTaW5zdGFsbGF0aW9uX3NlY3JldBgCIAEoDBIVCg1rbm93bl9tYWNoaW5lGAMgASgIEi8KC3NlcnZlcl90aW1lGAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIeCgVvd25lchgFIAEoCzIPLmRlbnRhbC52MS5Vc2VyEhEKCWNsaW5pY19pZBgGIAEoDBIyChFmcmVlX3N1YnNjcmlwdGlvbhgHIAEoCzIXLmRlbnRhbC52MS5TdWJzY3JpcHRpb24iTwoUTGlzdE15Q2xpbmljc1JlcXVlc3QSGwoIdXNlcm5hbWUYASABKAlCCbpIBnIEEAEYQBIaCghwYXNzd29yZBgCIAEoCUIIukgFcgMogAgi4QEKFUxpc3RNeUNsaW5pY3NSZXNwb25zZRIdCgR1c2VyGAEgASgLMg8uZGVudGFsLnYxLlVzZXISGAoQaWRlbnRpdHlfb25fZmlsZRgCIAEoCBIkCgdjbGluaWNzGAMgAygLMhMuZGVudGFsLnYxLk15Q2xpbmljEjgKFHN1YnNjcmlwdGlvbl9lbmRzX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBITCgttYXhfY2xpbmljcxgFIAEoDRIaChJvd25lZF9jbGluaWNfY291bnQYBiABKA0iowIKCE15Q2xpbmljEgoKAmlkGAEgASgMEgwKBG5hbWUYAiABKAkSFgoObGljZW5zZV9udW1iZXIYAyABKAkSDAoEY2l0eRgEIAEoCRIPCgdjaXR5X2lkGAwgASgNEg8KB2FkZHJlc3MYBSABKAkSEAoIaXNfb3duZXIYBiABKAgSFwoPb3duZXJfZnVsbF9uYW1lGAcgASgJEhoKEmluc3RhbGxhdGlvbl9jb3VudBgIIAEoDRIZChFtYXhfaW5zdGFsbGF0aW9ucxgJIAEoDRI4ChRzdWJzY3JpcHRpb25fZW5kc19hdBgKIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGQoRY2Fubm90X2FkZF9yZWFzb24YCyABKAkiEwoRTGlzdENpdGllc1JlcXVlc3QiPAoSTGlzdENpdGllc1Jlc3BvbnNlEiYKCXByb3ZpbmNlcxgBIAMoCzITLmRlbnRhbC52MS5Qcm92aW5jZSJFCghQcm92aW5jZRIKCgJpZBgBIAEoDRIMCgRuYW1lGAIgASgJEh8KBmNpdGllcxgDIAMoCzIPLmRlbnRhbC52MS5DaXR5IiAKBENpdHkSCgoCaWQYASABKA0SDAoEbmFtZRgCIAEoCTLMAgoTSW5zdGFsbGF0aW9uU2VydmljZRJFCghSZWdpc3RlchIaLmRlbnRhbC52MS5SZWdpc3RlclJlcXVlc3QaGy5kZW50YWwudjEuUmVnaXN0ZXJSZXNwb25zZSIAElQKDUxpc3RNeUNsaW5pY3MSHy5kZW50YWwudjEuTGlzdE15Q2xpbmljc1JlcXVlc3QaIC5kZW50YWwudjEuTGlzdE15Q2xpbmljc1Jlc3BvbnNlIgASSwoKTGlzdENpdGllcxIcLmRlbnRhbC52MS5MaXN0Q2l0aWVzUmVxdWVzdBodLmRlbnRhbC52MS5MaXN0Q2l0aWVzUmVzcG9uc2UiABJLCgpEZWFjdGl2YXRlEhwuZGVudGFsLnYxLkRlYWN0aXZhdGVSZXF1ZXN0Gh0uZGVudGFsLnYxLkRlYWN0aXZhdGVSZXNwb25zZSIAYgZwcm90bzM", [file_buf_validate_validate, file_dental_v1_auth, file_dental_v1_person, file_dental_v1_subscription, file_google_protobuf_timestamp]);
+  fileDesc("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IAEoCzIWLmRlbnRhbC52MS5NYWNoaW5lSW5mb0IGukgDyAEBEicKBmNsaW5pYxgCIAEoCzIVLmRlbnRhbC52MS5DbGluaWNJbmZvSAASNAoPZXhpc3RpbmdfY2xpbmljGAYgASgLMhkuZGVudGFsLnYxLkV4aXN0aW5nQ2xpbmljSAASKAoJbmV3X293bmVyGAMgASgLMhMuZGVudGFsLnYxLk5ld093bmVySAESMgoOZXhpc3Rpbmdfb3duZXIYBCABKAsyGC5kZW50YWwudjEuRXhpc3RpbmdPd25lckgBQg8KBnRhcmdldBIFukgCCAFCDgoFb3duZXISBbpIAggBIvcBChBSZWdpc3RlclJlc3BvbnNlEhcKD2luc3RhbGxhdGlvbl9pZBgBIAEoDBIbChNpbnN0YWxsYXRpb25fc2VjcmV0GAIgASgMEhUKDWtub3duX21hY2hpbmUYAyABKAgSLwoLc2VydmVyX3RpbWUYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEh4KBW93bmVyGAUgASgLMg8uZGVudGFsLnYxLlVzZXISEQoJY2xpbmljX2lkGAYgASgMEjIKEWZyZWVfc3Vic2NyaXB0aW9uGAcgASgLMhcuZGVudGFsLnYxLlN1YnNjcmlwdGlvbiJPChRMaXN0TXlDbGluaWNzUmVxdWVzdBIbCgh1c2VybmFtZRgBIAEoCUIJukgGcgQQARhAEhoKCHBhc3N3b3JkGAIgASgJQgi6SAVyAyiACCLhAQoVTGlzdE15Q2xpbmljc1Jlc3BvbnNlEh0KBHVzZXIYASABKAsyDy5kZW50YWwudjEuVXNlchIYChBpZGVudGl0eV9vbl9maWxlGAIgASgIEiQKB2NsaW5pY3MYAyADKAsyEy5kZW50YWwudjEuTXlDbGluaWMSOAoUc3Vic2NyaXB0aW9uX2VuZHNfYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhMKC21heF9jbGluaWNzGAUgASgNEhoKEm93bmVkX2NsaW5pY19jb3VudBgGIAEoDSKjAgoITXlDbGluaWMSCgoCaWQYASABKAwSDAoEbmFtZRgCIAEoCRIWCg5saWNlbnNlX251bWJlchgDIAEoCRIMCgRjaXR5GAQgASgJEg8KB2NpdHlfaWQYDCABKA0SDwoHYWRkcmVzcxgFIAEoCRIQCghpc19vd25lchgGIAEoCBIXCg9vd25lcl9mdWxsX25hbWUYByABKAkSGgoSaW5zdGFsbGF0aW9uX2NvdW50GAggASgNEhkKEW1heF9pbnN0YWxsYXRpb25zGAkgASgNEjgKFHN1YnNjcmlwdGlvbl9lbmRzX2F0GAogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIZChFjYW5ub3RfYWRkX3JlYXNvbhgLIAEoCSITChFMaXN0Q2l0aWVzUmVxdWVzdCI8ChJMaXN0Q2l0aWVzUmVzcG9uc2USJgoJcHJvdmluY2VzGAEgAygLMhMuZGVudGFsLnYxLlByb3ZpbmNlIkUKCFByb3ZpbmNlEgoKAmlkGAEgASgNEgwKBG5hbWUYAiABKAkSHwoGY2l0aWVzGAMgAygLMg8uZGVudGFsLnYxLkNpdHkiIAoEQ2l0eRIKCgJpZBgBIAEoDRIMCgRuYW1lGAIgASgJMqgDChNJbnN0YWxsYXRpb25TZXJ2aWNlEkUKCFJlZ2lzdGVyEhouZGVudGFsLnYxLlJlZ2lzdGVyUmVxdWVzdBobLmRlbnRhbC52MS5SZWdpc3RlclJlc3BvbnNlIgASVAoNTGlzdE15Q2xpbmljcxIfLmRlbnRhbC52MS5MaXN0TXlDbGluaWNzUmVxdWVzdBogLmRlbnRhbC52MS5MaXN0TXlDbGluaWNzUmVzcG9uc2UiABJLCgpMaXN0Q2l0aWVzEhwuZGVudGFsLnYxLkxpc3RDaXRpZXNSZXF1ZXN0Gh0uZGVudGFsLnYxLkxpc3RDaXRpZXNSZXNwb25zZSIAEksKCkRlYWN0aXZhdGUSHC5kZW50YWwudjEuRGVhY3RpdmF0ZVJlcXVlc3QaHS5kZW50YWwudjEuRGVhY3RpdmF0ZVJlc3BvbnNlIgASWgoPR2V0TG9naW5Mb2Nrb3V0EiEuZGVudGFsLnYxLkdldExvZ2luTG9ja291dFJlcXVlc3QaIi5kZW50YWwudjEuR2V0TG9naW5Mb2Nrb3V0UmVzcG9uc2UiAGIGcHJvdG8z", [file_buf_validate_validate, file_dental_v1_auth, file_dental_v1_person, file_dental_v1_subscription, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message dental.v1.DeactivateRequest
@@ -46,6 +46,56 @@ export type DeactivateResponse = Message<"dental.v1.DeactivateResponse"> & {
  */
 export const DeactivateResponseSchema: GenMessage<DeactivateResponse> = /*@__PURE__*/
   messageDesc(file_dental_v1_installation, 1);
+
+/**
+ * @generated from message dental.v1.GetLoginLockoutRequest
+ */
+export type GetLoginLockoutRequest = Message<"dental.v1.GetLoginLockoutRequest"> & {
+  /**
+   * 16 raw UUID bytes, from Register.
+   *
+   * @generated from field: bytes installation_id = 1;
+   */
+  installationId: Uint8Array;
+
+  /**
+   * 32 bytes, from Register.
+   *
+   * @generated from field: bytes installation_secret = 2;
+   */
+  installationSecret: Uint8Array;
+};
+
+/**
+ * Describes the message dental.v1.GetLoginLockoutRequest.
+ * Use `create(GetLoginLockoutRequestSchema)` to create a new message.
+ */
+export const GetLoginLockoutRequestSchema: GenMessage<GetLoginLockoutRequest> = /*@__PURE__*/
+  messageDesc(file_dental_v1_installation, 2);
+
+/**
+ * @generated from message dental.v1.GetLoginLockoutResponse
+ */
+export type GetLoginLockoutResponse = Message<"dental.v1.GetLoginLockoutResponse"> & {
+  /**
+   * Unset when Login is not locked.
+   *
+   * @generated from field: google.protobuf.Timestamp locked_until = 1;
+   */
+  lockedUntil?: Timestamp | undefined;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp server_time = 2;
+   */
+  serverTime?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message dental.v1.GetLoginLockoutResponse.
+ * Use `create(GetLoginLockoutResponseSchema)` to create a new message.
+ */
+export const GetLoginLockoutResponseSchema: GenMessage<GetLoginLockoutResponse> = /*@__PURE__*/
+  messageDesc(file_dental_v1_installation, 3);
 
 /**
  * Describes the computer, so the server knows where an installation runs.
@@ -120,7 +170,7 @@ export type MachineInfo = Message<"dental.v1.MachineInfo"> & {
  * Use `create(MachineInfoSchema)` to create a new message.
  */
 export const MachineInfoSchema: GenMessage<MachineInfo> = /*@__PURE__*/
-  messageDesc(file_dental_v1_installation, 2);
+  messageDesc(file_dental_v1_installation, 4);
 
 /**
  * A new clinic. Text is sent trimmed.
@@ -184,7 +234,7 @@ export type ClinicInfo = Message<"dental.v1.ClinicInfo"> & {
  * Use `create(ClinicInfoSchema)` to create a new message.
  */
 export const ClinicInfoSchema: GenMessage<ClinicInfo> = /*@__PURE__*/
-  messageDesc(file_dental_v1_installation, 3);
+  messageDesc(file_dental_v1_installation, 5);
 
 /**
  * A point on the map: WGS 84 degrees, as GPS and web maps use them.
@@ -212,7 +262,7 @@ export type GeoLocation = Message<"dental.v1.GeoLocation"> & {
  * Use `create(GeoLocationSchema)` to create a new message.
  */
 export const GeoLocationSchema: GenMessage<GeoLocation> = /*@__PURE__*/
-  messageDesc(file_dental_v1_installation, 4);
+  messageDesc(file_dental_v1_installation, 6);
 
 /**
  * A clinic owner who has no account yet: the account is created by Register.
@@ -268,7 +318,7 @@ export type NewOwner = Message<"dental.v1.NewOwner"> & {
  * Use `create(NewOwnerSchema)` to create a new message.
  */
 export const NewOwnerSchema: GenMessage<NewOwner> = /*@__PURE__*/
-  messageDesc(file_dental_v1_installation, 5);
+  messageDesc(file_dental_v1_installation, 7);
 
 /**
  * A clinic owner who already has an account (AuthService.SignUp, MemberService.CreateUser,
@@ -302,7 +352,7 @@ export type ExistingOwner = Message<"dental.v1.ExistingOwner"> & {
  * Use `create(ExistingOwnerSchema)` to create a new message.
  */
 export const ExistingOwnerSchema: GenMessage<ExistingOwner> = /*@__PURE__*/
-  messageDesc(file_dental_v1_installation, 6);
+  messageDesc(file_dental_v1_installation, 8);
 
 /**
  * A clinic registered earlier, to add another installation to it.
@@ -323,7 +373,7 @@ export type ExistingClinic = Message<"dental.v1.ExistingClinic"> & {
  * Use `create(ExistingClinicSchema)` to create a new message.
  */
 export const ExistingClinicSchema: GenMessage<ExistingClinic> = /*@__PURE__*/
-  messageDesc(file_dental_v1_installation, 7);
+  messageDesc(file_dental_v1_installation, 9);
 
 /**
  * @generated from message dental.v1.RegisterRequest
@@ -378,7 +428,7 @@ export type RegisterRequest = Message<"dental.v1.RegisterRequest"> & {
  * Use `create(RegisterRequestSchema)` to create a new message.
  */
 export const RegisterRequestSchema: GenMessage<RegisterRequest> = /*@__PURE__*/
-  messageDesc(file_dental_v1_installation, 8);
+  messageDesc(file_dental_v1_installation, 10);
 
 /**
  * @generated from message dental.v1.RegisterResponse
@@ -440,7 +490,7 @@ export type RegisterResponse = Message<"dental.v1.RegisterResponse"> & {
  * Use `create(RegisterResponseSchema)` to create a new message.
  */
 export const RegisterResponseSchema: GenMessage<RegisterResponse> = /*@__PURE__*/
-  messageDesc(file_dental_v1_installation, 9);
+  messageDesc(file_dental_v1_installation, 11);
 
 /**
  * @generated from message dental.v1.ListMyClinicsRequest
@@ -464,7 +514,7 @@ export type ListMyClinicsRequest = Message<"dental.v1.ListMyClinicsRequest"> & {
  * Use `create(ListMyClinicsRequestSchema)` to create a new message.
  */
 export const ListMyClinicsRequestSchema: GenMessage<ListMyClinicsRequest> = /*@__PURE__*/
-  messageDesc(file_dental_v1_installation, 10);
+  messageDesc(file_dental_v1_installation, 12);
 
 /**
  * @generated from message dental.v1.ListMyClinicsResponse
@@ -519,7 +569,7 @@ export type ListMyClinicsResponse = Message<"dental.v1.ListMyClinicsResponse"> &
  * Use `create(ListMyClinicsResponseSchema)` to create a new message.
  */
 export const ListMyClinicsResponseSchema: GenMessage<ListMyClinicsResponse> = /*@__PURE__*/
-  messageDesc(file_dental_v1_installation, 11);
+  messageDesc(file_dental_v1_installation, 13);
 
 /**
  * A clinic as ListMyClinics shows it to its owner or one of its admins.
@@ -617,7 +667,7 @@ export type MyClinic = Message<"dental.v1.MyClinic"> & {
  * Use `create(MyClinicSchema)` to create a new message.
  */
 export const MyClinicSchema: GenMessage<MyClinic> = /*@__PURE__*/
-  messageDesc(file_dental_v1_installation, 12);
+  messageDesc(file_dental_v1_installation, 14);
 
 /**
  * @generated from message dental.v1.ListCitiesRequest
@@ -630,7 +680,7 @@ export type ListCitiesRequest = Message<"dental.v1.ListCitiesRequest"> & {
  * Use `create(ListCitiesRequestSchema)` to create a new message.
  */
 export const ListCitiesRequestSchema: GenMessage<ListCitiesRequest> = /*@__PURE__*/
-  messageDesc(file_dental_v1_installation, 13);
+  messageDesc(file_dental_v1_installation, 15);
 
 /**
  * @generated from message dental.v1.ListCitiesResponse
@@ -649,7 +699,7 @@ export type ListCitiesResponse = Message<"dental.v1.ListCitiesResponse"> & {
  * Use `create(ListCitiesResponseSchema)` to create a new message.
  */
 export const ListCitiesResponseSchema: GenMessage<ListCitiesResponse> = /*@__PURE__*/
-  messageDesc(file_dental_v1_installation, 14);
+  messageDesc(file_dental_v1_installation, 16);
 
 /**
  * @generated from message dental.v1.Province
@@ -680,7 +730,7 @@ export type Province = Message<"dental.v1.Province"> & {
  * Use `create(ProvinceSchema)` to create a new message.
  */
 export const ProvinceSchema: GenMessage<Province> = /*@__PURE__*/
-  messageDesc(file_dental_v1_installation, 15);
+  messageDesc(file_dental_v1_installation, 17);
 
 /**
  * @generated from message dental.v1.City
@@ -704,7 +754,7 @@ export type City = Message<"dental.v1.City"> & {
  * Use `create(CitySchema)` to create a new message.
  */
 export const CitySchema: GenMessage<City> = /*@__PURE__*/
-  messageDesc(file_dental_v1_installation, 16);
+  messageDesc(file_dental_v1_installation, 18);
 
 /**
  * An installation is one copy of the desktop app on one computer, with its own
@@ -815,6 +865,22 @@ export const InstallationService: GenService<{
     methodKind: "unary";
     input: typeof DeactivateRequestSchema;
     output: typeof DeactivateResponseSchema;
+  },
+  /**
+   * When AuthService.Login works again on this installation after too many wrong
+   * passwords in a row (it fails with RESOURCE_EXHAUSTED "installation_locked" until
+   * then). No session: proven with the installation secret, like Login.
+   *
+   * Fails like Login for a wrong secret: UNAUTHENTICATED "invalid_installation",
+   * counted per address, and RESOURCE_EXHAUSTED "too_many_attempts" once the address
+   * has too many (see AuthService).
+   *
+   * @generated from rpc dental.v1.InstallationService.GetLoginLockout
+   */
+  getLoginLockout: {
+    methodKind: "unary";
+    input: typeof GetLoginLockoutRequestSchema;
+    output: typeof GetLoginLockoutResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_dental_v1_installation, 0);
