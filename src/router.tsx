@@ -41,7 +41,7 @@ import { loadSettings, SettingsPage } from "@/pages/settings-page";
  * /payment-accounts  │
  * /patients          │   ?q=… &page=…
  * /patients/$id      │ one patient ($id: its UUID), with their medical alerts and every change to them
- * /settings          ┘ settings of the whole server (offline access)
+ * /settings          ┘ settings of the whole server (offline access, desktop session length)
  * anything else      → /
  *
  * Data is loaded by each route's loader, again on every visit; after a change, pages

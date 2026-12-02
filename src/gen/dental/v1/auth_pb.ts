@@ -17,7 +17,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file dental/v1/auth.proto.
  */
 export const file_dental_v1_auth: GenFile = /*@__PURE__*/
-  fileDesc("ChRkZW50YWwvdjEvYXV0aC5wcm90bxIJZGVudGFsLnYxIjcKBFVzZXISCgoCaWQYASABKAwSEAoIdXNlcm5hbWUYAiABKAkSEQoJZnVsbF9uYW1lGAMgASgJIr0DCg1TaWduVXBSZXF1ZXN0Ei8KCHVzZXJuYW1lGAEgASgJQh26SBpyGDIWXltBLVphLXowLTkuXy1dezMsMzJ9JBLhAQoIcGFzc3dvcmQYAiABKAlCzgG6SMoBugHBAQoNd2Vha19wYXNzd29yZBJUbXVzdCBoYXZlIGF0IGxlYXN0IDggY2hhcmFjdGVycywgYSBsb3dlcmNhc2UgbGV0dGVyLCBhbiB1cHBlcmNhc2UgbGV0dGVyIGFuZCBhIGRpZ2l0GlpzaXplKHRoaXMpID49IDggJiYgdGhpcy5tYXRjaGVzKCdbYS16XScpICYmIHRoaXMubWF0Y2hlcygnW0EtWl0nKSAmJiB0aGlzLm1hdGNoZXMoJ1swLTldJylyAxiAAhIcCglmdWxsX25hbWUYAyABKAlCCbpIBnIEEAEYZBIzCghpZGVudGl0eRgEIAEoCzIZLmRlbnRhbC52MS5QZXJzb25JZGVudGl0eUIGukgDyAEBEiYKBXBob25lGAUgASgJQhe6SBRyEjIQXlwrP1swLTldezcsMTV9JBIcCgVlbWFpbBgGIAEoCUINukgK2AEBcgUY/gFgASIvCg5TaWduVXBSZXNwb25zZRIdCgR1c2VyGAEgASgLMg8uZGVudGFsLnYxLlVzZXIiswEKDExvZ2luUmVxdWVzdBIgCg9pbnN0YWxsYXRpb25faWQYASABKAxCB7pIBHoCaBASJAoTaW5zdGFsbGF0aW9uX3NlY3JldBgCIAEoDEIHukgEegJoIBIbCgh1c2VybmFtZRgDIAEoCUIJukgGcgQQARhAEhoKCHBhc3N3b3JkGAQgASgJQgi6SAVyAyiACBIiChFjbGllbnRfcHVibGljX2tleRgFIAEoDEIHukgEegJoICKdAwoNTG9naW5SZXNwb25zZRIVCg1zZXNzaW9uX3Rva2VuGAEgASgJEjYKEnNlc3Npb25fZXhwaXJlc19hdBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASHQoEdXNlchgDIAEoCzIPLmRlbnRhbC52MS5Vc2VyEhAKCGlzX293bmVyGAQgASgIEhAKCGlzX2FkbWluGAUgASgIEisKDWRhdGFiYXNlX2tleXMYBiABKAsyFC5kZW50YWwudjEuU2VhbGVkQm94EjQKDW9mZmxpbmVfZ3JhbnQYByABKAsyHS5kZW50YWwudjEuU2lnbmVkT2ZmbGluZUdyYW50Ei8KC3NlcnZlcl90aW1lGAggASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBI4ChRzdWJzY3JpcHRpb25fZW5kc19hdBgJIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASFAoMYmlsbGluZ19vbmx5GAogASgIEhYKDmJpbGxpbmdfcmVhc29uGAsgASgJIsACChVDaGFuZ2VQYXNzd29yZFJlcXVlc3QSGwoIdXNlcm5hbWUYASABKAlCCbpIBnIEEAEYQBIiChBjdXJyZW50X3Bhc3N3b3JkGAIgASgJQgi6SAVyAyiACBLlAQoMbmV3X3Bhc3N3b3JkGAMgASgJQs4BukjKAboBwQEKDXdlYWtfcGFzc3dvcmQSVG11c3QgaGF2ZSBhdCBsZWFzdCA4IGNoYXJhY3RlcnMsIGEgbG93ZXJjYXNlIGxldHRlciwgYW4gdXBwZXJjYXNlIGxldHRlciBhbmQgYSBkaWdpdBpac2l6ZSh0aGlzKSA+PSA4ICYmIHRoaXMubWF0Y2hlcygnW2Etel0nKSAmJiB0aGlzLm1hdGNoZXMoJ1tBLVpdJykgJiYgdGhpcy5tYXRjaGVzKCdbMC05XScpcgMYgAIiGAoWQ2hhbmdlUGFzc3dvcmRSZXNwb25zZSIwChlDb25maXJtS2V5Um90YXRpb25SZXF1ZXN0EhMKC25ld192ZXJzaW9uGAEgASgNIjUKGkNvbmZpcm1LZXlSb3RhdGlvblJlc3BvbnNlEhcKD2N1cnJlbnRfdmVyc2lvbhgBIAEoDSIPCg1Mb2dvdXRSZXF1ZXN0IhAKDkxvZ291dFJlc3BvbnNlIocBCgdQcm9maWxlEh0KBHVzZXIYASABKAsyDy5kZW50YWwudjEuVXNlchIrCghpZGVudGl0eRgCIAEoCzIZLmRlbnRhbC52MS5QZXJzb25JZGVudGl0eRINCgVwaG9uZRgDIAEoCRINCgVlbWFpbBgEIAEoCRISCgpiaXJ0aF9kYXRlGAUgASgJIhMKEUdldFByb2ZpbGVSZXF1ZXN0IjkKEkdldFByb2ZpbGVSZXNwb25zZRIjCgdwcm9maWxlGAEgASgLMhIuZGVudGFsLnYxLlByb2ZpbGUiygEKFFVwZGF0ZVByb2ZpbGVSZXF1ZXN0EhwKCWZ1bGxfbmFtZRgBIAEoCUIJukgGcgQQARhkEiYKBXBob25lGAIgASgJQhe6SBRyEjIQXlwrP1swLTldezcsMTV9JBIcCgVlbWFpbBgDIAEoCUINukgK2AEBcgUY/gFgARI/CgpiaXJ0aF9kYXRlGAQgASgJQia6SCNyITIfXihbMC05XXs0fS1bMC05XXsyfS1bMC05XXsyfSk/JEgAiAEBQg0KC19iaXJ0aF9kYXRlIjwKFVVwZGF0ZVByb2ZpbGVSZXNwb25zZRIjCgdwcm9maWxlGAEgASgLMhIuZGVudGFsLnYxLlByb2ZpbGUyrgQKC0F1dGhTZXJ2aWNlEj8KBlNpZ25VcBIYLmRlbnRhbC52MS5TaWduVXBSZXF1ZXN0GhkuZGVudGFsLnYxLlNpZ25VcFJlc3BvbnNlIgASPAoFTG9naW4SFy5kZW50YWwudjEuTG9naW5SZXF1ZXN0GhguZGVudGFsLnYxLkxvZ2luUmVzcG9uc2UiABJXCg5DaGFuZ2VQYXNzd29yZBIgLmRlbnRhbC52MS5DaGFuZ2VQYXNzd29yZFJlcXVlc3QaIS5kZW50YWwudjEuQ2hhbmdlUGFzc3dvcmRSZXNwb25zZSIAEmMKEkNvbmZpcm1LZXlSb3RhdGlvbhIkLmRlbnRhbC52MS5Db25maXJtS2V5Um90YXRpb25SZXF1ZXN0GiUuZGVudGFsLnYxLkNvbmZpcm1LZXlSb3RhdGlvblJlc3BvbnNlIgASPwoGTG9nb3V0EhguZGVudGFsLnYxLkxvZ291dFJlcXVlc3QaGS5kZW50YWwudjEuTG9nb3V0UmVzcG9uc2UiABJLCgpHZXRQcm9maWxlEhwuZGVudGFsLnYxLkdldFByb2ZpbGVSZXF1ZXN0Gh0uZGVudGFsLnYxLkdldFByb2ZpbGVSZXNwb25zZSIAElQKDVVwZGF0ZVByb2ZpbGUSHy5kZW50YWwudjEuVXBkYXRlUHJvZmlsZVJlcXVlc3QaIC5kZW50YWwudjEuVXBkYXRlUHJvZmlsZVJlc3BvbnNlIgBiBnByb3RvMw", [file_buf_validate_validate, file_dental_v1_crypto, file_dental_v1_person, file_google_protobuf_timestamp]);
+  fileDesc("ChRkZW50YWwvdjEvYXV0aC5wcm90bxIJZGVudGFsLnYxIjcKBFVzZXISCgoCaWQYASABKAwSEAoIdXNlcm5hbWUYAiABKAkSEQoJZnVsbF9uYW1lGAMgASgJIr0DCg1TaWduVXBSZXF1ZXN0Ei8KCHVzZXJuYW1lGAEgASgJQh26SBpyGDIWXltBLVphLXowLTkuXy1dezMsMzJ9JBLhAQoIcGFzc3dvcmQYAiABKAlCzgG6SMoBugHBAQoNd2Vha19wYXNzd29yZBJUbXVzdCBoYXZlIGF0IGxlYXN0IDggY2hhcmFjdGVycywgYSBsb3dlcmNhc2UgbGV0dGVyLCBhbiB1cHBlcmNhc2UgbGV0dGVyIGFuZCBhIGRpZ2l0GlpzaXplKHRoaXMpID49IDggJiYgdGhpcy5tYXRjaGVzKCdbYS16XScpICYmIHRoaXMubWF0Y2hlcygnW0EtWl0nKSAmJiB0aGlzLm1hdGNoZXMoJ1swLTldJylyAxiAAhIcCglmdWxsX25hbWUYAyABKAlCCbpIBnIEEAEYZBIzCghpZGVudGl0eRgEIAEoCzIZLmRlbnRhbC52MS5QZXJzb25JZGVudGl0eUIGukgDyAEBEiYKBXBob25lGAUgASgJQhe6SBRyEjIQXlwrP1swLTldezcsMTV9JBIcCgVlbWFpbBgGIAEoCUINukgK2AEBcgUY/gFgASIvCg5TaWduVXBSZXNwb25zZRIdCgR1c2VyGAEgASgLMg8uZGVudGFsLnYxLlVzZXIiswEKDExvZ2luUmVxdWVzdBIgCg9pbnN0YWxsYXRpb25faWQYASABKAxCB7pIBHoCaBASJAoTaW5zdGFsbGF0aW9uX3NlY3JldBgCIAEoDEIHukgEegJoIBIbCgh1c2VybmFtZRgDIAEoCUIJukgGcgQQARhAEhoKCHBhc3N3b3JkGAQgASgJQgi6SAVyAyiACBIiChFjbGllbnRfcHVibGljX2tleRgFIAEoDEIHukgEegJoICKdAwoNTG9naW5SZXNwb25zZRIVCg1zZXNzaW9uX3Rva2VuGAEgASgJEjYKEnNlc3Npb25fZXhwaXJlc19hdBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASHQoEdXNlchgDIAEoCzIPLmRlbnRhbC52MS5Vc2VyEhAKCGlzX293bmVyGAQgASgIEhAKCGlzX2FkbWluGAUgASgIEisKDWRhdGFiYXNlX2tleXMYBiABKAsyFC5kZW50YWwudjEuU2VhbGVkQm94EjQKDW9mZmxpbmVfZ3JhbnQYByABKAsyHS5kZW50YWwudjEuU2lnbmVkT2ZmbGluZUdyYW50Ei8KC3NlcnZlcl90aW1lGAggASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBI4ChRzdWJzY3JpcHRpb25fZW5kc19hdBgJIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASFAoMYmlsbGluZ19vbmx5GAogASgIEhYKDmJpbGxpbmdfcmVhc29uGAsgASgJIsACChVDaGFuZ2VQYXNzd29yZFJlcXVlc3QSGwoIdXNlcm5hbWUYASABKAlCCbpIBnIEEAEYQBIiChBjdXJyZW50X3Bhc3N3b3JkGAIgASgJQgi6SAVyAyiACBLlAQoMbmV3X3Bhc3N3b3JkGAMgASgJQs4BukjKAboBwQEKDXdlYWtfcGFzc3dvcmQSVG11c3QgaGF2ZSBhdCBsZWFzdCA4IGNoYXJhY3RlcnMsIGEgbG93ZXJjYXNlIGxldHRlciwgYW4gdXBwZXJjYXNlIGxldHRlciBhbmQgYSBkaWdpdBpac2l6ZSh0aGlzKSA+PSA4ICYmIHRoaXMubWF0Y2hlcygnW2Etel0nKSAmJiB0aGlzLm1hdGNoZXMoJ1tBLVpdJykgJiYgdGhpcy5tYXRjaGVzKCdbMC05XScpcgMYgAIiGAoWQ2hhbmdlUGFzc3dvcmRSZXNwb25zZSIwChlDb25maXJtS2V5Um90YXRpb25SZXF1ZXN0EhMKC25ld192ZXJzaW9uGAEgASgNIjUKGkNvbmZpcm1LZXlSb3RhdGlvblJlc3BvbnNlEhcKD2N1cnJlbnRfdmVyc2lvbhgBIAEoDSIUChJSZW5ld0FjY2Vzc1JlcXVlc3Qi7gEKE1JlbmV3QWNjZXNzUmVzcG9uc2USNAoNb2ZmbGluZV9ncmFudBgBIAEoCzIdLmRlbnRhbC52MS5TaWduZWRPZmZsaW5lR3JhbnQSNgoSc2Vzc2lvbl9leHBpcmVzX2F0GAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIvCgtzZXJ2ZXJfdGltZRgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASOAoUc3Vic2NyaXB0aW9uX2VuZHNfYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIg8KDUxvZ291dFJlcXVlc3QiEAoOTG9nb3V0UmVzcG9uc2UihwEKB1Byb2ZpbGUSHQoEdXNlchgBIAEoCzIPLmRlbnRhbC52MS5Vc2VyEisKCGlkZW50aXR5GAIgASgLMhkuZGVudGFsLnYxLlBlcnNvbklkZW50aXR5Eg0KBXBob25lGAMgASgJEg0KBWVtYWlsGAQgASgJEhIKCmJpcnRoX2RhdGUYBSABKAkiEwoRR2V0UHJvZmlsZVJlcXVlc3QiOQoSR2V0UHJvZmlsZVJlc3BvbnNlEiMKB3Byb2ZpbGUYASABKAsyEi5kZW50YWwudjEuUHJvZmlsZSLKAQoUVXBkYXRlUHJvZmlsZVJlcXVlc3QSHAoJZnVsbF9uYW1lGAEgASgJQgm6SAZyBBABGGQSJgoFcGhvbmUYAiABKAlCF7pIFHISMhBeXCs/WzAtOV17NywxNX0kEhwKBWVtYWlsGAMgASgJQg26SArYAQFyBRj+AWABEj8KCmJpcnRoX2RhdGUYBCABKAlCJrpII3IhMh9eKFswLTldezR9LVswLTldezJ9LVswLTldezJ9KT8kSACIAQFCDQoLX2JpcnRoX2RhdGUiPAoVVXBkYXRlUHJvZmlsZVJlc3BvbnNlEiMKB3Byb2ZpbGUYASABKAsyEi5kZW50YWwudjEuUHJvZmlsZTL+BAoLQXV0aFNlcnZpY2USPwoGU2lnblVwEhguZGVudGFsLnYxLlNpZ25VcFJlcXVlc3QaGS5kZW50YWwudjEuU2lnblVwUmVzcG9uc2UiABI8CgVMb2dpbhIXLmRlbnRhbC52MS5Mb2dpblJlcXVlc3QaGC5kZW50YWwudjEuTG9naW5SZXNwb25zZSIAElcKDkNoYW5nZVBhc3N3b3JkEiAuZGVudGFsLnYxLkNoYW5nZVBhc3N3b3JkUmVxdWVzdBohLmRlbnRhbC52MS5DaGFuZ2VQYXNzd29yZFJlc3BvbnNlIgASYwoSQ29uZmlybUtleVJvdGF0aW9uEiQuZGVudGFsLnYxLkNvbmZpcm1LZXlSb3RhdGlvblJlcXVlc3QaJS5kZW50YWwudjEuQ29uZmlybUtleVJvdGF0aW9uUmVzcG9uc2UiABJOCgtSZW5ld0FjY2VzcxIdLmRlbnRhbC52MS5SZW5ld0FjY2Vzc1JlcXVlc3QaHi5kZW50YWwudjEuUmVuZXdBY2Nlc3NSZXNwb25zZSIAEj8KBkxvZ291dBIYLmRlbnRhbC52MS5Mb2dvdXRSZXF1ZXN0GhkuZGVudGFsLnYxLkxvZ291dFJlc3BvbnNlIgASSwoKR2V0UHJvZmlsZRIcLmRlbnRhbC52MS5HZXRQcm9maWxlUmVxdWVzdBodLmRlbnRhbC52MS5HZXRQcm9maWxlUmVzcG9uc2UiABJUCg1VcGRhdGVQcm9maWxlEh8uZGVudGFsLnYxLlVwZGF0ZVByb2ZpbGVSZXF1ZXN0GiAuZGVudGFsLnYxLlVwZGF0ZVByb2ZpbGVSZXNwb25zZSIAYgZwcm90bzM", [file_buf_validate_validate, file_dental_v1_crypto, file_dental_v1_person, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message dental.v1.User
@@ -178,7 +178,8 @@ export type LoginResponse = Message<"dental.v1.LoginResponse"> & {
   sessionToken: string;
 
   /**
-   * Never later than the expiry of offline_grant, when there is one.
+   * ServerSettings.session_ttl (admin.proto) after the login, but never later than
+   * the expiry of offline_grant, when there is one.
    *
    * @generated from field: google.protobuf.Timestamp session_expires_at = 2;
    */
@@ -338,6 +339,59 @@ export const ConfirmKeyRotationResponseSchema: GenMessage<ConfirmKeyRotationResp
   messageDesc(file_dental_v1_auth, 8);
 
 /**
+ * @generated from message dental.v1.RenewAccessRequest
+ */
+export type RenewAccessRequest = Message<"dental.v1.RenewAccessRequest"> & {
+};
+
+/**
+ * Describes the message dental.v1.RenewAccessRequest.
+ * Use `create(RenewAccessRequestSchema)` to create a new message.
+ */
+export const RenewAccessRequestSchema: GenMessage<RenewAccessRequest> = /*@__PURE__*/
+  messageDesc(file_dental_v1_auth, 9);
+
+/**
+ * @generated from message dental.v1.RenewAccessResponse
+ */
+export type RenewAccessResponse = Message<"dental.v1.RenewAccessResponse"> & {
+  /**
+   * Replaces the grant the session was opened with: same user and installation;
+   * is_admin, username and full_name are current.
+   *
+   * @generated from field: dental.v1.SignedOfflineGrant offline_grant = 1;
+   */
+  offlineGrant?: SignedOfflineGrant | undefined;
+
+  /**
+   * The session's new expiry: never later than offline_grant's expiry, nor than
+   * ServerSettings.session_ttl (admin.proto) after its login.
+   *
+   * @generated from field: google.protobuf.Timestamp session_expires_at = 2;
+   */
+  sessionExpiresAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp server_time = 3;
+   */
+  serverTime?: Timestamp | undefined;
+
+  /**
+   * When the clinic owner's paid time ends (renewals already bought included).
+   *
+   * @generated from field: google.protobuf.Timestamp subscription_ends_at = 4;
+   */
+  subscriptionEndsAt?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message dental.v1.RenewAccessResponse.
+ * Use `create(RenewAccessResponseSchema)` to create a new message.
+ */
+export const RenewAccessResponseSchema: GenMessage<RenewAccessResponse> = /*@__PURE__*/
+  messageDesc(file_dental_v1_auth, 10);
+
+/**
  * @generated from message dental.v1.LogoutRequest
  */
 export type LogoutRequest = Message<"dental.v1.LogoutRequest"> & {
@@ -348,7 +402,7 @@ export type LogoutRequest = Message<"dental.v1.LogoutRequest"> & {
  * Use `create(LogoutRequestSchema)` to create a new message.
  */
 export const LogoutRequestSchema: GenMessage<LogoutRequest> = /*@__PURE__*/
-  messageDesc(file_dental_v1_auth, 9);
+  messageDesc(file_dental_v1_auth, 11);
 
 /**
  * @generated from message dental.v1.LogoutResponse
@@ -361,7 +415,7 @@ export type LogoutResponse = Message<"dental.v1.LogoutResponse"> & {
  * Use `create(LogoutResponseSchema)` to create a new message.
  */
 export const LogoutResponseSchema: GenMessage<LogoutResponse> = /*@__PURE__*/
-  messageDesc(file_dental_v1_auth, 10);
+  messageDesc(file_dental_v1_auth, 12);
 
 /**
  * A user's own account details (AuthService.GetProfile).
@@ -408,7 +462,7 @@ export type Profile = Message<"dental.v1.Profile"> & {
  * Use `create(ProfileSchema)` to create a new message.
  */
 export const ProfileSchema: GenMessage<Profile> = /*@__PURE__*/
-  messageDesc(file_dental_v1_auth, 11);
+  messageDesc(file_dental_v1_auth, 13);
 
 /**
  * @generated from message dental.v1.GetProfileRequest
@@ -421,7 +475,7 @@ export type GetProfileRequest = Message<"dental.v1.GetProfileRequest"> & {
  * Use `create(GetProfileRequestSchema)` to create a new message.
  */
 export const GetProfileRequestSchema: GenMessage<GetProfileRequest> = /*@__PURE__*/
-  messageDesc(file_dental_v1_auth, 12);
+  messageDesc(file_dental_v1_auth, 14);
 
 /**
  * @generated from message dental.v1.GetProfileResponse
@@ -438,7 +492,7 @@ export type GetProfileResponse = Message<"dental.v1.GetProfileResponse"> & {
  * Use `create(GetProfileResponseSchema)` to create a new message.
  */
 export const GetProfileResponseSchema: GenMessage<GetProfileResponse> = /*@__PURE__*/
-  messageDesc(file_dental_v1_auth, 13);
+  messageDesc(file_dental_v1_auth, 15);
 
 /**
  * @generated from message dental.v1.UpdateProfileRequest
@@ -479,7 +533,7 @@ export type UpdateProfileRequest = Message<"dental.v1.UpdateProfileRequest"> & {
  * Use `create(UpdateProfileRequestSchema)` to create a new message.
  */
 export const UpdateProfileRequestSchema: GenMessage<UpdateProfileRequest> = /*@__PURE__*/
-  messageDesc(file_dental_v1_auth, 14);
+  messageDesc(file_dental_v1_auth, 16);
 
 /**
  * @generated from message dental.v1.UpdateProfileResponse
@@ -496,7 +550,7 @@ export type UpdateProfileResponse = Message<"dental.v1.UpdateProfileResponse"> &
  * Use `create(UpdateProfileResponseSchema)` to create a new message.
  */
 export const UpdateProfileResponseSchema: GenMessage<UpdateProfileResponse> = /*@__PURE__*/
-  messageDesc(file_dental_v1_auth, 15);
+  messageDesc(file_dental_v1_auth, 17);
 
 /**
  * Accounts, logins and local-database keys.
@@ -592,6 +646,31 @@ export const AuthService: GenService<{
     methodKind: "unary";
     input: typeof ConfirmKeyRotationRequestSchema;
     output: typeof ConfirmKeyRotationResponseSchema;
+  },
+  /**
+   * Renews the session's offline grant before it expires, without the password, so an
+   * app that stays online keeps working past the grant it logged in with. Needs session;
+   * a billing-only session fails with PERMISSION_DENIED "subscription_required".
+   *
+   * Checks what Login checks after the password (installation neither revoked nor
+   * deactivated, user not disabled, still a member, the owner's subscription in force
+   * covers the clinic and this installation) and fails with the same reasons; an
+   * expired or revoked session fails with UNAUTHENTICATED "unauthenticated". The new
+   * grant expires as in Login: now + the installation's offline access, never after
+   * the paid time. installations.access_expires_at is extended as in Login. The
+   * database keys do not change (no rotation, nothing sealed).
+   *
+   * The session itself is not extended past the session duration from its login
+   * (AdminService ServerSettings.session_ttl): its expiry
+   * becomes the earlier of that and the new grant's expiry, and the same token keeps
+   * working until then. After that the user logs in again with the password.
+   *
+   * @generated from rpc dental.v1.AuthService.RenewAccess
+   */
+  renewAccess: {
+    methodKind: "unary";
+    input: typeof RenewAccessRequestSchema;
+    output: typeof RenewAccessResponseSchema;
   },
   /**
    * Ends the session. Needs session.

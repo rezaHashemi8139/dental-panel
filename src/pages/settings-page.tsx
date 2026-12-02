@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { getRouteApi } from "@tanstack/react-router";
 import { PencilIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -6,8 +6,8 @@ import { adminClient } from "@/api/client";
 import type { ServerSettings } from "@/gen/dental/v1/admin_pb";
 import { useFormat } from "@/lib/format";
 import { Detail } from "@/components/detail";
+import { DurationDialog } from "@/components/duration-dialog";
 import { ListFilters, ListPage } from "@/components/list-page";
-import { OfflineAccessDialog } from "@/components/offline-access-dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -18,48 +18,94 @@ export async function loadSettings(): Promise<ServerSettings | undefined> {
   return (await adminClient.getServerSettings({})).settings;
 }
 
+/** The setting whose dialog is open. */
+type Editing = "offlineAccess" | "sessionTtl" | null;
+
 export function SettingsPage() {
   const { t } = useTranslation();
   const format = useFormat();
   const settings = settingsRoute.useLoaderData();
-  const [editing, setEditing] = useState(false);
+  const [editing, setEditing] = useState<Editing>(null);
 
   return (
     <ListPage>
-      <ListFilters title={t("settings.title")} description={t("settings.description")} />
+      <ListFilters title={t("settings.title")} description={t("settings.description")}>
+        <p className="text-xs text-muted-foreground">
+          {t("settings.updatedAt", { time: format.dateTime(settings?.updatedAt) })}
+        </p>
+      </ListFilters>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("settings.offlineAccess.title")}</CardTitle>
-          <CardDescription>{t("settings.offlineAccess.description")}</CardDescription>
-          {settings && (
-            <CardAction>
-              <Button variant="outline" size="sm" onClick={() => setEditing(true)}>
-                <PencilIcon data-icon="inline-start" />
-                {t("settings.offlineAccess.edit")}
-              </Button>
-            </CardAction>
-          )}
-        </CardHeader>
-        <CardContent className="flex flex-col gap-4">
-          <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Detail label={t("settings.offlineAccess.value")}>{format.duration(settings?.offlineAccess)}</Detail>
-            <Detail label={t("settings.offlineAccess.updatedAt")}>{format.dateTime(settings?.updatedAt)}</Detail>
-          </dl>
-          <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-            <li>{t("settings.offlineAccess.rules.nextLogin")}</li>
-            <li>{t("settings.offlineAccess.rules.subscriptionEnd")}</li>
-            <li>{t("settings.offlineAccess.rules.perDevice")}</li>
-          </ul>
-        </CardContent>
-      </Card>
+      <SettingCard
+        title={t("settings.offlineAccess.title")}
+        description={t("settings.offlineAccess.description")}
+        label={t("settings.offlineAccess.value")}
+        value={format.duration(settings?.offlineAccess)}
+        onEdit={settings && (() => setEditing("offlineAccess"))}
+        rules={[
+          t("settings.offlineAccess.rules.nextLogin"),
+          t("settings.offlineAccess.rules.subscriptionEnd"),
+          t("settings.offlineAccess.rules.perDevice"),
+        ]}
+      />
+
+      <SettingCard
+        title={t("settings.session.title")}
+        description={t("settings.session.description")}
+        label={t("settings.session.value")}
+        value={format.duration(settings?.sessionTtl)}
+        onEdit={settings && (() => setEditing("sessionTtl"))}
+        rules={[
+          t("settings.session.rules.nextLogin"),
+          t("settings.session.rules.offlineAccess"),
+          t("settings.session.rules.panel"),
+        ]}
+      />
 
       {editing && settings && (
-        <OfflineAccessDialog
-          target={{ kind: "server", settings }}
-          onOpenChange={(open) => !open && setEditing(false)}
-        />
+        <DurationDialog target={{ kind: editing, settings }} onOpenChange={(open) => !open && setEditing(null)} />
       )}
     </ListPage>
+  );
+}
+
+interface SettingCardProps {
+  title: string;
+  description: string;
+  label: string;
+  value: ReactNode;
+  /** Opens its dialog; none while the settings could not be read. */
+  onEdit: (() => void) | undefined;
+  /** How a change takes effect. */
+  rules: string[];
+}
+
+/** One setting: its value, a button to change it, and how a change takes effect. */
+function SettingCard({ title, description, label, value, onEdit, rules }: SettingCardProps) {
+  const { t } = useTranslation();
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>{title}</CardTitle>
+        <CardDescription>{description}</CardDescription>
+        {onEdit && (
+          <CardAction>
+            <Button variant="outline" size="sm" onClick={onEdit}>
+              <PencilIcon data-icon="inline-start" />
+              {t("settings.edit")}
+            </Button>
+          </CardAction>
+        )}
+      </CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        <dl>
+          <Detail label={label}>{value}</Detail>
+        </dl>
+        <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
+          {rules.map((rule) => (
+            <li key={rule}>{rule}</li>
+          ))}
+        </ul>
+      </CardContent>
+    </Card>
   );
 }

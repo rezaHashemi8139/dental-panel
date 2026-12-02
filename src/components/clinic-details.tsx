@@ -10,7 +10,7 @@ import { useFormat } from "@/lib/format";
 import { fromPersonIdentity } from "@/lib/identity";
 import { toHex, uuidToString } from "@/lib/uuid";
 import { Detail } from "@/components/detail";
-import { OfflineAccessDialog } from "@/components/offline-access-dialog";
+import { DurationDialog } from "@/components/duration-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -160,7 +160,7 @@ export function DevicesTable({ installations }: { installations: readonly Instal
       </Table>
       {open && <DeviceDialog installation={open} onOpenChange={(next) => !next && setOpen(null)} />}
       {editing && (
-        <OfflineAccessDialog
+        <DurationDialog
           target={{ kind: "installation", installation: editing }}
           onOpenChange={(next) => !next && setEditing(null)}
         />

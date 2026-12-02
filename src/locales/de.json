@@ -639,16 +639,26 @@
   "settings": {
     "title": "Einstellungen",
     "description": "Einstellungen, die für den gesamten Server gelten.",
+    "updatedAt": "Zuletzt geändert: {{time}}",
+    "edit": "Ändern",
     "offlineAccess": {
       "title": "Offline-Zugang",
       "description": "Wie lange eine Anmeldung in der Desktop-App gilt, online wie offline. Danach meldet die App den Benutzer ab.",
       "value": "Dauer",
-      "updatedAt": "Zuletzt geändert",
-      "edit": "Ändern",
       "rules": {
         "nextLogin": "Eine Änderung gilt ab der nächsten Anmeldung eines Geräts. Bereits erteilter Zugang behält sein Ende.",
         "subscriptionEnd": "Der Zugang reicht nie über das Ende des Abonnements des Praxisinhabers hinaus.",
         "perDevice": "Ein Gerät kann einen eigenen Wert haben, der in der Geräteliste seiner Praxis festgelegt wird."
+      }
+    },
+    "session": {
+      "title": "Sitzungsdauer",
+      "description": "Wie lange eine Anmeldung in der Desktop-App gilt, ab der Anmeldung gerechnet. Sitzungen im Verwaltungspanel ändert sie nicht.",
+      "value": "Dauer",
+      "rules": {
+        "nextLogin": "Eine Änderung gilt für jede spätere Anmeldung. Offene Sitzungen behalten ihr Ende, aber wenn die App den Zugang erneuert, zählt der neue Wert ab ihrer Anmeldung; ein kürzerer Wert kann sie also bei der nächsten Erneuerung beenden.",
+        "offlineAccess": "Eine Sitzung dauert nie länger als der Offline-Zugang ihrer Anmeldung: bei 2 Stunden Offline-Zugang und 12 Stunden Sitzungsdauer dauert die Sitzung 2 Stunden.",
+        "panel": "Sitzungen im Verwaltungspanel werden auf dem Server festgelegt, nicht hier."
       }
     }
   },
@@ -656,22 +666,30 @@
     "default": "Standard",
     "custom": "Eigener Wert",
     "edit": "Offline-Zugang ändern",
-    "units": {
-      "hours": "Stunden",
-      "days": "Tage"
-    },
     "dialog": {
       "serverTitle": "Offline-Zugang aller Geräte",
       "deviceTitle": "Offline-Zugang von",
       "description": "Gilt ab der nächsten Anmeldung des Geräts; bereits erteilter Zugang behält sein Ende. Er reicht nie über das Ende des Abonnements des Praxisinhabers hinaus.",
       "useDefault": "Serverweiten Wert verwenden",
-      "useDefaultHint": "Folgt dem Wert auf der Einstellungsseite und dessen späteren Änderungen.",
-      "amount": "Dauer",
-      "unit": "Einheit",
-      "range": "Von 1 Stunde bis 30 Tage.",
-      "save": "Speichern",
-      "working": "Wird gespeichert..."
+      "useDefaultHint": "Folgt dem Wert auf der Einstellungsseite und dessen späteren Änderungen."
+    }
+  },
+  "session": {
+    "dialog": {
+      "title": "Sitzungsdauer",
+      "description": "Gilt ab der nächsten Anmeldung; offene Sitzungen übernehmen sie bei ihrer nächsten Erneuerung, ab ihrer Anmeldung gerechnet. Sie reicht nie über den Offline-Zugang der Anmeldung hinaus."
+    }
+  },
+  "duration": {
+    "units": {
+      "hours": "Stunden",
+      "days": "Tage"
     },
+    "amount": "Dauer",
+    "unit": "Einheit",
+    "range": "Von 1 Stunde bis 30 Tage.",
+    "save": "Speichern",
+    "working": "Wird gespeichert...",
     "validation": {
       "range": "Geben Sie eine ganze Zahl von 1 Stunde bis 30 Tagen ein."
     }

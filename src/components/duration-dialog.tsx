@@ -4,13 +4,15 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "@tanstack/react-router";
 import { LoaderCircleIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { create } from "@bufbuild/protobuf";
+import { DurationSchema, type Duration } from "@bufbuild/protobuf/wkt";
 import { adminClient } from "@/api/client";
 import { toMessage } from "@/api/errors";
-import { offlineAccessSchema, type OfflineAccessValues } from "@/auth/schemas";
+import { durationSchema, type DurationValues } from "@/auth/schemas";
 import type { InstallationDetail, ServerSettings } from "@/gen/dental/v1/admin_pb";
 import { translateMessage, type Message } from "@/i18n/message";
+import { DURATION_UNITS, durationSeconds, toDurationParts } from "@/lib/duration";
 import { fieldError } from "@/lib/form";
-import { OFFLINE_ACCESS_UNITS, offlineAccessSeconds, toOfflineAccessParts } from "@/lib/offline-access";
 import { FormField } from "@/components/form-field";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -26,28 +28,55 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 
-/** What is edited: the server-wide value, or one device's own value. */
-export type OfflineAccessTarget =
-  | { kind: "server"; settings: ServerSettings }
+/**
+ * What is edited: a server-wide setting (offline access, or how long a desktop
+ * session lasts), or one device's own offline access.
+ */
+export type DurationTarget =
+  | { kind: "offlineAccess"; settings: ServerSettings }
+  | { kind: "sessionTtl"; settings: ServerSettings }
   | { kind: "installation"; installation: InstallationDetail };
 
-interface OfflineAccessDialogProps {
-  target: OfflineAccessTarget;
+interface DurationDialogProps {
+  target: DurationTarget;
   onOpenChange: (open: boolean) => void;
 }
 
-function toValues(target: OfflineAccessTarget): OfflineAccessValues {
-  if (target.kind === "server") return { useDefault: false, ...toOfflineAccessParts(target.settings.offlineAccess) };
-  const { offlineAccess, offlineAccessOverride } = target.installation;
-  return { useDefault: !offlineAccessOverride, ...toOfflineAccessParts(offlineAccessOverride ?? offlineAccess) };
+function toValues(target: DurationTarget): DurationValues {
+  switch (target.kind) {
+    case "offlineAccess":
+      return { useDefault: false, ...toDurationParts(target.settings.offlineAccess) };
+    case "sessionTtl":
+      return { useDefault: false, ...toDurationParts(target.settings.sessionTtl) };
+    case "installation": {
+      const { offlineAccess, offlineAccessOverride } = target.installation;
+      return { useDefault: !offlineAccessOverride, ...toDurationParts(offlineAccessOverride ?? offlineAccess) };
+    }
+  }
+}
+
+/** Saves the value; UpdateServerSettings replaces every setting, so the other is sent as it is. */
+async function save(target: DurationTarget, value: Duration | undefined) {
+  switch (target.kind) {
+    case "offlineAccess":
+      await adminClient.updateServerSettings({ offlineAccess: value, sessionTtl: target.settings.sessionTtl });
+      return;
+    case "sessionTtl":
+      await adminClient.updateServerSettings({ offlineAccess: target.settings.offlineAccess, sessionTtl: value });
+      return;
+    case "installation":
+      // Unset: the device follows the server-wide value again.
+      await adminClient.setInstallationOfflineAccess({ installationId: target.installation.id, offlineAccess: value });
+      return;
+  }
 }
 
 /**
- * Sets how long a login on the desktop app keeps working, for every device or for
- * one (which can also go back to the server-wide value). The page reloads once saved.
- * Mounted only while open, so every opening starts with a fresh form.
+ * Sets a duration of the desktop app as a whole number of hours or days; a device's
+ * offline access can also go back to the server-wide value. The page reloads once
+ * saved. Mounted only while open, so every opening starts with a fresh form.
  */
-export function OfflineAccessDialog({ target, onOpenChange }: OfflineAccessDialogProps) {
+export function DurationDialog({ target, onOpenChange }: DurationDialogProps) {
   const { t } = useTranslation();
   const router = useRouter();
   const [error, setError] = useState<Message | null>(null);
@@ -57,25 +86,19 @@ export function OfflineAccessDialog({ target, onOpenChange }: OfflineAccessDialo
     handleSubmit,
     watch,
     formState: { errors, isSubmitting },
-  } = useForm<OfflineAccessValues>({
-    resolver: zodResolver(offlineAccessSchema),
+  } = useForm<DurationValues>({
+    resolver: zodResolver(durationSchema),
     defaultValues: toValues(target),
   });
   const useDefault = watch("useDefault");
 
-  async function submit(values: OfflineAccessValues) {
+  async function submit(values: DurationValues) {
     setError(null);
-    const offlineAccess = { seconds: BigInt(offlineAccessSeconds(Number(values.amount), values.unit)) };
+    const value = values.useDefault
+      ? undefined
+      : create(DurationSchema, { seconds: BigInt(durationSeconds(Number(values.amount), values.unit)) });
     try {
-      if (target.kind === "server") {
-        await adminClient.updateServerSettings({ offlineAccess });
-      } else {
-        // Unset: the device follows the server-wide value again.
-        await adminClient.setInstallationOfflineAccess({
-          installationId: target.installation.id,
-          offlineAccess: values.useDefault ? undefined : offlineAccess,
-        });
-      }
+      await save(target, value);
       await router.invalidate({ sync: true });
       onOpenChange(false);
     } catch (e) {
@@ -90,8 +113,10 @@ export function OfflineAccessDialog({ target, onOpenChange }: OfflineAccessDialo
         <form className="flex flex-col gap-4" onSubmit={handleSubmit(submit)} noValidate>
           <DialogHeader>
             <DialogTitle>
-              {target.kind === "server" ? (
+              {target.kind === "offlineAccess" ? (
                 t("offlineAccess.dialog.serverTitle")
+              ) : target.kind === "sessionTtl" ? (
+                t("session.dialog.title")
               ) : (
                 <>
                   {t("offlineAccess.dialog.deviceTitle")}{" "}
@@ -99,7 +124,9 @@ export function OfflineAccessDialog({ target, onOpenChange }: OfflineAccessDialo
                 </>
               )}
             </DialogTitle>
-            <DialogDescription>{t("offlineAccess.dialog.description")}</DialogDescription>
+            <DialogDescription>
+              {t(target.kind === "sessionTtl" ? "session.dialog.description" : "offlineAccess.dialog.description")}
+            </DialogDescription>
           </DialogHeader>
 
           {error && (
@@ -115,15 +142,15 @@ export function OfflineAccessDialog({ target, onOpenChange }: OfflineAccessDialo
               render={({ field }) => (
                 <div className="flex items-start gap-3">
                   <Switch
-                    id="offline-access-default"
+                    id="duration-default"
                     className="mt-0.5"
                     checked={field.value}
                     onCheckedChange={field.onChange}
-                    aria-describedby="offline-access-default-hint"
+                    aria-describedby="duration-default-hint"
                   />
                   <div className="flex flex-col gap-1">
-                    <Label htmlFor="offline-access-default">{t("offlineAccess.dialog.useDefault")}</Label>
-                    <p id="offline-access-default-hint" className="text-xs text-muted-foreground">
+                    <Label htmlFor="duration-default">{t("offlineAccess.dialog.useDefault")}</Label>
+                    <p id="duration-default-hint" className="text-xs text-muted-foreground">
                       {t("offlineAccess.dialog.useDefaultHint")}
                     </p>
                   </div>
@@ -134,14 +161,14 @@ export function OfflineAccessDialog({ target, onOpenChange }: OfflineAccessDialo
 
           <div className="grid gap-4 sm:grid-cols-2">
             <FormField
-              id="offline-access-amount"
-              label={t("offlineAccess.dialog.amount")}
+              id="duration-amount"
+              label={t("duration.amount")}
               error={useDefault ? null : amountError}
-              hint={t("offlineAccess.dialog.range")}
+              hint={t("duration.range")}
               disabled={useDefault}
               inputMode="numeric"
               latin
-              autoFocus={target.kind === "server"}
+              autoFocus={target.kind !== "installation"}
               {...register("amount")}
             />
             <Controller
@@ -149,17 +176,17 @@ export function OfflineAccessDialog({ target, onOpenChange }: OfflineAccessDialo
               name="unit"
               render={({ field }) => (
                 <div className="flex flex-col gap-1.5">
-                  <Label htmlFor="offline-access-unit" className="mb-1">
-                    {t("offlineAccess.dialog.unit")}
+                  <Label htmlFor="duration-unit" className="mb-1">
+                    {t("duration.unit")}
                   </Label>
                   <Select value={field.value} onValueChange={field.onChange} disabled={useDefault}>
-                    <SelectTrigger id="offline-access-unit" ref={field.ref} className="h-9 w-full">
+                    <SelectTrigger id="duration-unit" ref={field.ref} className="h-9 w-full">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      {OFFLINE_ACCESS_UNITS.map((unit) => (
+                      {DURATION_UNITS.map((unit) => (
                         <SelectItem key={unit} value={unit}>
-                          {t(`offlineAccess.units.${unit}`)}
+                          {t(`duration.units.${unit}`)}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -175,7 +202,7 @@ export function OfflineAccessDialog({ target, onOpenChange }: OfflineAccessDialo
             </Button>
             <Button type="submit" disabled={isSubmitting}>
               {isSubmitting && <LoaderCircleIcon className="animate-spin" />}
-              {isSubmitting ? t("offlineAccess.dialog.working") : t("offlineAccess.dialog.save")}
+              {isSubmitting ? t("duration.working") : t("duration.save")}
             </Button>
           </DialogFooter>
         </form>

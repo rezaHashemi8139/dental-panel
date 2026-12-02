@@ -639,16 +639,26 @@
   "settings": {
     "title": "Settings",
     "description": "Settings that apply to the whole server.",
+    "updatedAt": "Last changed {{time}}",
+    "edit": "Change",
     "offlineAccess": {
       "title": "Offline access",
       "description": "How long a login on the desktop app keeps working, online or offline. When it ends, the app logs the user out.",
       "value": "Duration",
-      "updatedAt": "Last changed",
-      "edit": "Change",
       "rules": {
         "nextLogin": "A change applies from each device's next login. Access already given keeps its end.",
         "subscriptionEnd": "Access never lasts past the end of the clinic owner's subscription.",
         "perDevice": "A device can have its own value, set in its clinic's device list."
+      }
+    },
+    "session": {
+      "title": "Session duration",
+      "description": "How long a login on the desktop app lasts, counted from the login. It does not change panel sessions.",
+      "value": "Duration",
+      "rules": {
+        "nextLogin": "A change applies from each login after it. Open sessions keep their end, but when the app renews access the new value counts from their login, so a shorter value can end them at their next renewal.",
+        "offlineAccess": "A session never outlasts the offline access of its login: with 2 hours of offline access and a 12-hour session, the session lasts 2 hours.",
+        "panel": "Admin panel sessions are set on the server, not here."
       }
     }
   },
@@ -656,22 +666,30 @@
     "default": "Default",
     "custom": "Custom",
     "edit": "Change offline access",
-    "units": {
-      "hours": "Hours",
-      "days": "Days"
-    },
     "dialog": {
       "serverTitle": "Offline access for all devices",
       "deviceTitle": "Offline access of",
       "description": "Applies from the device's next login; access already given keeps its end. It never lasts past the end of the clinic owner's subscription.",
       "useDefault": "Use the server-wide value",
-      "useDefaultHint": "Follows the value on the Settings page, and its later changes.",
-      "amount": "Duration",
-      "unit": "Unit",
-      "range": "From 1 hour to 30 days.",
-      "save": "Save",
-      "working": "Saving..."
+      "useDefaultHint": "Follows the value on the Settings page, and its later changes."
+    }
+  },
+  "session": {
+    "dialog": {
+      "title": "Session duration",
+      "description": "Applies from the next login; open sessions use it from their next renewal, counted from their login. It never lasts past the offline access of the login."
+    }
+  },
+  "duration": {
+    "units": {
+      "hours": "Hours",
+      "days": "Days"
     },
+    "amount": "Duration",
+    "unit": "Unit",
+    "range": "From 1 hour to 30 days.",
+    "save": "Save",
+    "working": "Saving...",
     "validation": {
       "range": "Enter a whole number from 1 hour to 30 days."
     }
