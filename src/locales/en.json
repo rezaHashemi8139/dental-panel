@@ -562,7 +562,7 @@
   },
   "patients": {
     "title": "Patients",
-    "description": "Patients the clinics have recorded and synced, newest first. Addresses, medical notes and treatments are not shown here; open a patient to see their medical alerts and every change to them.",
+    "description": "Patients the clinics have recorded and synced, newest first. Addresses, medical notes and treatment notes are not shown here; open a patient to see their medical alerts and every change to them.",
     "search": {
       "label": "Search patients",
       "placeholder": "Name, identification code, phone or email"
@@ -616,6 +616,22 @@
         "info": "Info",
         "warning": "Warning",
         "critical": "Critical"
+      }
+    },
+    "treatments": {
+      "button": "View treatments",
+      "title": "Treatments",
+      "description": "Every treatment of this patient in every clinic, deleted ones included, latest first. Account and clinic names are the current ones; the computer name is the one it had when the treatment was recorded. Treatment notes are not shown, and every view is logged.",
+      "empty": "No treatments have been recorded for this patient.",
+      "deleted": "Deleted",
+      "unknownDevice": "Unknown computer",
+      "columns": {
+        "performedAt": "Performed",
+        "tooth": "Tooth",
+        "procedure": "Treatment",
+        "clinic": "Clinic",
+        "performedBy": "Performed by",
+        "recordedBy": "Recorded by"
       }
     },
     "log": {

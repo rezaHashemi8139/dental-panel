@@ -11,6 +11,7 @@ import { uuidToString } from "@/lib/uuid";
 import { ListEmpty, ListFilters, ListPage, ListResults } from "@/components/list-page";
 import { ListPagination } from "@/components/list-pagination";
 import { ListSearch } from "@/components/list-search";
+import { PatientTreatmentsLink } from "@/components/patient-treatments";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
@@ -107,6 +108,7 @@ export function PatientsPage() {
                 <TableHead>{t("patients.columns.treatments")}</TableHead>
                 <TableHead>{t("patients.columns.medicalAlerts")}</TableHead>
                 <TableHead>{t("patients.columns.createdAt")}</TableHead>
+                <TableHead />
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -160,6 +162,9 @@ export function PatientsPage() {
                     </TableCell>
                     <TableCell title={t("patients.updatedAt", { time: format.dateTime(patient.updatedAt) })}>
                       {format.date(patient.createdAt)}
+                    </TableCell>
+                    <TableCell className="text-end">
+                      <PatientTreatmentsLink patientId={patient.id} />
                     </TableCell>
                   </TableRow>
                 );

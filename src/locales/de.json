@@ -562,7 +562,7 @@
   },
   "patients": {
     "title": "Patienten",
-    "description": "Patienten, die die Praxen erfasst und synchronisiert haben, die neuesten zuerst. Adressen, medizinische Notizen und Behandlungen werden hier nicht angezeigt; öffnen Sie einen Patienten, um seine medizinischen Warnhinweise und jede Änderung daran zu sehen.",
+    "description": "Patienten, die die Praxen erfasst und synchronisiert haben, die neuesten zuerst. Adressen, medizinische Notizen und Behandlungsnotizen werden hier nicht angezeigt; öffnen Sie einen Patienten, um seine medizinischen Warnhinweise und jede Änderung daran zu sehen.",
     "search": {
       "label": "Patienten durchsuchen",
       "placeholder": "Name, Identifikationsnummer, Telefon oder E-Mail"
@@ -616,6 +616,22 @@
         "info": "Info",
         "warning": "Warnung",
         "critical": "Kritisch"
+      }
+    },
+    "treatments": {
+      "button": "Behandlungen anzeigen",
+      "title": "Behandlungen",
+      "description": "Alle Behandlungen dieses Patienten in allen Praxen, gelöschte eingeschlossen, die neuesten zuerst. Konto- und Praxisnamen sind die aktuellen; der Computername ist der zum Zeitpunkt der Erfassung. Behandlungsnotizen werden nicht angezeigt, und jeder Aufruf wird protokolliert.",
+      "empty": "Für diesen Patienten wurden keine Behandlungen erfasst.",
+      "deleted": "Gelöscht",
+      "unknownDevice": "Unbekannter Computer",
+      "columns": {
+        "performedAt": "Durchgeführt",
+        "tooth": "Zahn",
+        "procedure": "Behandlung",
+        "clinic": "Praxis",
+        "performedBy": "Durchgeführt von",
+        "recordedBy": "Erfasst von"
       }
     },
     "log": {

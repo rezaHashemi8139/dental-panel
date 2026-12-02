@@ -18,6 +18,7 @@ import { loadPayments, parsePaymentsSearch, PaymentsPage, type PaymentsSearch } 
 import { loadPaymentAccounts, PaymentAccountsPage } from "@/pages/payment-accounts-page";
 import { loadPatients, parsePatientsSearch, PatientsPage, type PatientsSearch } from "@/pages/patients-page";
 import { loadPatient, PatientPage } from "@/pages/patient-page";
+import { loadPatientTreatments, PatientTreatmentsPage } from "@/pages/patient-treatments-page";
 import { loadUsers, parseUsersSearch, UsersPage, type UsersSearch } from "@/pages/users-page";
 import { loadSettings, SettingsPage } from "@/pages/settings-page";
 
@@ -41,6 +42,7 @@ import { loadSettings, SettingsPage } from "@/pages/settings-page";
  * /payment-accounts  │
  * /patients          │   ?q=… &page=…
  * /patients/$id      │ one patient ($id: its UUID), with their medical alerts and every change to them
+ *   …/treatments     │ that patient's treatments from every clinic (each load is logged by the server)
  * /settings          ┘ settings of the whole server (offline access, desktop session length)
  * anything else      → /
  *
@@ -162,6 +164,13 @@ const patientRoute = createRoute({
   component: PatientPage,
 });
 
+const patientTreatmentsRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "patients/$patientId/treatments",
+  loader: ({ params }) => loadPatientTreatments(params.patientId),
+  component: PatientTreatmentsPage,
+});
+
 const settingsRoute = createRoute({
   getParentRoute: () => appRoute,
   path: "settings",
@@ -183,6 +192,7 @@ const routeTree = rootRoute.addChildren([
     paymentAccountsRoute,
     patientsRoute,
     patientRoute,
+    patientTreatmentsRoute,
     settingsRoute,
   ]),
 ]);

@@ -14,6 +14,7 @@ import { uuidFromString } from "@/lib/uuid";
 import { Detail } from "@/components/detail";
 import { ListPage } from "@/components/list-page";
 import { AlertLogTable, CurrentAlertsTable } from "@/components/medical-alerts";
+import { PatientTreatmentsLink } from "@/components/patient-treatments";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -76,7 +77,10 @@ export function PatientPage() {
           <CardDescription>
             <span dir="ltr">{code ?? t("common.empty")}</span>
           </CardDescription>
-          {back && <CardAction>{back}</CardAction>}
+          <CardAction className="flex flex-wrap gap-2">
+            <PatientTreatmentsLink patientId={patient.id} />
+            {back}
+          </CardAction>
         </CardHeader>
         <CardContent>
           <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
