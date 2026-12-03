@@ -45,6 +45,7 @@ import { ListSearch } from "@/components/list-search";
 import { PaymentsTable } from "@/components/payments-table";
 import { PurchasesTable } from "@/components/purchases-table";
 import { SellSubscriptionDialog } from "@/components/sell-subscription-dialog";
+import { Username } from "@/components/username";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -406,8 +407,8 @@ function UserDetails({
         </CardHeader>
         <CardContent>
           <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Detail label={t("subscriptions.user.username")} ltr>
-              {user.user?.username}
+            <Detail label={t("subscriptions.user.username")}>
+              <Username username={user.user?.username} />
             </Detail>
             <Detail label={t("subscriptions.user.identityCode")} ltr>
               {code ?? t("common.empty")}

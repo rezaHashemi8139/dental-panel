@@ -11,6 +11,7 @@ import { fromPersonIdentity } from "@/lib/identity";
 import { toHex, uuidToString } from "@/lib/uuid";
 import { Detail } from "@/components/detail";
 import { DurationDialog } from "@/components/duration-dialog";
+import { Username } from "@/components/username";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -286,7 +287,7 @@ function DeviceDialog({
             {installation.lastLoginAt ? format.dateTime(installation.lastLoginAt) : t("clinic.devices.neverLoggedIn")}
             {user && (
               <span className="block text-xs font-normal text-muted-foreground">
-                {user.fullName} · <span dir="ltr">{user.username}</span>
+                {user.fullName} · <Username username={user.username} />
               </span>
             )}
           </Detail>
@@ -367,7 +368,7 @@ export function MembersTable({ members }: { members: readonly ClinicMemberDetail
                   <span className="font-medium">{user.fullName}</span>
                 )}
                 <span className="block text-xs text-muted-foreground">
-                  <span dir="ltr">{user.username}</span>
+                  <Username username={user.username} />
                 </span>
               </TableCell>
               <TableCell>

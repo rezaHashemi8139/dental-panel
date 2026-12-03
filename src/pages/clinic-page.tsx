@@ -10,6 +10,7 @@ import { uuidFromString } from "@/lib/uuid";
 import { ClinicFacts, DevicesTable, MembersTable } from "@/components/clinic-details";
 import { Detail } from "@/components/detail";
 import { ListEmpty, ListPage } from "@/components/list-page";
+import { Username } from "@/components/username";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -141,8 +142,8 @@ function OwnerCard({ data }: { data: GetClinicResponse }) {
               {data.ownerDisabled && <Badge variant="destructive">{t("subscriptions.user.disabled")}</Badge>}
             </span>
           </Detail>
-          <Detail label={t("subscriptions.user.username")} ltr>
-            {data.owner?.username}
+          <Detail label={t("subscriptions.user.username")}>
+            <Username username={data.owner?.username} />
           </Detail>
           <Detail label={t("subscriptions.user.identityCode")} ltr>
             {code ?? t("common.empty")}

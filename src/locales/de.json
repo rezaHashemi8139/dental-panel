@@ -530,6 +530,7 @@
       "createdAt": "Registriert"
     },
     "disabled": "Deaktiviert",
+    "notRegistered": "Noch nicht registriert",
     "noSubscription": "Kein Abonnement",
     "doctor": {
       "badge": "Arzt",
@@ -544,6 +545,7 @@
       "description": "Das Konto von {{name}} wird endgültig gelöscht, mit seinen Abonnements und Zahlungen sowie seinen Praxen samt Geräten, Mitgliedern und Behandlungsdaten. Mitglieder seiner Praxen behalten ihre eigenen Konten. Dies kann nicht rückgängig gemacht werden.",
       "clinicsWarning": "Dieses Konto besitzt {{clinics}}. Sie werden mit allen Daten darin ebenfalls gelöscht.",
       "confirmLabel": "Geben Sie zur Bestätigung den Benutzernamen ein: {{username}}",
+      "confirmNameLabel": "Geben Sie zur Bestätigung den vollständigen Namen ein: {{name}}",
       "submit": "Endgültig löschen",
       "working": "Wird gelöscht..."
     },
@@ -743,6 +745,7 @@
     "server": "Der Server hat einen Fehler gemeldet. ({{details}})",
     "unknown": "Ein unbekannter Fehler ist aufgetreten. ({{details}})",
     "userNotFound": "Benutzer nicht gefunden.",
+    "userNotRegistered": "Diese Person hat sich noch nicht registriert, daher hat das Konto keinen Benutzernamen zum Anmelden.",
     "planNotFound": "Dieser Tarif existiert nicht mehr.",
     "planInactive": "Dieser Tarif ist inaktiv und kann nicht verkauft werden.",
     "subscriptionNotFound": "Dieses Abonnement existiert nicht mehr.",

@@ -15,6 +15,7 @@ import { ClinicFacts, DevicesTable } from "@/components/clinic-details";
 import { DeleteSubscriptionDialog } from "@/components/delete-subscription-dialog";
 import { Detail } from "@/components/detail";
 import { ListEmpty, ListPage } from "@/components/list-page";
+import { Username } from "@/components/username";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -132,8 +133,8 @@ function SubscriptionDetails({ data, back }: { data: GetSubscriptionResponse; ba
                 {item.userDisabled && <Badge variant="destructive">{t("subscriptions.user.disabled")}</Badge>}
               </span>
             </Detail>
-            <Detail label={t("subscriptions.user.username")} ltr>
-              {item.user?.username}
+            <Detail label={t("subscriptions.user.username")}>
+              <Username username={item.user?.username} />
             </Detail>
             <Detail label={t("subscriptions.user.identityCode")} ltr>
               {code ?? t("common.empty")}

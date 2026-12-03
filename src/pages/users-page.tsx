@@ -15,6 +15,7 @@ import { ListEmpty, ListFilters, ListPage, ListResults } from "@/components/list
 import { ListPagination } from "@/components/list-pagination";
 import { ListSearch } from "@/components/list-search";
 import { ResetPasswordDialog } from "@/components/reset-password-dialog";
+import { Username } from "@/components/username";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -116,7 +117,7 @@ export function UsersPage() {
                       </span>
                     </TableCell>
                     <TableCell>
-                      <span dir="ltr">{user.username}</span>
+                      <Username username={user.username} />
                     </TableCell>
                     <TableCell>
                       <span dir="ltr">{code ?? t("common.empty")}</span>
@@ -158,15 +159,18 @@ export function UsersPage() {
                     <TableCell>{format.date(item.createdAt)}</TableCell>
                     <TableCell>
                       <div className="flex justify-end gap-1">
-                        <Button
-                          variant="outline"
-                          size="icon-sm"
-                          title={t("users.resetPassword.button")}
-                          aria-label={t("users.resetPassword.button")}
-                          onClick={() => setResetting(item)}
-                        >
-                          <KeyRoundIcon />
-                        </Button>
+                        {/* Not until the person signs up: the account has no username to log in with. */}
+                        {user.username && (
+                          <Button
+                            variant="outline"
+                            size="icon-sm"
+                            title={t("users.resetPassword.button")}
+                            aria-label={t("users.resetPassword.button")}
+                            onClick={() => setResetting(item)}
+                          >
+                            <KeyRoundIcon />
+                          </Button>
+                        )}
                         <Button
                           variant="destructive"
                           size="icon-sm"

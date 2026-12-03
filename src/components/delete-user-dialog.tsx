@@ -30,7 +30,8 @@ interface DeleteUserDialogProps {
 /**
  * Asks before deleting an account for good, with everything it owns
  * (AdminService.DeleteUser). Nothing can bring it back, so the username has to be
- * typed to confirm.
+ * typed to confirm; the full name instead for an account whose person has not signed
+ * up yet (no username).
  */
 export function DeleteUserDialog({ onOpenChange, user, ownedClinicCount, onDeleted }: DeleteUserDialogProps) {
   const { t } = useTranslation();
@@ -38,7 +39,10 @@ export function DeleteUserDialog({ onOpenChange, user, ownedClinicCount, onDelet
   const [confirmation, setConfirmation] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<Message | null>(null);
-  const confirmed = confirmation.trim().toLowerCase() === user.username.toLowerCase();
+  const byUsername = user.username !== "";
+  const expected = (byUsername ? user.username : user.fullName).trim().toLowerCase();
+  // Never confirmed by an empty field, even if the account had no name at all.
+  const confirmed = expected !== "" && confirmation.trim().toLowerCase() === expected;
 
   async function remove() {
     if (!confirmed) return;
@@ -92,12 +96,16 @@ export function DeleteUserDialog({ onOpenChange, user, ownedClinicCount, onDelet
 
           <FormField
             id="delete-user-confirmation"
-            label={t("users.delete.confirmLabel", { username: user.username })}
+            label={
+              byUsername
+                ? t("users.delete.confirmLabel", { username: user.username })
+                : t("users.delete.confirmNameLabel", { name: user.fullName })
+            }
             value={confirmation}
             onChange={(e) => setConfirmation(e.target.value)}
             autoComplete="off"
             autoFocus
-            latin
+            latin={byUsername}
           />
 
           <DialogFooter>

@@ -530,6 +530,7 @@
       "createdAt": "Signed up"
     },
     "disabled": "Disabled",
+    "notRegistered": "Not registered yet",
     "noSubscription": "No subscription",
     "doctor": {
       "badge": "Doctor",
@@ -544,6 +545,7 @@
       "description": "The account of {{name}} is deleted for good, with its subscriptions and payments, and its clinics with their devices, members and treatment records. Members of its clinics keep their own accounts. This cannot be undone.",
       "clinicsWarning": "This account owns {{clinics}}. They are deleted too, with every record in them.",
       "confirmLabel": "To confirm, type the username: {{username}}",
+      "confirmNameLabel": "To confirm, type the full name: {{name}}",
       "submit": "Delete for good",
       "working": "Deleting..."
     },
@@ -743,6 +745,7 @@
     "server": "The server returned an error. ({{details}})",
     "unknown": "An unknown error occurred. ({{details}})",
     "userNotFound": "User not found.",
+    "userNotRegistered": "This person hasn't signed up yet, so the account has no username to log in with.",
     "planNotFound": "This plan no longer exists.",
     "planInactive": "This plan is inactive and cannot be sold.",
     "subscriptionNotFound": "This subscription no longer exists.",
