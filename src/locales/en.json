@@ -565,6 +565,16 @@
     },
     "paidUntil": "Until {{date}}",
     "neverLoggedIn": "Never",
+    "clinics": {
+      "button": "Clinic history",
+      "title": "Clinic history: {{name}}",
+      "description": "Every clinic this account works or worked at, the ones it owns included: current ones first, then the latest employment first. Open a clinic to see every start and end of the employment there.",
+      "empty": "This account has never been a member of a clinic.",
+      "clinic": "Clinic",
+      "owner": "Owner",
+      "periods_one": "{{periods}} employment period",
+      "periods_other": "{{periods}} employment periods"
+    },
     "delete": {
       "button": "Delete user",
       "title": "Delete user",

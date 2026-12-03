@@ -32,6 +32,7 @@ import { loadSettings, SettingsPage } from "@/pages/settings-page";
  *                    │ session with useSession() and their data with
  *                    │ getRouteApi("<route id>").useLoaderData()
  * /users             │   ?q=… &page=…
+ *                    │   ?user=… (an account's UUID) opens the clinics it works or worked at
  * /plans             │
  * /subscriptions     │
  *                    │   ?status=active|upcoming|ended|canceled (none: all) &q=… &page=… (the list), or
@@ -98,7 +99,7 @@ const usersRoute = createRoute({
   getParentRoute: () => appRoute,
   path: "users",
   validateSearch: (search: Record<string, unknown>): UsersSearch => parseUsersSearch(search),
-  loaderDeps: ({ search }) => ({ q: search.q, page: search.page }),
+  loaderDeps: ({ search }) => ({ q: search.q, page: search.page, user: search.user }),
   loader: ({ deps }) => loadUsers(deps),
   component: UsersPage,
 });

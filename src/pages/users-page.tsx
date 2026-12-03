@@ -1,20 +1,22 @@
 import { useState } from "react";
 import { getRouteApi, Link, useRouter } from "@tanstack/react-router";
-import { KeyRoundIcon, Trash2Icon } from "lucide-react";
+import { HistoryIcon, KeyRoundIcon, Trash2Icon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { adminClient } from "@/api/client";
-import type { UserListItem } from "@/gen/dental/v1/admin_pb";
+import { hasReason } from "@/api/errors";
+import type { UserClinic, UserListItem } from "@/gen/dental/v1/admin_pb";
 import { ageInYears, parseBirthDate } from "@/lib/birth-date";
 import { useFormat } from "@/lib/format";
 import { fromPersonIdentity } from "@/lib/identity";
 import { PAGE_SIZE, parsePage, parseQuery } from "@/lib/pagination";
-import { uuidToString } from "@/lib/uuid";
+import { uuidFromString, uuidToString } from "@/lib/uuid";
 import { DeleteUserDialog } from "@/components/delete-user-dialog";
 import { DoctorSwitch } from "@/components/doctor-switch";
 import { ListEmpty, ListFilters, ListPage, ListResults } from "@/components/list-page";
 import { ListPagination } from "@/components/list-pagination";
 import { ListSearch } from "@/components/list-search";
 import { ResetPasswordDialog } from "@/components/reset-password-dialog";
+import { UserClinicsDialog } from "@/components/user-clinics-dialog";
 import { Username } from "@/components/username";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -22,14 +24,23 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 
 const usersRoute = getRouteApi("/app/users");
 
-/** ?q=… (full name, username, identification code, phone or email) and ?page=… (none for the first). */
+/**
+ * ?q=… (full name, username, identification code, phone or email), ?page=… (none for
+ * the first) and ?user=… (an account's UUID): whose clinic history is open; none when closed.
+ */
 export interface UsersSearch {
   q?: string;
   page?: number;
+  user?: string;
 }
 
 export function parseUsersSearch(search: Record<string, unknown>): UsersSearch {
-  return { q: parseQuery(search.q), page: parsePage(search.page) };
+  const { user } = search;
+  return {
+    q: parseQuery(search.q),
+    page: parsePage(search.page),
+    user: typeof user === "string" && uuidFromString(user) ? user.toLowerCase() : undefined,
+  };
 }
 
 export interface UsersData {
@@ -38,24 +49,48 @@ export interface UsersData {
   users: UserListItem[];
   /** Matching users on every page. */
   total: number;
+  /** The clinic history open (?user=…); null when none is or there is no such account. */
+  history: { userId: string; clinics: UserClinic[] } | null;
 }
 
 /** Data of /users (src/router.tsx), one page of desktop-app accounts (never admins), newest first. */
 export async function loadUsers(search: UsersSearch): Promise<UsersData> {
   const query = search.q ?? "";
   const page = search.page ?? 1;
-  const response = await adminClient.listUsers({ query, page, pageSize: PAGE_SIZE });
-  return { query, page, users: response.users, total: response.totalCount };
+  const userId = search.user && uuidFromString(search.user);
+  const [response, clinics] = await Promise.all([
+    adminClient.listUsers({ query, page, pageSize: PAGE_SIZE }),
+    userId
+      ? adminClient
+          .listUserClinics({ userId })
+          .then((response) => response.clinics)
+          .catch((error: unknown) => {
+            // Deleted since the link was made: nothing to open.
+            if (hasReason(error, "user_not_found")) return null;
+            throw error;
+          })
+      : null,
+  ]);
+  return {
+    query,
+    page,
+    users: response.users,
+    total: response.totalCount,
+    history: search.user && clinics ? { userId: search.user, clinics } : null,
+  };
 }
 
 export function UsersPage() {
   const { t } = useTranslation();
   const format = useFormat();
   const router = useRouter();
-  const { query, page, users, total } = usersRoute.useLoaderData();
+  const navigate = usersRoute.useNavigate();
+  const { query, page, users, total, history } = usersRoute.useLoaderData();
   const [deleting, setDeleting] = useState<UserListItem | null>(null);
   const [resetting, setResetting] = useState<UserListItem | null>(null);
   const today = new Date();
+  // The account whose clinic history is open, if it is on this page.
+  const historyUser = history && users.find((item) => item.user && uuidToString(item.user.id) === history.userId)?.user;
 
   return (
     <ListPage>
@@ -158,30 +193,49 @@ export function UsersPage() {
                     </TableCell>
                     <TableCell>{format.date(item.createdAt)}</TableCell>
                     <TableCell>
-                      {/* Neither until the person signs up (no username): there is no login to reset, and
-                          an account a clinic created for its patient or staff is not deleted from here. */}
-                      {user.username && (
-                        <div className="flex justify-end gap-1">
-                          <Button
-                            variant="outline"
-                            size="icon-sm"
-                            title={t("users.resetPassword.button")}
-                            aria-label={t("users.resetPassword.button")}
-                            onClick={() => setResetting(item)}
+                      <div className="flex justify-end gap-1">
+                        <Button
+                          variant="outline"
+                          size="icon-sm"
+                          title={t("users.clinics.button")}
+                          aria-label={t("users.clinics.button")}
+                          asChild
+                        >
+                          <Link
+                            to="."
+                            search={(prev) => ({ ...prev, user: uuidToString(user.id) })}
+                            // Not a page of its own: "back" still leaves the list, which stays where it was.
+                            replace
+                            resetScroll={false}
                           >
-                            <KeyRoundIcon />
-                          </Button>
-                          <Button
-                            variant="destructive"
-                            size="icon-sm"
-                            title={t("users.delete.button")}
-                            aria-label={t("users.delete.button")}
-                            onClick={() => setDeleting(item)}
-                          >
-                            <Trash2Icon />
-                          </Button>
-                        </div>
-                      )}
+                            <HistoryIcon />
+                          </Link>
+                        </Button>
+                        {/* Neither until the person signs up (no username): there is no login to reset, and
+                            an account a clinic created for its patient or staff is not deleted from here. */}
+                        {user.username && (
+                          <>
+                            <Button
+                              variant="outline"
+                              size="icon-sm"
+                              title={t("users.resetPassword.button")}
+                              aria-label={t("users.resetPassword.button")}
+                              onClick={() => setResetting(item)}
+                            >
+                              <KeyRoundIcon />
+                            </Button>
+                            <Button
+                              variant="destructive"
+                              size="icon-sm"
+                              title={t("users.delete.button")}
+                              aria-label={t("users.delete.button")}
+                              onClick={() => setDeleting(item)}
+                            >
+                              <Trash2Icon />
+                            </Button>
+                          </>
+                        )}
+                      </div>
                     </TableCell>
                   </TableRow>
                 );
@@ -190,6 +244,17 @@ export function UsersPage() {
           </Table>
         )}
       </ListResults>
+
+      {historyUser && history && (
+        <UserClinicsDialog
+          user={historyUser}
+          clinics={history.clinics}
+          // Replaced, like opening it, so "back" still leaves the list.
+          onOpenChange={(open) =>
+            !open && navigate({ search: (prev) => ({ ...prev, user: undefined }), replace: true, resetScroll: false })
+          }
+        />
+      )}
 
       {deleting?.user && (
         <DeleteUserDialog

@@ -565,6 +565,16 @@
     },
     "paidUntil": "Bis {{date}}",
     "neverLoggedIn": "Nie",
+    "clinics": {
+      "button": "Praxisverlauf",
+      "title": "Praxisverlauf: {{name}}",
+      "description": "Jede Praxis, in der dieses Konto beschäftigt ist oder war, eigene Praxen eingeschlossen: aktuelle zuerst, dann die jüngste Beschäftigung zuerst. Öffnen Sie eine Praxis, um jeden Beginn und jedes Ende der Beschäftigung dort zu sehen.",
+      "empty": "Dieses Konto war noch nie Mitglied einer Praxis.",
+      "clinic": "Praxis",
+      "owner": "Inhaber",
+      "periods_one": "{{periods}} Beschäftigungszeitraum",
+      "periods_other": "{{periods}} Beschäftigungszeiträume"
+    },
     "delete": {
       "button": "Benutzer löschen",
       "title": "Benutzer löschen",
