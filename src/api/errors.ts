@@ -13,8 +13,8 @@ const REASONS: Record<string, ParseKeys> = {
   user_disabled: "errors.userDisabled",
   unauthenticated: "errors.sessionEnded",
   user_not_found: "errors.userNotFound",
-  // ResetUserPassword: a clinic created the account and its person has not signed up
-  // yet, so it has no username to log in with.
+  // ResetUserPassword and DeleteUser: a clinic created the account and its person has
+  // not signed up yet (no username). Neither is allowed until they do.
   user_not_registered: "errors.userNotRegistered",
   plan_not_found: "errors.planNotFound",
   plan_inactive: "errors.planInactive",

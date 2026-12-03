@@ -744,7 +744,7 @@
     "server": "The server returned an error. ({{details}})",
     "unknown": "An unknown error occurred. ({{details}})",
     "userNotFound": "User not found.",
-    "userNotRegistered": "This person hasn't signed up yet, so the account has no username to log in with.",
+    "userNotRegistered": "This person hasn't signed up yet. Until they do, their account's password can't be reset and the account can't be deleted.",
     "planNotFound": "This plan no longer exists.",
     "planInactive": "This plan is inactive and cannot be sold.",
     "subscriptionNotFound": "This subscription no longer exists.",
