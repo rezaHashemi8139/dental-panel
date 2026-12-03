@@ -11,6 +11,7 @@ import { uuidToString } from "@/lib/uuid";
 import { ListEmpty, ListFilters, ListPage, ListResults } from "@/components/list-page";
 import { ListPagination } from "@/components/list-pagination";
 import { ListSearch } from "@/components/list-search";
+import { PatientAppointmentsLink } from "@/components/patient-appointments";
 import { PatientTreatmentsLink } from "@/components/patient-treatments";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -163,8 +164,11 @@ export function PatientsPage() {
                     <TableCell title={t("patients.updatedAt", { time: format.dateTime(patient.updatedAt) })}>
                       {format.date(patient.createdAt)}
                     </TableCell>
-                    <TableCell className="text-end">
-                      <PatientTreatmentsLink patientId={patient.id} />
+                    <TableCell>
+                      <div className="flex justify-end gap-2">
+                        <PatientTreatmentsLink patientId={patient.id} />
+                        <PatientAppointmentsLink patientId={patient.id} />
+                      </div>
                     </TableCell>
                   </TableRow>
                 );

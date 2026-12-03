@@ -15,7 +15,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file dental/v1/patient.proto.
  */
 export const file_dental_v1_patient: GenFile = /*@__PURE__*/
-  fileDesc("ChdkZW50YWwvdjEvcGF0aWVudC5wcm90bxIJZGVudGFsLnYxIuoDCgdQYXRpZW50EhMKAmlkGAEgASgMQge6SAR6AmgQEjMKCGlkZW50aXR5GAIgASgLMhkuZGVudGFsLnYxLlBlcnNvbklkZW50aXR5Qga6SAPIAQESHQoKZmlyc3RfbmFtZRgDIAEoCUIJukgGcgQQARhkEhwKCWxhc3RfbmFtZRgEIAEoCUIJukgGcgQQARhkEjoKCmJpcnRoX2RhdGUYBSABKAlCJrpII3IhMh9eKFswLTldezR9LVswLTldezJ9LVswLTldezJ9KT8kEisKBmdlbmRlchgGIAEoDjIRLmRlbnRhbC52MS5HZW5kZXJCCLpIBYIBAhABEikKBXBob25lGAcgASgJQhq6SBdyFTITXihcKz9bMC05XXs3LDE1fSk/JBIZCgdhZGRyZXNzGAggASgJQgi6SAVyAxj0AxIfCg1tZWRpY2FsX25vdGVzGAkgASgJQgi6SAVyAxiIJxI2Cgp1cGRhdGVkX2F0GAogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIGukgDyAEBEhwKBWVtYWlsGAsgASgJQg26SArYAQFyBRj+AWABEjIKCmJsb29kX3R5cGUYDCABKA4yFC5kZW50YWwudjEuQmxvb2RUeXBlQgi6SAWCAQIQASLZBAoJVHJlYXRtZW50EhMKAmlkGAEgASgMQge6SAR6AmgQEhsKCnBhdGllbnRfaWQYAiABKAxCB7pIBHoCaBAScQoMcGVyZm9ybWVkX2J5GAMgASgMQlu6SFi6AVUKE3BlcmZvcm1lZF9ieV9sZW5ndGgSGW11c3QgYmUgZW1wdHkgb3IgMTYgYnl0ZXMaI3NpemUodGhpcykgPT0gMCB8fCBzaXplKHRoaXMpID09IDE2EjgKDHBlcmZvcm1lZF9hdBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBCBrpIA8gBARIWCgV0b290aBgFIAEoCUIHukgEcgIYFBIdCglwcm9jZWR1cmUYBiABKAlCCrpIB3IFEAEYyAESFwoFbm90ZXMYByABKAlCCLpIBXIDGIgnEjYKCnVwZGF0ZWRfYXQYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQga6SAPIAQESLgoKZGVsZXRlZF9hdBgJIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASbwoLcmVjb3JkZWRfYnkYCiABKAxCWrpIV7oBVAoScmVjb3JkZWRfYnlfbGVuZ3RoEhltdXN0IGJlIGVtcHR5IG9yIDE2IGJ5dGVzGiNzaXplKHRoaXMpID09IDAgfHwgc2l6ZSh0aGlzKSA9PSAxNhIgChhyZWNvcmRlZF9pbnN0YWxsYXRpb25faWQYCyABKAwSIgoacmVjb3JkZWRfaW5zdGFsbGF0aW9uX25hbWUYDCABKAki6QUKDE1lZGljYWxBbGVydBITCgJpZBgBIAEoDEIHukgEegJoEBIZCghlbnRyeV9pZBgCIAEoDEIHukgEegJoEBJvCgtyZXBsYWNlc19pZBgDIAEoDEJaukhXugFUChJyZXBsYWNlc19pZF9sZW5ndGgSGW11c3QgYmUgZW1wdHkgb3IgMTYgYnl0ZXMaI3NpemUodGhpcykgPT0gMCB8fCBzaXplKHRoaXMpID09IDE2EhsKCnBhdGllbnRfaWQYBCABKAxCB7pIBHoCaBASPQoIY2F0ZWdvcnkYBSABKA4yHy5kZW50YWwudjEuTWVkaWNhbEFsZXJ0Q2F0ZWdvcnlCCrpIB4IBBBABIAASPQoIc2V2ZXJpdHkYBiABKA4yHy5kZW50YWwudjEuTWVkaWNhbEFsZXJ0U2V2ZXJpdHlCCrpIB4IBBBABIAASJAoFdGl0bGUYByABKAlCFbpIEnIQGMgBMgteXFMoLipcUyk/JBIZCgdkZXRhaWxzGAggASgJQgi6SAVyAxjQDxIPCgdyZW1vdmVkGAkgASgIEjcKC3JlY29yZGVkX2F0GAogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIGukgDyAEBEhwKC3JlY29yZGVkX2J5GAsgASgMQge6SAR6AmgQOvMBukjvARqbAQoNZmlyc3RfdmVyc2lvbhJNdGhlIGZpcnN0IHZlcnNpb24gKGVudHJ5X2lkID0gaWQpIHJlcGxhY2VzIG5vbmU7IGV2ZXJ5IGxhdGVyIG9uZSByZXBsYWNlcyBvbmUaOyh0aGlzLmVudHJ5X2lkID09IHRoaXMuaWQpID09IChzaXplKHRoaXMucmVwbGFjZXNfaWQpID09IDApGk8KD3JlcGxhY2VzX2l0c2VsZhIfYSB2ZXJzaW9uIGNhbm5vdCByZXBsYWNlIGl0c2VsZhobdGhpcy5yZXBsYWNlc19pZCAhPSB0aGlzLmlkIoECChJNZWRpY2FsQWxlcnRSZWNvcmQSJgoFYWxlcnQYASABKAsyFy5kZW50YWwudjEuTWVkaWNhbEFsZXJ0EhgKEHJlY29yZGVkX2J5X25hbWUYAiABKAkSEQoJY2xpbmljX2lkGAMgASgMEhMKC2NsaW5pY19uYW1lGAQgASgJEhcKD2luc3RhbGxhdGlvbl9pZBgFIAEoDBIZChFpbnN0YWxsYXRpb25fbmFtZRgGIAEoCRIvCgtyZWNlaXZlZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASHAoUcmVjb3JkZWRfYnlfdXNlcm5hbWUYCCABKAkiTwoYR2V0UGF0aWVudEhpc3RvcnlSZXF1ZXN0EjMKCGlkZW50aXR5GAEgASgLMhkuZGVudGFsLnYxLlBlcnNvbklkZW50aXR5Qga6SAPIAQEi6QEKD1RyZWF0bWVudFJlY29yZBInCgl0cmVhdG1lbnQYASABKAsyFC5kZW50YWwudjEuVHJlYXRtZW50EhEKCWNsaW5pY19pZBgCIAEoDBITCgtjbGluaWNfbmFtZRgDIAEoCRITCgtjbGluaWNfY2l0eRgEIAEoCRIZChFwZXJmb3JtZWRfYnlfbmFtZRgFIAEoCRIdChVwZXJmb3JtZWRfYnlfdXNlcm5hbWUYBiABKAkSGAoQcmVjb3JkZWRfYnlfbmFtZRgHIAEoCRIcChRyZWNvcmRlZF9ieV91c2VybmFtZRgIIAEoCSKFAQoVVHJlYXRtZW50SGlzdG9yeUVudHJ5EicKCXRyZWF0bWVudBgBIAEoCzIULmRlbnRhbC52MS5UcmVhdG1lbnQSEwoLY2xpbmljX25hbWUYAiABKAkSEwoLY2xpbmljX2NpdHkYAyABKAkSGQoRcGVyZm9ybWVkX2J5X25hbWUYBCABKAkipwEKGUdldFBhdGllbnRIaXN0b3J5UmVzcG9uc2USIwoHcGF0aWVudBgBIAEoCzISLmRlbnRhbC52MS5QYXRpZW50EjQKCnRyZWF0bWVudHMYAiADKAsyIC5kZW50YWwudjEuVHJlYXRtZW50SGlzdG9yeUVudHJ5Ei8KDm1lZGljYWxfYWxlcnRzGAMgAygLMhcuZGVudGFsLnYxLk1lZGljYWxBbGVydCpECgZHZW5kZXISFgoSR0VOREVSX1VOU1BFQ0lGSUVEEAASDwoLR0VOREVSX01BTEUQARIRCg1HRU5ERVJfRkVNQUxFEAIqgQIKCUJsb29kVHlwZRIaChZCTE9PRF9UWVBFX1VOU1BFQ0lGSUVEEAASGQoVQkxPT0RfVFlQRV9BX1BPU0lUSVZFEAESGQoVQkxPT0RfVFlQRV9BX05FR0FUSVZFEAISGQoVQkxPT0RfVFlQRV9CX1BPU0lUSVZFEAMSGQoVQkxPT0RfVFlQRV9CX05FR0FUSVZFEAQSGgoWQkxPT0RfVFlQRV9BQl9QT1NJVElWRRAFEhoKFkJMT09EX1RZUEVfQUJfTkVHQVRJVkUQBhIZChVCTE9PRF9UWVBFX09fUE9TSVRJVkUQBxIZChVCTE9PRF9UWVBFX09fTkVHQVRJVkUQCCrQAQoUTWVkaWNhbEFsZXJ0Q2F0ZWdvcnkSJgoiTUVESUNBTF9BTEVSVF9DQVRFR09SWV9VTlNQRUNJRklFRBAAEiIKHk1FRElDQUxfQUxFUlRfQ0FURUdPUllfQUxMRVJHWRABEiUKIU1FRElDQUxfQUxFUlRfQ0FURUdPUllfTUVESUNBVElPThACEiQKIE1FRElDQUxfQUxFUlRfQ0FURUdPUllfQ09ORElUSU9OEAMSHwobTUVESUNBTF9BTEVSVF9DQVRFR09SWV9OT1RFEAQqqAEKFE1lZGljYWxBbGVydFNldmVyaXR5EiYKIk1FRElDQUxfQUxFUlRfU0VWRVJJVFlfVU5TUEVDSUZJRUQQABIfChtNRURJQ0FMX0FMRVJUX1NFVkVSSVRZX0lORk8QARIiCh5NRURJQ0FMX0FMRVJUX1NFVkVSSVRZX1dBUk5JTkcQAhIjCh9NRURJQ0FMX0FMRVJUX1NFVkVSSVRZX0NSSVRJQ0FMEAMycgoOUGF0aWVudFNlcnZpY2USYAoRR2V0UGF0aWVudEhpc3RvcnkSIy5kZW50YWwudjEuR2V0UGF0aWVudEhpc3RvcnlSZXF1ZXN0GiQuZGVudGFsLnYxLkdldFBhdGllbnRIaXN0b3J5UmVzcG9uc2UiAGIGcHJvdG8z", [file_buf_validate_validate, file_dental_v1_person, file_google_protobuf_timestamp]);
+  fileDesc("ChdkZW50YWwvdjEvcGF0aWVudC5wcm90bxIJZGVudGFsLnYxIuoDCgdQYXRpZW50EhMKAmlkGAEgASgMQge6SAR6AmgQEjMKCGlkZW50aXR5GAIgASgLMhkuZGVudGFsLnYxLlBlcnNvbklkZW50aXR5Qga6SAPIAQESHQoKZmlyc3RfbmFtZRgDIAEoCUIJukgGcgQQARhkEhwKCWxhc3RfbmFtZRgEIAEoCUIJukgGcgQQARhkEjoKCmJpcnRoX2RhdGUYBSABKAlCJrpII3IhMh9eKFswLTldezR9LVswLTldezJ9LVswLTldezJ9KT8kEisKBmdlbmRlchgGIAEoDjIRLmRlbnRhbC52MS5HZW5kZXJCCLpIBYIBAhABEikKBXBob25lGAcgASgJQhq6SBdyFTITXihcKz9bMC05XXs3LDE1fSk/JBIZCgdhZGRyZXNzGAggASgJQgi6SAVyAxj0AxIfCg1tZWRpY2FsX25vdGVzGAkgASgJQgi6SAVyAxiIJxI2Cgp1cGRhdGVkX2F0GAogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIGukgDyAEBEhwKBWVtYWlsGAsgASgJQg26SArYAQFyBRj+AWABEjIKCmJsb29kX3R5cGUYDCABKA4yFC5kZW50YWwudjEuQmxvb2RUeXBlQgi6SAWCAQIQASLZBAoJVHJlYXRtZW50EhMKAmlkGAEgASgMQge6SAR6AmgQEhsKCnBhdGllbnRfaWQYAiABKAxCB7pIBHoCaBAScQoMcGVyZm9ybWVkX2J5GAMgASgMQlu6SFi6AVUKE3BlcmZvcm1lZF9ieV9sZW5ndGgSGW11c3QgYmUgZW1wdHkgb3IgMTYgYnl0ZXMaI3NpemUodGhpcykgPT0gMCB8fCBzaXplKHRoaXMpID09IDE2EjgKDHBlcmZvcm1lZF9hdBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBCBrpIA8gBARIWCgV0b290aBgFIAEoCUIHukgEcgIYFBIdCglwcm9jZWR1cmUYBiABKAlCCrpIB3IFEAEYyAESFwoFbm90ZXMYByABKAlCCLpIBXIDGIgnEjYKCnVwZGF0ZWRfYXQYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQga6SAPIAQESLgoKZGVsZXRlZF9hdBgJIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASbwoLcmVjb3JkZWRfYnkYCiABKAxCWrpIV7oBVAoScmVjb3JkZWRfYnlfbGVuZ3RoEhltdXN0IGJlIGVtcHR5IG9yIDE2IGJ5dGVzGiNzaXplKHRoaXMpID09IDAgfHwgc2l6ZSh0aGlzKSA9PSAxNhIgChhyZWNvcmRlZF9pbnN0YWxsYXRpb25faWQYCyABKAwSIgoacmVjb3JkZWRfaW5zdGFsbGF0aW9uX25hbWUYDCABKAkivwMKC0FwcG9pbnRtZW50EhMKAmlkGAEgASgMQge6SAR6AmgQEhsKCnBhdGllbnRfaWQYAiABKAxCB7pIBHoCaBASawoJZG9jdG9yX2lkGAMgASgMQli6SFW6AVIKEGRvY3Rvcl9pZF9sZW5ndGgSGW11c3QgYmUgZW1wdHkgb3IgMTYgYnl0ZXMaI3NpemUodGhpcykgPT0gMCB8fCBzaXplKHRoaXMpID09IDE2EjgKDHNjaGVkdWxlZF9hdBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBCBrpIA8gBARI2Cgp1cGRhdGVkX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIGukgDyAEBEi4KCmRlbGV0ZWRfYXQYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEm8KC3JlY29yZGVkX2J5GAcgASgMQlq6SFe6AVQKEnJlY29yZGVkX2J5X2xlbmd0aBIZbXVzdCBiZSBlbXB0eSBvciAxNiBieXRlcxojc2l6ZSh0aGlzKSA9PSAwIHx8IHNpemUodGhpcykgPT0gMTYi6QUKDE1lZGljYWxBbGVydBITCgJpZBgBIAEoDEIHukgEegJoEBIZCghlbnRyeV9pZBgCIAEoDEIHukgEegJoEBJvCgtyZXBsYWNlc19pZBgDIAEoDEJaukhXugFUChJyZXBsYWNlc19pZF9sZW5ndGgSGW11c3QgYmUgZW1wdHkgb3IgMTYgYnl0ZXMaI3NpemUodGhpcykgPT0gMCB8fCBzaXplKHRoaXMpID09IDE2EhsKCnBhdGllbnRfaWQYBCABKAxCB7pIBHoCaBASPQoIY2F0ZWdvcnkYBSABKA4yHy5kZW50YWwudjEuTWVkaWNhbEFsZXJ0Q2F0ZWdvcnlCCrpIB4IBBBABIAASPQoIc2V2ZXJpdHkYBiABKA4yHy5kZW50YWwudjEuTWVkaWNhbEFsZXJ0U2V2ZXJpdHlCCrpIB4IBBBABIAASJAoFdGl0bGUYByABKAlCFbpIEnIQGMgBMgteXFMoLipcUyk/JBIZCgdkZXRhaWxzGAggASgJQgi6SAVyAxjQDxIPCgdyZW1vdmVkGAkgASgIEjcKC3JlY29yZGVkX2F0GAogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIGukgDyAEBEhwKC3JlY29yZGVkX2J5GAsgASgMQge6SAR6AmgQOvMBukjvARqbAQoNZmlyc3RfdmVyc2lvbhJNdGhlIGZpcnN0IHZlcnNpb24gKGVudHJ5X2lkID0gaWQpIHJlcGxhY2VzIG5vbmU7IGV2ZXJ5IGxhdGVyIG9uZSByZXBsYWNlcyBvbmUaOyh0aGlzLmVudHJ5X2lkID09IHRoaXMuaWQpID09IChzaXplKHRoaXMucmVwbGFjZXNfaWQpID09IDApGk8KD3JlcGxhY2VzX2l0c2VsZhIfYSB2ZXJzaW9uIGNhbm5vdCByZXBsYWNlIGl0c2VsZhobdGhpcy5yZXBsYWNlc19pZCAhPSB0aGlzLmlkIoECChJNZWRpY2FsQWxlcnRSZWNvcmQSJgoFYWxlcnQYASABKAsyFy5kZW50YWwudjEuTWVkaWNhbEFsZXJ0EhgKEHJlY29yZGVkX2J5X25hbWUYAiABKAkSEQoJY2xpbmljX2lkGAMgASgMEhMKC2NsaW5pY19uYW1lGAQgASgJEhcKD2luc3RhbGxhdGlvbl9pZBgFIAEoDBIZChFpbnN0YWxsYXRpb25fbmFtZRgGIAEoCRIvCgtyZWNlaXZlZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASHAoUcmVjb3JkZWRfYnlfdXNlcm5hbWUYCCABKAkiTwoYR2V0UGF0aWVudEhpc3RvcnlSZXF1ZXN0EjMKCGlkZW50aXR5GAEgASgLMhkuZGVudGFsLnYxLlBlcnNvbklkZW50aXR5Qga6SAPIAQEi6QEKD1RyZWF0bWVudFJlY29yZBInCgl0cmVhdG1lbnQYASABKAsyFC5kZW50YWwudjEuVHJlYXRtZW50EhEKCWNsaW5pY19pZBgCIAEoDBITCgtjbGluaWNfbmFtZRgDIAEoCRITCgtjbGluaWNfY2l0eRgEIAEoCRIZChFwZXJmb3JtZWRfYnlfbmFtZRgFIAEoCRIdChVwZXJmb3JtZWRfYnlfdXNlcm5hbWUYBiABKAkSGAoQcmVjb3JkZWRfYnlfbmFtZRgHIAEoCRIcChRyZWNvcmRlZF9ieV91c2VybmFtZRgIIAEoCSKjAwoRQXBwb2ludG1lbnRSZWNvcmQSKwoLYXBwb2ludG1lbnQYASABKAsyFi5kZW50YWwudjEuQXBwb2ludG1lbnQSEQoJY2xpbmljX2lkGAIgASgMEhMKC2NsaW5pY19uYW1lGAMgASgJEhMKC2NsaW5pY19jaXR5GAQgASgJEhMKC2RvY3Rvcl9uYW1lGAUgASgJEhcKD2RvY3Rvcl91c2VybmFtZRgGIAEoCRIYChByZWNvcmRlZF9ieV9uYW1lGAcgASgJEhwKFHJlY29yZGVkX2J5X3VzZXJuYW1lGAggASgJEhIKCnVwZGF0ZWRfYnkYCSABKAwSFwoPdXBkYXRlZF9ieV9uYW1lGAogASgJEhsKE3VwZGF0ZWRfYnlfdXNlcm5hbWUYCyABKAkSLgoKY3JlYXRlZF9hdBgMIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASIAoYcmVjb3JkZWRfaW5zdGFsbGF0aW9uX2lkGA0gASgMEiIKGnJlY29yZGVkX2luc3RhbGxhdGlvbl9uYW1lGA4gASgJIoUBChVUcmVhdG1lbnRIaXN0b3J5RW50cnkSJwoJdHJlYXRtZW50GAEgASgLMhQuZGVudGFsLnYxLlRyZWF0bWVudBITCgtjbGluaWNfbmFtZRgCIAEoCRITCgtjbGluaWNfY2l0eRgDIAEoCRIZChFwZXJmb3JtZWRfYnlfbmFtZRgEIAEoCSKnAQoZR2V0UGF0aWVudEhpc3RvcnlSZXNwb25zZRIjCgdwYXRpZW50GAEgASgLMhIuZGVudGFsLnYxLlBhdGllbnQSNAoKdHJlYXRtZW50cxgCIAMoCzIgLmRlbnRhbC52MS5UcmVhdG1lbnRIaXN0b3J5RW50cnkSLwoObWVkaWNhbF9hbGVydHMYAyADKAsyFy5kZW50YWwudjEuTWVkaWNhbEFsZXJ0KkQKBkdlbmRlchIWChJHRU5ERVJfVU5TUEVDSUZJRUQQABIPCgtHRU5ERVJfTUFMRRABEhEKDUdFTkRFUl9GRU1BTEUQAiqBAgoJQmxvb2RUeXBlEhoKFkJMT09EX1RZUEVfVU5TUEVDSUZJRUQQABIZChVCTE9PRF9UWVBFX0FfUE9TSVRJVkUQARIZChVCTE9PRF9UWVBFX0FfTkVHQVRJVkUQAhIZChVCTE9PRF9UWVBFX0JfUE9TSVRJVkUQAxIZChVCTE9PRF9UWVBFX0JfTkVHQVRJVkUQBBIaChZCTE9PRF9UWVBFX0FCX1BPU0lUSVZFEAUSGgoWQkxPT0RfVFlQRV9BQl9ORUdBVElWRRAGEhkKFUJMT09EX1RZUEVfT19QT1NJVElWRRAHEhkKFUJMT09EX1RZUEVfT19ORUdBVElWRRAIKtABChRNZWRpY2FsQWxlcnRDYXRlZ29yeRImCiJNRURJQ0FMX0FMRVJUX0NBVEVHT1JZX1VOU1BFQ0lGSUVEEAASIgoeTUVESUNBTF9BTEVSVF9DQVRFR09SWV9BTExFUkdZEAESJQohTUVESUNBTF9BTEVSVF9DQVRFR09SWV9NRURJQ0FUSU9OEAISJAogTUVESUNBTF9BTEVSVF9DQVRFR09SWV9DT05ESVRJT04QAxIfChtNRURJQ0FMX0FMRVJUX0NBVEVHT1JZX05PVEUQBCqoAQoUTWVkaWNhbEFsZXJ0U2V2ZXJpdHkSJgoiTUVESUNBTF9BTEVSVF9TRVZFUklUWV9VTlNQRUNJRklFRBAAEh8KG01FRElDQUxfQUxFUlRfU0VWRVJJVFlfSU5GTxABEiIKHk1FRElDQUxfQUxFUlRfU0VWRVJJVFlfV0FSTklORxACEiMKH01FRElDQUxfQUxFUlRfU0VWRVJJVFlfQ1JJVElDQUwQAzJyCg5QYXRpZW50U2VydmljZRJgChFHZXRQYXRpZW50SGlzdG9yeRIjLmRlbnRhbC52MS5HZXRQYXRpZW50SGlzdG9yeVJlcXVlc3QaJC5kZW50YWwudjEuR2V0UGF0aWVudEhpc3RvcnlSZXNwb25zZSIAYgZwcm90bzM", [file_buf_validate_validate, file_dental_v1_person, file_google_protobuf_timestamp]);
 
 /**
  * A patient's own details, shared by every clinic that treats them. Text is sent trimmed.
@@ -230,6 +230,79 @@ export const TreatmentSchema: GenMessage<Treatment> = /*@__PURE__*/
   messageDesc(file_dental_v1_patient, 1);
 
 /**
+ * One appointment, booked by a clinic for one of its patients. Belongs to the
+ * clinic that booked it (the session's): only that clinic's installations receive
+ * or change it; other clinics never see it (PatientService leaves appointments out).
+ * Anyone logged in to the clinic may book, change or cancel any of its appointments.
+ *
+ * @generated from message dental.v1.Appointment
+ */
+export type Appointment = Message<"dental.v1.Appointment"> & {
+  /**
+   * 16 random bytes, chosen by the installation that booked it.
+   *
+   * @generated from field: bytes id = 1;
+   */
+  id: Uint8Array;
+
+  /**
+   * The patient (Patient.id).
+   *
+   * @generated from field: bytes patient_id = 2;
+   */
+  patientId: Uint8Array;
+
+  /**
+   * The account of the doctor the visit is with (16 bytes), or empty if not given.
+   * Same rules as Treatment.performed_by: it need not be a member of the clinic,
+   * clients offer only doctors, and the server does not check it.
+   *
+   * @generated from field: bytes doctor_id = 3;
+   */
+  doctorId: Uint8Array;
+
+  /**
+   * Date and time of the visit.
+   *
+   * @generated from field: google.protobuf.Timestamp scheduled_at = 4;
+   */
+  scheduledAt?: Timestamp | undefined;
+
+  /**
+   * Same rule as Patient.updated_at.
+   *
+   * @generated from field: google.protobuf.Timestamp updated_at = 5;
+   */
+  updatedAt?: Timestamp | undefined;
+
+  /**
+   * Set when the appointment was cancelled or deleted. Kept as a tombstone so every
+   * installation of the clinic learns about it.
+   *
+   * @generated from field: google.protobuf.Timestamp deleted_at = 6;
+   */
+  deletedAt?: Timestamp | undefined;
+
+  /**
+   * Who booked it: same rules as Treatment.recorded_by. The account logged in on
+   * the installation when it was booked (16 bytes), offline too; the server keeps
+   * the value it first received and ignores later ones. Empty means the pushing
+   * session's account; an id that is no account is stored as empty rather than
+   * rejected.
+   *
+   * @generated from field: bytes recorded_by = 7;
+   */
+  recordedBy: Uint8Array;
+};
+
+/**
+ * Describes the message dental.v1.Appointment.
+ * Use `create(AppointmentSchema)` to create a new message.
+ */
+export const AppointmentSchema: GenMessage<Appointment> = /*@__PURE__*/
+  messageDesc(file_dental_v1_patient, 2);
+
+/**
  * One version of a medical alert: what a doctor must know about a patient before
  * treating them (allergies, medications, conditions, important notes). Shared by
  * every clinic that treats the patient, like Patient.
@@ -337,7 +410,7 @@ export type MedicalAlert = Message<"dental.v1.MedicalAlert"> & {
  * Use `create(MedicalAlertSchema)` to create a new message.
  */
 export const MedicalAlertSchema: GenMessage<MedicalAlert> = /*@__PURE__*/
-  messageDesc(file_dental_v1_patient, 2);
+  messageDesc(file_dental_v1_patient, 3);
 
 /**
  * A medical alert version as the server stores it, with what only the server
@@ -406,7 +479,7 @@ export type MedicalAlertRecord = Message<"dental.v1.MedicalAlertRecord"> & {
  * Use `create(MedicalAlertRecordSchema)` to create a new message.
  */
 export const MedicalAlertRecordSchema: GenMessage<MedicalAlertRecord> = /*@__PURE__*/
-  messageDesc(file_dental_v1_patient, 3);
+  messageDesc(file_dental_v1_patient, 4);
 
 /**
  * @generated from message dental.v1.GetPatientHistoryRequest
@@ -423,7 +496,7 @@ export type GetPatientHistoryRequest = Message<"dental.v1.GetPatientHistoryReque
  * Use `create(GetPatientHistoryRequestSchema)` to create a new message.
  */
 export const GetPatientHistoryRequestSchema: GenMessage<GetPatientHistoryRequest> = /*@__PURE__*/
-  messageDesc(file_dental_v1_patient, 4);
+  messageDesc(file_dental_v1_patient, 5);
 
 /**
  * A treatment as the admin panel sees it (AdminService.ListPatientTreatments): who
@@ -488,7 +561,110 @@ export type TreatmentRecord = Message<"dental.v1.TreatmentRecord"> & {
  * Use `create(TreatmentRecordSchema)` to create a new message.
  */
 export const TreatmentRecordSchema: GenMessage<TreatmentRecord> = /*@__PURE__*/
-  messageDesc(file_dental_v1_patient, 5);
+  messageDesc(file_dental_v1_patient, 6);
+
+/**
+ * An appointment as the admin panel sees it (AdminService.ListPatientAppointments):
+ * the clinic that booked it, the doctor, who booked it and who sent its latest
+ * change, and the installation it was booked on. Names of accounts and of the
+ * clinic are the current ones; the installation's is the one it had when the
+ * appointment was booked.
+ *
+ * @generated from message dental.v1.AppointmentRecord
+ */
+export type AppointmentRecord = Message<"dental.v1.AppointmentRecord"> & {
+  /**
+   * @generated from field: dental.v1.Appointment appointment = 1;
+   */
+  appointment?: Appointment | undefined;
+
+  /**
+   * The clinic that booked it.
+   *
+   * @generated from field: bytes clinic_id = 2;
+   */
+  clinicId: Uint8Array;
+
+  /**
+   * @generated from field: string clinic_name = 3;
+   */
+  clinicName: string;
+
+  /**
+   * @generated from field: string clinic_city = 4;
+   */
+  clinicCity: string;
+
+  /**
+   * Full name and username of Appointment.doctor_id; empty if not given or unknown.
+   *
+   * @generated from field: string doctor_name = 5;
+   */
+  doctorName: string;
+
+  /**
+   * @generated from field: string doctor_username = 6;
+   */
+  doctorUsername: string;
+
+  /**
+   * Full name and username of Appointment.recorded_by (who booked it); empty if unknown.
+   *
+   * @generated from field: string recorded_by_name = 7;
+   */
+  recordedByName: string;
+
+  /**
+   * @generated from field: string recorded_by_username = 8;
+   */
+  recordedByUsername: string;
+
+  /**
+   * The account of the session that sent the latest change (16 bytes), e.g. who
+   * cancelled it, and its full name and username; empty if that account was deleted.
+   *
+   * @generated from field: bytes updated_by = 9;
+   */
+  updatedBy: Uint8Array;
+
+  /**
+   * @generated from field: string updated_by_name = 10;
+   */
+  updatedByName: string;
+
+  /**
+   * @generated from field: string updated_by_username = 11;
+   */
+  updatedByUsername: string;
+
+  /**
+   * When the server first received it, on the server's clock.
+   *
+   * @generated from field: google.protobuf.Timestamp created_at = 12;
+   */
+  createdAt?: Timestamp | undefined;
+
+  /**
+   * The installation (computer) it was booked on, i.e. the one that first sent it
+   * (16 bytes), and its computer name at that time. Empty on appointments stored
+   * before it was kept, and the id once the installation is deleted (the name stays).
+   *
+   * @generated from field: bytes recorded_installation_id = 13;
+   */
+  recordedInstallationId: Uint8Array;
+
+  /**
+   * @generated from field: string recorded_installation_name = 14;
+   */
+  recordedInstallationName: string;
+};
+
+/**
+ * Describes the message dental.v1.AppointmentRecord.
+ * Use `create(AppointmentRecordSchema)` to create a new message.
+ */
+export const AppointmentRecordSchema: GenMessage<AppointmentRecord> = /*@__PURE__*/
+  messageDesc(file_dental_v1_patient, 7);
 
 /**
  * A treatment as another clinic sees it: who performed it, but not who recorded it
@@ -527,7 +703,7 @@ export type TreatmentHistoryEntry = Message<"dental.v1.TreatmentHistoryEntry"> &
  * Use `create(TreatmentHistoryEntrySchema)` to create a new message.
  */
 export const TreatmentHistoryEntrySchema: GenMessage<TreatmentHistoryEntry> = /*@__PURE__*/
-  messageDesc(file_dental_v1_patient, 6);
+  messageDesc(file_dental_v1_patient, 8);
 
 /**
  * @generated from message dental.v1.GetPatientHistoryResponse
@@ -561,7 +737,7 @@ export type GetPatientHistoryResponse = Message<"dental.v1.GetPatientHistoryResp
  * Use `create(GetPatientHistoryResponseSchema)` to create a new message.
  */
 export const GetPatientHistoryResponseSchema: GenMessage<GetPatientHistoryResponse> = /*@__PURE__*/
-  messageDesc(file_dental_v1_patient, 7);
+  messageDesc(file_dental_v1_patient, 9);
 
 /**
  * @generated from enum dental.v1.Gender

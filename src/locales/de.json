@@ -634,6 +634,21 @@
         "recordedBy": "Erfasst von"
       }
     },
+    "appointments": {
+      "button": "Termine anzeigen",
+      "title": "Termine",
+      "description": "Alle Termine dieses Patienten in allen Praxen, abgesagte eingeschlossen, die spätesten zuerst. Konto- und Praxisnamen sind die aktuellen; der Computername ist der zum Zeitpunkt der Buchung. Jeder Aufruf wird protokolliert.",
+      "empty": "Für diesen Patienten wurden keine Termine gebucht.",
+      "cancelled": "Abgesagt",
+      "receivedAt": "Vom Server empfangen: {{time}}",
+      "columns": {
+        "scheduledAt": "Termin",
+        "clinic": "Praxis",
+        "doctor": "Arzt",
+        "recordedBy": "Gebucht von",
+        "updatedBy": "Zuletzt geändert von"
+      }
+    },
     "log": {
       "title": "Änderungsprotokoll",
       "description": "Jede Version jedes medizinischen Warnhinweises, auch entfernte, die neuesten zuerst: wer sie in welcher Praxis, auf welchem Computer und wann erfasst hat. Namen wie zu dem Zeitpunkt.",

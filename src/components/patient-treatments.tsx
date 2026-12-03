@@ -112,7 +112,7 @@ export function TreatmentsTable({ records }: { records: readonly TreatmentRecord
 }
 
 /** An account's current full name and username, or `fallback` when the server knows neither. */
-function Account({ name, username, fallback }: { name: string; username: string; fallback: string }) {
+export function Account({ name, username, fallback }: { name: string; username: string; fallback: string }) {
   return (
     <>
       <span className="block font-medium">{name || username || fallback}</span>

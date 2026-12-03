@@ -634,6 +634,21 @@
         "recordedBy": "Recorded by"
       }
     },
+    "appointments": {
+      "button": "View appointments",
+      "title": "Appointments",
+      "description": "Every appointment of this patient in every clinic, cancelled ones included, latest scheduled first. Account and clinic names are the current ones; the computer name is the one it had when the appointment was booked. Every view is logged.",
+      "empty": "No appointments have been booked for this patient.",
+      "cancelled": "Cancelled",
+      "receivedAt": "Received by the server: {{time}}",
+      "columns": {
+        "scheduledAt": "Scheduled for",
+        "clinic": "Clinic",
+        "doctor": "Doctor",
+        "recordedBy": "Booked by",
+        "updatedBy": "Last changed by"
+      }
+    },
     "log": {
       "title": "Change log",
       "description": "Every version of every medical alert, removed ones included, latest first: who recorded it, in which clinic, on which computer and when. Names are as they were at the time.",

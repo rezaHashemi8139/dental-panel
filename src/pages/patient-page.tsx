@@ -14,6 +14,7 @@ import { uuidFromString } from "@/lib/uuid";
 import { Detail } from "@/components/detail";
 import { ListPage } from "@/components/list-page";
 import { AlertLogTable, CurrentAlertsTable } from "@/components/medical-alerts";
+import { PatientAppointmentsLink } from "@/components/patient-appointments";
 import { PatientTreatmentsLink } from "@/components/patient-treatments";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -79,6 +80,7 @@ export function PatientPage() {
           </CardDescription>
           <CardAction className="flex flex-wrap gap-2">
             <PatientTreatmentsLink patientId={patient.id} />
+            <PatientAppointmentsLink patientId={patient.id} />
             {back}
           </CardAction>
         </CardHeader>

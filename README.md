@@ -19,8 +19,10 @@ Web panel for the system administrators of the dental server (`../dental-server`
 - **Payment accounts** (`/payment-accounts`): the bank accounts (card number and/or IBAN) owners transfer to;
   create, edit, order and deactivate them.
 - **Patients** (`/patients`): patients synced from every clinic, newest first and paged, searched by name,
-  identification code or phone; with how many clinics and treatments each has. Addresses, medical notes and
-  treatments are never shown.
+  identification code or phone; with how many clinics and treatments each has. Addresses and medical notes
+  are never shown. Each patient's treatments (`/patients/$id/treatments`) and appointments
+  (`/patients/$id/appointments`, cancelled ones included: when, which clinic and computer, which doctor,
+  who booked it and who changed it last) are on their own pages, and the server logs every view of them.
 
 - **React** 19, **TypeScript**, **Vite**
 - **Tailwind CSS** 4 + **shadcn/ui** (radix-nova, RTL), same look and components as `../dental-desktop`
