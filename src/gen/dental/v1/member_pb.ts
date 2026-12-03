@@ -2,8 +2,8 @@
 // @generated from file dental/v1/member.proto (package dental.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
+import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
+import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_buf_validate_validate } from "../../buf/validate/validate_pb";
 import type { User } from "./auth_pb";
 import { file_dental_v1_auth } from "./auth_pb";
@@ -17,7 +17,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file dental/v1/member.proto.
  */
 export const file_dental_v1_member: GenFile = /*@__PURE__*/
-  fileDesc("ChZkZW50YWwvdjEvbWVtYmVyLnByb3RvEglkZW50YWwudjEioAEKBk1lbWJlchIdCgR1c2VyGAEgASgLMg8uZGVudGFsLnYxLlVzZXISEAoIaXNfb3duZXIYAiABKAgSEAoIaXNfYWRtaW4YAyABKAgSLAoIYWRkZWRfYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhIKCmJpcnRoX2RhdGUYBSABKAkSEQoJaXNfZG9jdG9yGAYgASgIIhQKEkxpc3RNZW1iZXJzUmVxdWVzdCI5ChNMaXN0TWVtYmVyc1Jlc3BvbnNlEiIKB21lbWJlcnMYASADKAsyES5kZW50YWwudjEuTWVtYmVyIkYKD0ZpbmRVc2VyUmVxdWVzdBIzCghpZGVudGl0eRgBIAEoCzIZLmRlbnRhbC52MS5QZXJzb25JZGVudGl0eUIGukgDyAEBIkQKEEZpbmRVc2VyUmVzcG9uc2USHQoEdXNlchgBIAEoCzIPLmRlbnRhbC52MS5Vc2VyEhEKCWlzX2RvY3RvchgCIAEoCCLeAwoRQ3JlYXRlVXNlclJlcXVlc3QSMwoIaWRlbnRpdHkYASABKAsyGS5kZW50YWwudjEuUGVyc29uSWRlbnRpdHlCBrpIA8gBARIvCgh1c2VybmFtZRgCIAEoCUIdukgachgyFl5bQS1aYS16MC05Ll8tXXszLDMyfSQS6wEKEnRlbXBvcmFyeV9wYXNzd29yZBgDIAEoCULOAbpIygG6AcEBCg13ZWFrX3Bhc3N3b3JkElRtdXN0IGhhdmUgYXQgbGVhc3QgOCBjaGFyYWN0ZXJzLCBhIGxvd2VyY2FzZSBsZXR0ZXIsIGFuIHVwcGVyY2FzZSBsZXR0ZXIgYW5kIGEgZGlnaXQaWnNpemUodGhpcykgPj0gOCAmJiB0aGlzLm1hdGNoZXMoJ1thLXpdJykgJiYgdGhpcy5tYXRjaGVzKCdbQS1aXScpICYmIHRoaXMubWF0Y2hlcygnWzAtOV0nKXIDGIACEhwKCWZ1bGxfbmFtZRgEIAEoCUIJukgGcgQQARhkEiYKBXBob25lGAUgASgJQhe6SBRyEjIQXlwrP1swLTldezcsMTV9JBIcCgVlbWFpbBgGIAEoCUINukgK2AEBcgUY/gFgARIRCglpc19kb2N0b3IYByABKAgiVwoSQ3JlYXRlVXNlclJlc3BvbnNlEh0KBHVzZXIYASABKAsyDy5kZW50YWwudjEuVXNlchIPCgdjcmVhdGVkGAIgASgIEhEKCWlzX2RvY3RvchgDIAEoCCJOChBBZGRNZW1iZXJSZXF1ZXN0EhAKCGlzX2FkbWluGAIgASgIEhgKB3VzZXJfaWQYAyABKAxCB7pIBHoCaBBKBAgBEAJSCHVzZXJuYW1lIjYKEUFkZE1lbWJlclJlc3BvbnNlEiEKBm1lbWJlchgBIAEoCzIRLmRlbnRhbC52MS5NZW1iZXIiLwoTUmVtb3ZlTWVtYmVyUmVxdWVzdBIYCgd1c2VyX2lkGAEgASgMQge6SAR6AmgQIhYKFFJlbW92ZU1lbWJlclJlc3BvbnNlIkMKFVNldE1lbWJlckFkbWluUmVxdWVzdBIYCgd1c2VyX2lkGAEgASgMQge6SAR6AmgQEhAKCGlzX2FkbWluGAIgASgIIjsKFlNldE1lbWJlckFkbWluUmVzcG9uc2USIQoGbWVtYmVyGAEgASgLMhEuZGVudGFsLnYxLk1lbWJlciJxChlTZXRNZW1iZXJCaXJ0aERhdGVSZXF1ZXN0EhgKB3VzZXJfaWQYASABKAxCB7pIBHoCaBASOgoKYmlydGhfZGF0ZRgCIAEoCUImukgjciEyH14oWzAtOV17NH0tWzAtOV17Mn0tWzAtOV17Mn0pPyQiPwoaU2V0TWVtYmVyQmlydGhEYXRlUmVzcG9uc2USIQoGbWVtYmVyGAEgASgLMhEuZGVudGFsLnYxLk1lbWJlciJFChZTZXRNZW1iZXJEb2N0b3JSZXF1ZXN0EhgKB3VzZXJfaWQYASABKAxCB7pIBHoCaBASEQoJaXNfZG9jdG9yGAIgASgIIjwKF1NldE1lbWJlckRvY3RvclJlc3BvbnNlEiEKBm1lbWJlchgBIAEoCzIRLmRlbnRhbC52MS5NZW1iZXIyqgUKDU1lbWJlclNlcnZpY2USTgoLTGlzdE1lbWJlcnMSHS5kZW50YWwudjEuTGlzdE1lbWJlcnNSZXF1ZXN0Gh4uZGVudGFsLnYxLkxpc3RNZW1iZXJzUmVzcG9uc2UiABJFCghGaW5kVXNlchIaLmRlbnRhbC52MS5GaW5kVXNlclJlcXVlc3QaGy5kZW50YWwudjEuRmluZFVzZXJSZXNwb25zZSIAEksKCkNyZWF0ZVVzZXISHC5kZW50YWwudjEuQ3JlYXRlVXNlclJlcXVlc3QaHS5kZW50YWwudjEuQ3JlYXRlVXNlclJlc3BvbnNlIgASSAoJQWRkTWVtYmVyEhsuZGVudGFsLnYxLkFkZE1lbWJlclJlcXVlc3QaHC5kZW50YWwudjEuQWRkTWVtYmVyUmVzcG9uc2UiABJRCgxSZW1vdmVNZW1iZXISHi5kZW50YWwudjEuUmVtb3ZlTWVtYmVyUmVxdWVzdBofLmRlbnRhbC52MS5SZW1vdmVNZW1iZXJSZXNwb25zZSIAElcKDlNldE1lbWJlckFkbWluEiAuZGVudGFsLnYxLlNldE1lbWJlckFkbWluUmVxdWVzdBohLmRlbnRhbC52MS5TZXRNZW1iZXJBZG1pblJlc3BvbnNlIgASYwoSU2V0TWVtYmVyQmlydGhEYXRlEiQuZGVudGFsLnYxLlNldE1lbWJlckJpcnRoRGF0ZVJlcXVlc3QaJS5kZW50YWwudjEuU2V0TWVtYmVyQmlydGhEYXRlUmVzcG9uc2UiABJaCg9TZXRNZW1iZXJEb2N0b3ISIS5kZW50YWwudjEuU2V0TWVtYmVyRG9jdG9yUmVxdWVzdBoiLmRlbnRhbC52MS5TZXRNZW1iZXJEb2N0b3JSZXNwb25zZSIAYgZwcm90bzM", [file_buf_validate_validate, file_dental_v1_auth, file_dental_v1_person, file_google_protobuf_timestamp]);
+  fileDesc("ChZkZW50YWwvdjEvbWVtYmVyLnByb3RvEglkZW50YWwudjEizAIKBk1lbWJlchIdCgR1c2VyGAEgASgLMg8uZGVudGFsLnYxLlVzZXISEAoIaXNfb3duZXIYAiABKAgSEAoIaXNfYWRtaW4YAyABKAgSLAoIYWRkZWRfYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhIKCmJpcnRoX2RhdGUYBSABKAkSEQoJaXNfZG9jdG9yGAYgASgIEjYKEWVtcGxveW1lbnRfc3RhdHVzGAcgASgOMhsuZGVudGFsLnYxLkVtcGxveW1lbnRTdGF0dXMSOQoVZW1wbG95bWVudF9zdGFydGVkX2F0GAggASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBI3ChNlbXBsb3ltZW50X2VuZGVkX2F0GAkgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCLUAgoPRW1wbG95bWVudEV2ZW50EgoKAmlkGAEgASgMEg8KB3VzZXJfaWQYAiABKAwSLAoEdHlwZRgDIAEoDjIeLmRlbnRhbC52MS5FbXBsb3ltZW50RXZlbnRUeXBlEi8KC29jY3VycmVkX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIeCgVhY3RvchgFIAEoCzIPLmRlbnRhbC52MS5Vc2VyEi4KCmFjdG9yX3R5cGUYBiABKA4yGi5kZW50YWwudjEuRW1wbG95bWVudEFjdG9yEjQKD3ByZXZpb3VzX3N0YXR1cxgHIAEoDjIbLmRlbnRhbC52MS5FbXBsb3ltZW50U3RhdHVzEi8KCm5ld19zdGF0dXMYCCABKA4yGy5kZW50YWwudjEuRW1wbG95bWVudFN0YXR1cxIOCgZyZWFzb24YCSABKAkiKwoSTGlzdE1lbWJlcnNSZXF1ZXN0EhUKDWluY2x1ZGVfZW5kZWQYASABKAgiOQoTTGlzdE1lbWJlcnNSZXNwb25zZRIiCgdtZW1iZXJzGAEgAygLMhEuZGVudGFsLnYxLk1lbWJlciJGCg9GaW5kVXNlclJlcXVlc3QSMwoIaWRlbnRpdHkYASABKAsyGS5kZW50YWwudjEuUGVyc29uSWRlbnRpdHlCBrpIA8gBASJEChBGaW5kVXNlclJlc3BvbnNlEh0KBHVzZXIYASABKAsyDy5kZW50YWwudjEuVXNlchIRCglpc19kb2N0b3IYAiABKAgiqAIKEUNyZWF0ZVVzZXJSZXF1ZXN0EjMKCGlkZW50aXR5GAEgASgLMhkuZGVudGFsLnYxLlBlcnNvbklkZW50aXR5Qga6SAPIAQESHAoJZnVsbF9uYW1lGAQgASgJQgm6SAZyBBABGGQSKQoFcGhvbmUYBSABKAlCGrpIF9gBAXISMhBeXCs/WzAtOV17NywxNX0kEhwKBWVtYWlsGAYgASgJQg26SArYAQFyBRj+AWABEhEKCWlzX2RvY3RvchgHIAEoCBI6CgpiaXJ0aF9kYXRlGAggASgJQia6SCNyITIfXihbMC05XXs0fS1bMC05XXsyfS1bMC05XXsyfSk/JEoECAIQA0oECAMQBFIIdXNlcm5hbWVSEnRlbXBvcmFyeV9wYXNzd29yZCJpChJDcmVhdGVVc2VyUmVzcG9uc2USHQoEdXNlchgBIAEoCzIPLmRlbnRhbC52MS5Vc2VyEg8KB2NyZWF0ZWQYAiABKAgSEQoJaXNfZG9jdG9yGAMgASgISgQIBBAFUgpjbGFpbV9jb2RlIk4KEEFkZE1lbWJlclJlcXVlc3QSEAoIaXNfYWRtaW4YAiABKAgSGAoHdXNlcl9pZBgDIAEoDEIHukgEegJoEEoECAEQAlIIdXNlcm5hbWUiNgoRQWRkTWVtYmVyUmVzcG9uc2USIQoGbWVtYmVyGAEgASgLMhEuZGVudGFsLnYxLk1lbWJlciIvChNSZW1vdmVNZW1iZXJSZXF1ZXN0EhgKB3VzZXJfaWQYASABKAxCB7pIBHoCaBAiFgoUUmVtb3ZlTWVtYmVyUmVzcG9uc2UiSgoURW5kRW1wbG95bWVudFJlcXVlc3QSGAoHdXNlcl9pZBgBIAEoDEIHukgEegJoEBIYCgZyZWFzb24YAiABKAlCCLpIBXIDGPQDIjoKFUVuZEVtcGxveW1lbnRSZXNwb25zZRIhCgZtZW1iZXIYASABKAsyES5kZW50YWwudjEuTWVtYmVyIjIKFkVuZE15RW1wbG95bWVudFJlcXVlc3QSGAoGcmVhc29uGAEgASgJQgi6SAVyAxj0AyIZChdFbmRNeUVtcGxveW1lbnRSZXNwb25zZSI0ChhSZXN0YXJ0RW1wbG95bWVudFJlcXVlc3QSGAoHdXNlcl9pZBgBIAEoDEIHukgEegJoECI+ChlSZXN0YXJ0RW1wbG95bWVudFJlc3BvbnNlEiEKBm1lbWJlchgBIAEoCzIRLmRlbnRhbC52MS5NZW1iZXIiOAocTGlzdEVtcGxveW1lbnRIaXN0b3J5UmVxdWVzdBIYCgd1c2VyX2lkGAEgASgMQge6SAR6AmgQIksKHUxpc3RFbXBsb3ltZW50SGlzdG9yeVJlc3BvbnNlEioKBmV2ZW50cxgBIAMoCzIaLmRlbnRhbC52MS5FbXBsb3ltZW50RXZlbnQiQwoVU2V0TWVtYmVyQWRtaW5SZXF1ZXN0EhgKB3VzZXJfaWQYASABKAxCB7pIBHoCaBASEAoIaXNfYWRtaW4YAiABKAgiOwoWU2V0TWVtYmVyQWRtaW5SZXNwb25zZRIhCgZtZW1iZXIYASABKAsyES5kZW50YWwudjEuTWVtYmVyInEKGVNldE1lbWJlckJpcnRoRGF0ZVJlcXVlc3QSGAoHdXNlcl9pZBgBIAEoDEIHukgEegJoEBI6CgpiaXJ0aF9kYXRlGAIgASgJQia6SCNyITIfXihbMC05XXs0fS1bMC05XXsyfS1bMC05XXsyfSk/JCI/ChpTZXRNZW1iZXJCaXJ0aERhdGVSZXNwb25zZRIhCgZtZW1iZXIYASABKAsyES5kZW50YWwudjEuTWVtYmVyIkUKFlNldE1lbWJlckRvY3RvclJlcXVlc3QSGAoHdXNlcl9pZBgBIAEoDEIHukgEegJoEBIRCglpc19kb2N0b3IYAiABKAgiPAoXU2V0TWVtYmVyRG9jdG9yUmVzcG9uc2USIQoGbWVtYmVyGAEgASgLMhEuZGVudGFsLnYxLk1lbWJlcipwChBFbXBsb3ltZW50U3RhdHVzEiEKHUVNUExPWU1FTlRfU1RBVFVTX1VOU1BFQ0lGSUVEEAASHAoYRU1QTE9ZTUVOVF9TVEFUVVNfQUNUSVZFEAESGwoXRU1QTE9ZTUVOVF9TVEFUVVNfRU5ERUQQAiqAAQoTRW1wbG95bWVudEV2ZW50VHlwZRIlCiFFTVBMT1lNRU5UX0VWRU5UX1RZUEVfVU5TUEVDSUZJRUQQABIhCh1FTVBMT1lNRU5UX0VWRU5UX1RZUEVfU1RBUlRFRBABEh8KG0VNUExPWU1FTlRfRVZFTlRfVFlQRV9FTkRFRBACKrYBCg9FbXBsb3ltZW50QWN0b3ISIAocRU1QTE9ZTUVOVF9BQ1RPUl9VTlNQRUNJRklFRBAAEiEKHUVNUExPWU1FTlRfQUNUT1JfQ0xJTklDX09XTkVSEAESHQoZRU1QTE9ZTUVOVF9BQ1RPUl9FTVBMT1lFRRACEiIKHkVNUExPWU1FTlRfQUNUT1JfQ0xJTklDX01FTUJFUhADEhsKF0VNUExPWU1FTlRfQUNUT1JfU1lTVEVNEAQyrAgKDU1lbWJlclNlcnZpY2USTgoLTGlzdE1lbWJlcnMSHS5kZW50YWwudjEuTGlzdE1lbWJlcnNSZXF1ZXN0Gh4uZGVudGFsLnYxLkxpc3RNZW1iZXJzUmVzcG9uc2UiABJFCghGaW5kVXNlchIaLmRlbnRhbC52MS5GaW5kVXNlclJlcXVlc3QaGy5kZW50YWwudjEuRmluZFVzZXJSZXNwb25zZSIAEksKCkNyZWF0ZVVzZXISHC5kZW50YWwudjEuQ3JlYXRlVXNlclJlcXVlc3QaHS5kZW50YWwudjEuQ3JlYXRlVXNlclJlc3BvbnNlIgASSAoJQWRkTWVtYmVyEhsuZGVudGFsLnYxLkFkZE1lbWJlclJlcXVlc3QaHC5kZW50YWwudjEuQWRkTWVtYmVyUmVzcG9uc2UiABJRCgxSZW1vdmVNZW1iZXISHi5kZW50YWwudjEuUmVtb3ZlTWVtYmVyUmVxdWVzdBofLmRlbnRhbC52MS5SZW1vdmVNZW1iZXJSZXNwb25zZSIAElQKDUVuZEVtcGxveW1lbnQSHy5kZW50YWwudjEuRW5kRW1wbG95bWVudFJlcXVlc3QaIC5kZW50YWwudjEuRW5kRW1wbG95bWVudFJlc3BvbnNlIgASWgoPRW5kTXlFbXBsb3ltZW50EiEuZGVudGFsLnYxLkVuZE15RW1wbG95bWVudFJlcXVlc3QaIi5kZW50YWwudjEuRW5kTXlFbXBsb3ltZW50UmVzcG9uc2UiABJgChFSZXN0YXJ0RW1wbG95bWVudBIjLmRlbnRhbC52MS5SZXN0YXJ0RW1wbG95bWVudFJlcXVlc3QaJC5kZW50YWwudjEuUmVzdGFydEVtcGxveW1lbnRSZXNwb25zZSIAEmwKFUxpc3RFbXBsb3ltZW50SGlzdG9yeRInLmRlbnRhbC52MS5MaXN0RW1wbG95bWVudEhpc3RvcnlSZXF1ZXN0GiguZGVudGFsLnYxLkxpc3RFbXBsb3ltZW50SGlzdG9yeVJlc3BvbnNlIgASVwoOU2V0TWVtYmVyQWRtaW4SIC5kZW50YWwudjEuU2V0TWVtYmVyQWRtaW5SZXF1ZXN0GiEuZGVudGFsLnYxLlNldE1lbWJlckFkbWluUmVzcG9uc2UiABJjChJTZXRNZW1iZXJCaXJ0aERhdGUSJC5kZW50YWwudjEuU2V0TWVtYmVyQmlydGhEYXRlUmVxdWVzdBolLmRlbnRhbC52MS5TZXRNZW1iZXJCaXJ0aERhdGVSZXNwb25zZSIAEloKD1NldE1lbWJlckRvY3RvchIhLmRlbnRhbC52MS5TZXRNZW1iZXJEb2N0b3JSZXF1ZXN0GiIuZGVudGFsLnYxLlNldE1lbWJlckRvY3RvclJlc3BvbnNlIgBiBnByb3RvMw", [file_buf_validate_validate, file_dental_v1_auth, file_dental_v1_person, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message dental.v1.Member
@@ -60,6 +60,27 @@ export type Member = Message<"dental.v1.Member"> & {
    * @generated from field: bool is_doctor = 6;
    */
   isDoctor: boolean;
+
+  /**
+   * ACTIVE, or ENDED (only listed with ListMembersRequest.include_ended).
+   *
+   * @generated from field: dental.v1.EmploymentStatus employment_status = 7;
+   */
+  employmentStatus: EmploymentStatus;
+
+  /**
+   * When the current employment period started (the latest one, if it ended).
+   *
+   * @generated from field: google.protobuf.Timestamp employment_started_at = 8;
+   */
+  employmentStartedAt?: Timestamp | undefined;
+
+  /**
+   * When it ended; unset while active.
+   *
+   * @generated from field: google.protobuf.Timestamp employment_ended_at = 9;
+   */
+  employmentEndedAt?: Timestamp | undefined;
 };
 
 /**
@@ -70,9 +91,83 @@ export const MemberSchema: GenMessage<Member> = /*@__PURE__*/
   messageDesc(file_dental_v1_member, 0);
 
 /**
+ * One start or end of a member's employment at a clinic. Never changed or deleted.
+ *
+ * @generated from message dental.v1.EmploymentEvent
+ */
+export type EmploymentEvent = Message<"dental.v1.EmploymentEvent"> & {
+  /**
+   * 16 raw UUID bytes.
+   *
+   * @generated from field: bytes id = 1;
+   */
+  id: Uint8Array;
+
+  /**
+   * 16 raw UUID bytes: the member.
+   *
+   * @generated from field: bytes user_id = 2;
+   */
+  userId: Uint8Array;
+
+  /**
+   * @generated from field: dental.v1.EmploymentEventType type = 3;
+   */
+  type: EmploymentEventType;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp occurred_at = 4;
+   */
+  occurredAt?: Timestamp | undefined;
+
+  /**
+   * Who did it; unset for EMPLOYMENT_ACTOR_SYSTEM, or if that account was deleted.
+   *
+   * @generated from field: dental.v1.User actor = 5;
+   */
+  actor?: User | undefined;
+
+  /**
+   * @generated from field: dental.v1.EmploymentActor actor_type = 6;
+   */
+  actorType: EmploymentActor;
+
+  /**
+   * @generated from field: dental.v1.EmploymentStatus previous_status = 7;
+   */
+  previousStatus: EmploymentStatus;
+
+  /**
+   * @generated from field: dental.v1.EmploymentStatus new_status = 8;
+   */
+  newStatus: EmploymentStatus;
+
+  /**
+   * Why the employment ended, as given; empty when none was given or for a start.
+   *
+   * @generated from field: string reason = 9;
+   */
+  reason: string;
+};
+
+/**
+ * Describes the message dental.v1.EmploymentEvent.
+ * Use `create(EmploymentEventSchema)` to create a new message.
+ */
+export const EmploymentEventSchema: GenMessage<EmploymentEvent> = /*@__PURE__*/
+  messageDesc(file_dental_v1_member, 1);
+
+/**
  * @generated from message dental.v1.ListMembersRequest
  */
 export type ListMembersRequest = Message<"dental.v1.ListMembersRequest"> & {
+  /**
+   * Also list members whose employment ended. False lists only active members,
+   * who may log in.
+   *
+   * @generated from field: bool include_ended = 1;
+   */
+  includeEnded: boolean;
 };
 
 /**
@@ -80,7 +175,7 @@ export type ListMembersRequest = Message<"dental.v1.ListMembersRequest"> & {
  * Use `create(ListMembersRequestSchema)` to create a new message.
  */
 export const ListMembersRequestSchema: GenMessage<ListMembersRequest> = /*@__PURE__*/
-  messageDesc(file_dental_v1_member, 1);
+  messageDesc(file_dental_v1_member, 2);
 
 /**
  * @generated from message dental.v1.ListMembersResponse
@@ -97,7 +192,7 @@ export type ListMembersResponse = Message<"dental.v1.ListMembersResponse"> & {
  * Use `create(ListMembersResponseSchema)` to create a new message.
  */
 export const ListMembersResponseSchema: GenMessage<ListMembersResponse> = /*@__PURE__*/
-  messageDesc(file_dental_v1_member, 2);
+  messageDesc(file_dental_v1_member, 3);
 
 /**
  * @generated from message dental.v1.FindUserRequest
@@ -114,7 +209,7 @@ export type FindUserRequest = Message<"dental.v1.FindUserRequest"> & {
  * Use `create(FindUserRequestSchema)` to create a new message.
  */
 export const FindUserRequestSchema: GenMessage<FindUserRequest> = /*@__PURE__*/
-  messageDesc(file_dental_v1_member, 3);
+  messageDesc(file_dental_v1_member, 4);
 
 /**
  * @generated from message dental.v1.FindUserResponse
@@ -138,7 +233,7 @@ export type FindUserResponse = Message<"dental.v1.FindUserResponse"> & {
  * Use `create(FindUserResponseSchema)` to create a new message.
  */
 export const FindUserResponseSchema: GenMessage<FindUserResponse> = /*@__PURE__*/
-  messageDesc(file_dental_v1_member, 4);
+  messageDesc(file_dental_v1_member, 5);
 
 /**
  * @generated from message dental.v1.CreateUserRequest
@@ -150,21 +245,8 @@ export type CreateUserRequest = Message<"dental.v1.CreateUserRequest"> & {
   identity?: PersonIdentity | undefined;
 
   /**
-   * The fields below are only used when a new account is created.
-   * Same rules as SignUpRequest.username.
-   *
-   * @generated from field: string username = 2;
-   */
-  username: string;
-
-  /**
-   * Same rules as SignUpRequest.password.
-   *
-   * @generated from field: string temporary_password = 3;
-   */
-  temporaryPassword: string;
-
-  /**
+   * The fields below are only used when a new account is created; its person
+   * replaces the full name, phone and email when signing up.
    * 1–100 characters.
    *
    * @generated from field: string full_name = 4;
@@ -172,7 +254,7 @@ export type CreateUserRequest = Message<"dental.v1.CreateUserRequest"> & {
   fullName: string;
 
   /**
-   * Mobile number: 7–15 digits, optionally starting with '+'.
+   * Optional mobile number: 7–15 digits, optionally starting with '+'; empty for none.
    *
    * @generated from field: string phone = 5;
    */
@@ -191,6 +273,14 @@ export type CreateUserRequest = Message<"dental.v1.CreateUserRequest"> & {
    * @generated from field: bool is_doctor = 7;
    */
   isDoctor: boolean;
+
+  /**
+   * Optional birth date (Member.birth_date): Gregorian "YYYY-MM-DD", or empty for
+   * none. An existing account keeps its own (see SetMemberBirthDate).
+   *
+   * @generated from field: string birth_date = 8;
+   */
+  birthDate: string;
 };
 
 /**
@@ -198,7 +288,7 @@ export type CreateUserRequest = Message<"dental.v1.CreateUserRequest"> & {
  * Use `create(CreateUserRequestSchema)` to create a new message.
  */
 export const CreateUserRequestSchema: GenMessage<CreateUserRequest> = /*@__PURE__*/
-  messageDesc(file_dental_v1_member, 5);
+  messageDesc(file_dental_v1_member, 6);
 
 /**
  * @generated from message dental.v1.CreateUserResponse
@@ -230,7 +320,7 @@ export type CreateUserResponse = Message<"dental.v1.CreateUserResponse"> & {
  * Use `create(CreateUserResponseSchema)` to create a new message.
  */
 export const CreateUserResponseSchema: GenMessage<CreateUserResponse> = /*@__PURE__*/
-  messageDesc(file_dental_v1_member, 6);
+  messageDesc(file_dental_v1_member, 7);
 
 /**
  * @generated from message dental.v1.AddMemberRequest
@@ -254,7 +344,7 @@ export type AddMemberRequest = Message<"dental.v1.AddMemberRequest"> & {
  * Use `create(AddMemberRequestSchema)` to create a new message.
  */
 export const AddMemberRequestSchema: GenMessage<AddMemberRequest> = /*@__PURE__*/
-  messageDesc(file_dental_v1_member, 7);
+  messageDesc(file_dental_v1_member, 8);
 
 /**
  * @generated from message dental.v1.AddMemberResponse
@@ -271,7 +361,7 @@ export type AddMemberResponse = Message<"dental.v1.AddMemberResponse"> & {
  * Use `create(AddMemberResponseSchema)` to create a new message.
  */
 export const AddMemberResponseSchema: GenMessage<AddMemberResponse> = /*@__PURE__*/
-  messageDesc(file_dental_v1_member, 8);
+  messageDesc(file_dental_v1_member, 9);
 
 /**
  * @generated from message dental.v1.RemoveMemberRequest
@@ -290,7 +380,7 @@ export type RemoveMemberRequest = Message<"dental.v1.RemoveMemberRequest"> & {
  * Use `create(RemoveMemberRequestSchema)` to create a new message.
  */
 export const RemoveMemberRequestSchema: GenMessage<RemoveMemberRequest> = /*@__PURE__*/
-  messageDesc(file_dental_v1_member, 9);
+  messageDesc(file_dental_v1_member, 10);
 
 /**
  * @generated from message dental.v1.RemoveMemberResponse
@@ -303,7 +393,156 @@ export type RemoveMemberResponse = Message<"dental.v1.RemoveMemberResponse"> & {
  * Use `create(RemoveMemberResponseSchema)` to create a new message.
  */
 export const RemoveMemberResponseSchema: GenMessage<RemoveMemberResponse> = /*@__PURE__*/
-  messageDesc(file_dental_v1_member, 10);
+  messageDesc(file_dental_v1_member, 11);
+
+/**
+ * @generated from message dental.v1.EndEmploymentRequest
+ */
+export type EndEmploymentRequest = Message<"dental.v1.EndEmploymentRequest"> & {
+  /**
+   * 16 raw UUID bytes. Not the owner.
+   *
+   * @generated from field: bytes user_id = 1;
+   */
+  userId: Uint8Array;
+
+  /**
+   * Optional, at most 500 characters.
+   *
+   * @generated from field: string reason = 2;
+   */
+  reason: string;
+};
+
+/**
+ * Describes the message dental.v1.EndEmploymentRequest.
+ * Use `create(EndEmploymentRequestSchema)` to create a new message.
+ */
+export const EndEmploymentRequestSchema: GenMessage<EndEmploymentRequest> = /*@__PURE__*/
+  messageDesc(file_dental_v1_member, 12);
+
+/**
+ * @generated from message dental.v1.EndEmploymentResponse
+ */
+export type EndEmploymentResponse = Message<"dental.v1.EndEmploymentResponse"> & {
+  /**
+   * @generated from field: dental.v1.Member member = 1;
+   */
+  member?: Member | undefined;
+};
+
+/**
+ * Describes the message dental.v1.EndEmploymentResponse.
+ * Use `create(EndEmploymentResponseSchema)` to create a new message.
+ */
+export const EndEmploymentResponseSchema: GenMessage<EndEmploymentResponse> = /*@__PURE__*/
+  messageDesc(file_dental_v1_member, 13);
+
+/**
+ * @generated from message dental.v1.EndMyEmploymentRequest
+ */
+export type EndMyEmploymentRequest = Message<"dental.v1.EndMyEmploymentRequest"> & {
+  /**
+   * Optional, at most 500 characters.
+   *
+   * @generated from field: string reason = 1;
+   */
+  reason: string;
+};
+
+/**
+ * Describes the message dental.v1.EndMyEmploymentRequest.
+ * Use `create(EndMyEmploymentRequestSchema)` to create a new message.
+ */
+export const EndMyEmploymentRequestSchema: GenMessage<EndMyEmploymentRequest> = /*@__PURE__*/
+  messageDesc(file_dental_v1_member, 14);
+
+/**
+ * @generated from message dental.v1.EndMyEmploymentResponse
+ */
+export type EndMyEmploymentResponse = Message<"dental.v1.EndMyEmploymentResponse"> & {
+};
+
+/**
+ * Describes the message dental.v1.EndMyEmploymentResponse.
+ * Use `create(EndMyEmploymentResponseSchema)` to create a new message.
+ */
+export const EndMyEmploymentResponseSchema: GenMessage<EndMyEmploymentResponse> = /*@__PURE__*/
+  messageDesc(file_dental_v1_member, 15);
+
+/**
+ * @generated from message dental.v1.RestartEmploymentRequest
+ */
+export type RestartEmploymentRequest = Message<"dental.v1.RestartEmploymentRequest"> & {
+  /**
+   * 16 raw UUID bytes.
+   *
+   * @generated from field: bytes user_id = 1;
+   */
+  userId: Uint8Array;
+};
+
+/**
+ * Describes the message dental.v1.RestartEmploymentRequest.
+ * Use `create(RestartEmploymentRequestSchema)` to create a new message.
+ */
+export const RestartEmploymentRequestSchema: GenMessage<RestartEmploymentRequest> = /*@__PURE__*/
+  messageDesc(file_dental_v1_member, 16);
+
+/**
+ * @generated from message dental.v1.RestartEmploymentResponse
+ */
+export type RestartEmploymentResponse = Message<"dental.v1.RestartEmploymentResponse"> & {
+  /**
+   * @generated from field: dental.v1.Member member = 1;
+   */
+  member?: Member | undefined;
+};
+
+/**
+ * Describes the message dental.v1.RestartEmploymentResponse.
+ * Use `create(RestartEmploymentResponseSchema)` to create a new message.
+ */
+export const RestartEmploymentResponseSchema: GenMessage<RestartEmploymentResponse> = /*@__PURE__*/
+  messageDesc(file_dental_v1_member, 17);
+
+/**
+ * @generated from message dental.v1.ListEmploymentHistoryRequest
+ */
+export type ListEmploymentHistoryRequest = Message<"dental.v1.ListEmploymentHistoryRequest"> & {
+  /**
+   * 16 raw UUID bytes.
+   *
+   * @generated from field: bytes user_id = 1;
+   */
+  userId: Uint8Array;
+};
+
+/**
+ * Describes the message dental.v1.ListEmploymentHistoryRequest.
+ * Use `create(ListEmploymentHistoryRequestSchema)` to create a new message.
+ */
+export const ListEmploymentHistoryRequestSchema: GenMessage<ListEmploymentHistoryRequest> = /*@__PURE__*/
+  messageDesc(file_dental_v1_member, 18);
+
+/**
+ * @generated from message dental.v1.ListEmploymentHistoryResponse
+ */
+export type ListEmploymentHistoryResponse = Message<"dental.v1.ListEmploymentHistoryResponse"> & {
+  /**
+   * Oldest first.
+   *
+   * @generated from field: repeated dental.v1.EmploymentEvent events = 1;
+   */
+  events: EmploymentEvent[];
+};
+
+/**
+ * Describes the message dental.v1.ListEmploymentHistoryResponse.
+ * Use `create(ListEmploymentHistoryResponseSchema)` to create a new message.
+ */
+export const ListEmploymentHistoryResponseSchema: GenMessage<ListEmploymentHistoryResponse> = /*@__PURE__*/
+  messageDesc(file_dental_v1_member, 19);
 
 /**
  * @generated from message dental.v1.SetMemberAdminRequest
@@ -327,7 +566,7 @@ export type SetMemberAdminRequest = Message<"dental.v1.SetMemberAdminRequest"> &
  * Use `create(SetMemberAdminRequestSchema)` to create a new message.
  */
 export const SetMemberAdminRequestSchema: GenMessage<SetMemberAdminRequest> = /*@__PURE__*/
-  messageDesc(file_dental_v1_member, 11);
+  messageDesc(file_dental_v1_member, 20);
 
 /**
  * @generated from message dental.v1.SetMemberAdminResponse
@@ -344,7 +583,7 @@ export type SetMemberAdminResponse = Message<"dental.v1.SetMemberAdminResponse">
  * Use `create(SetMemberAdminResponseSchema)` to create a new message.
  */
 export const SetMemberAdminResponseSchema: GenMessage<SetMemberAdminResponse> = /*@__PURE__*/
-  messageDesc(file_dental_v1_member, 12);
+  messageDesc(file_dental_v1_member, 21);
 
 /**
  * @generated from message dental.v1.SetMemberBirthDateRequest
@@ -370,7 +609,7 @@ export type SetMemberBirthDateRequest = Message<"dental.v1.SetMemberBirthDateReq
  * Use `create(SetMemberBirthDateRequestSchema)` to create a new message.
  */
 export const SetMemberBirthDateRequestSchema: GenMessage<SetMemberBirthDateRequest> = /*@__PURE__*/
-  messageDesc(file_dental_v1_member, 13);
+  messageDesc(file_dental_v1_member, 22);
 
 /**
  * @generated from message dental.v1.SetMemberBirthDateResponse
@@ -387,7 +626,7 @@ export type SetMemberBirthDateResponse = Message<"dental.v1.SetMemberBirthDateRe
  * Use `create(SetMemberBirthDateResponseSchema)` to create a new message.
  */
 export const SetMemberBirthDateResponseSchema: GenMessage<SetMemberBirthDateResponse> = /*@__PURE__*/
-  messageDesc(file_dental_v1_member, 14);
+  messageDesc(file_dental_v1_member, 23);
 
 /**
  * @generated from message dental.v1.SetMemberDoctorRequest
@@ -411,7 +650,7 @@ export type SetMemberDoctorRequest = Message<"dental.v1.SetMemberDoctorRequest">
  * Use `create(SetMemberDoctorRequestSchema)` to create a new message.
  */
 export const SetMemberDoctorRequestSchema: GenMessage<SetMemberDoctorRequest> = /*@__PURE__*/
-  messageDesc(file_dental_v1_member, 15);
+  messageDesc(file_dental_v1_member, 24);
 
 /**
  * @generated from message dental.v1.SetMemberDoctorResponse
@@ -428,13 +667,121 @@ export type SetMemberDoctorResponse = Message<"dental.v1.SetMemberDoctorResponse
  * Use `create(SetMemberDoctorResponseSchema)` to create a new message.
  */
 export const SetMemberDoctorResponseSchema: GenMessage<SetMemberDoctorResponse> = /*@__PURE__*/
-  messageDesc(file_dental_v1_member, 16);
+  messageDesc(file_dental_v1_member, 25);
+
+/**
+ * @generated from enum dental.v1.EmploymentStatus
+ */
+export enum EmploymentStatus {
+  /**
+   * No employment yet: the previous status of a first start.
+   *
+   * @generated from enum value: EMPLOYMENT_STATUS_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: EMPLOYMENT_STATUS_ACTIVE = 1;
+   */
+  ACTIVE = 1,
+
+  /**
+   * @generated from enum value: EMPLOYMENT_STATUS_ENDED = 2;
+   */
+  ENDED = 2,
+}
+
+/**
+ * Describes the enum dental.v1.EmploymentStatus.
+ */
+export const EmploymentStatusSchema: GenEnum<EmploymentStatus> = /*@__PURE__*/
+  enumDesc(file_dental_v1_member, 0);
+
+/**
+ * @generated from enum dental.v1.EmploymentEventType
+ */
+export enum EmploymentEventType {
+  /**
+   * @generated from enum value: EMPLOYMENT_EVENT_TYPE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * A period started: first employment (previous status UNSPECIFIED) or a restart
+   * (previous status ENDED).
+   *
+   * @generated from enum value: EMPLOYMENT_EVENT_TYPE_STARTED = 1;
+   */
+  STARTED = 1,
+
+  /**
+   * @generated from enum value: EMPLOYMENT_EVENT_TYPE_ENDED = 2;
+   */
+  ENDED = 2,
+}
+
+/**
+ * Describes the enum dental.v1.EmploymentEventType.
+ */
+export const EmploymentEventTypeSchema: GenEnum<EmploymentEventType> = /*@__PURE__*/
+  enumDesc(file_dental_v1_member, 1);
+
+/**
+ * Who caused an employment event.
+ *
+ * @generated from enum dental.v1.EmploymentActor
+ */
+export enum EmploymentActor {
+  /**
+   * @generated from enum value: EMPLOYMENT_ACTOR_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * The clinic's owner: ended or restarted a member's employment, added a member,
+   * or registered the clinic (their own start).
+   *
+   * @generated from enum value: EMPLOYMENT_ACTOR_CLINIC_OWNER = 1;
+   */
+  CLINIC_OWNER = 1,
+
+  /**
+   * The member themself (EndMyEmployment).
+   *
+   * @generated from enum value: EMPLOYMENT_ACTOR_EMPLOYEE = 2;
+   */
+  EMPLOYEE = 2,
+
+  /**
+   * Another member of the clinic, who added this one (AddMember).
+   *
+   * @generated from enum value: EMPLOYMENT_ACTOR_CLINIC_MEMBER = 3;
+   */
+  CLINIC_MEMBER = 3,
+
+  /**
+   * The server: a start recorded for a membership that existed before employment
+   * history was kept, at the time it was added.
+   *
+   * @generated from enum value: EMPLOYMENT_ACTOR_SYSTEM = 4;
+   */
+  SYSTEM = 4,
+}
+
+/**
+ * Describes the enum dental.v1.EmploymentActor.
+ */
+export const EmploymentActorSchema: GenEnum<EmploymentActor> = /*@__PURE__*/
+  enumDesc(file_dental_v1_member, 2);
 
 /**
  * Accounts and who may use a clinic's app. Membership is per clinic: a member may
  * log in on every installation of the clinic. Every call works on the clinic of
- * the session's installation and needs a session of an admin of that clinic,
- * except ListMembers which any member may call.
+ * the session's installation. ListMembers, FindUser, CreateUser, AddMember (except
+ * with is_admin), EndMyEmployment and ListEmploymentHistory need a session of any
+ * member of that clinic; EndEmployment, RestartEmployment and RemoveMember need the
+ * owner's (PERMISSION_DENIED "not_clinic_owner" otherwise); the rest need a session
+ * of an admin of that clinic, and fail otherwise with PERMISSION_DENIED "not_admin".
  *
  * The server only knows the owner, the members, the admin flag and which accounts
  * are doctors (is_doctor: who may perform treatments, see Treatment.performed_by).
@@ -445,6 +792,18 @@ export const SetMemberDoctorResponseSchema: GenMessage<SetMemberDoctorResponse> 
  *
  * Accounts are unique by identification code (PersonIdentity): the same person has
  * one account in every clinic.
+ *
+ * Employment: a membership is active, or ended (EndEmployment, EndMyEmployment)
+ * until the owner restarts it (RestartEmployment). Only an active member can log in
+ * to the clinic (Login fails with PERMISSION_DENIED "employment_ended") or use a
+ * session there; ending it ends their sessions in that clinic at once, on every
+ * installation, and affects nothing in their other clinics. An installation that
+ * cannot reach the server keeps letting them in only until the offline grant it
+ * already holds expires (LoginResponse.offline_grant). Every start and end is kept
+ * for good as an EmploymentEvent, per clinic and account: never changed or deleted
+ * (only with the clinic or account itself, when a system administrator deletes it).
+ * AddMember of a member whose employment ended fails with FAILED_PRECONDITION
+ * "employment_restart_required": only the owner restarts it.
  *
  * @generated from service dental.v1.MemberService
  */
@@ -468,12 +827,14 @@ export const MemberService: GenService<{
     output: typeof FindUserResponseSchema;
   },
   /**
-   * Creates an account for someone who has none, with a temporary password they
-   * must change before their first login (AuthService.ChangePassword). If an
-   * account with this identity already exists, returns it instead (created =
-   * false) and changes nothing.
+   * Creates an account for someone who has none, without a username or password,
+   * as if they had not signed up: it cannot log in until its person signs up
+   * (AuthService.SignUp) with the same identification code, which keeps this
+   * account and everything set on it. Until then User.username is empty. If an
+   * account with this identity already exists, returns it instead (created = false)
+   * and changes nothing.
    *
-   * Fails with "invalid_argument" / "weak_password" or ALREADY_EXISTS "username_taken".
+   * Fails with "invalid_argument".
    *
    * @generated from rpc dental.v1.MemberService.CreateUser
    */
@@ -483,8 +844,9 @@ export const MemberService: GenService<{
     output: typeof CreateUserResponseSchema;
   },
   /**
-   * Gives an account access to the clinic's app. Fails with NOT_FOUND
-   * "user_not_found" or ALREADY_EXISTS "already_member".
+   * Gives an account access to the clinic's app. Giving it admin rights (is_admin)
+   * needs an admin. Fails with NOT_FOUND "user_not_found", ALREADY_EXISTS
+   * "already_member" or PERMISSION_DENIED "not_admin".
    *
    * @generated from rpc dental.v1.MemberService.AddMember
    */
@@ -494,7 +856,8 @@ export const MemberService: GenService<{
     output: typeof AddMemberResponseSchema;
   },
   /**
-   * Takes access away; the member's sessions in this clinic end at once.
+   * Deprecated: use EndEmployment. Kept for older clients, it now ends the member's
+   * employment the same way (needs the owner) and keeps their history.
    *
    * @generated from rpc dental.v1.MemberService.RemoveMember
    */
@@ -502,6 +865,60 @@ export const MemberService: GenService<{
     methodKind: "unary";
     input: typeof RemoveMemberRequestSchema;
     output: typeof RemoveMemberResponseSchema;
+  },
+  /**
+   * Ends another member's employment at this clinic (see "Employment" above).
+   * Needs a session of the clinic's owner. The member's sessions on every
+   * installation of the clinic end at once; their account, their other clinics and
+   * the clinic's data stay. Fails with PERMISSION_DENIED "not_clinic_owner",
+   * NOT_FOUND "user_not_found", FAILED_PRECONDITION "cannot_remove_owner" or
+   * "employment_already_ended".
+   *
+   * @generated from rpc dental.v1.MemberService.EndEmployment
+   */
+  endEmployment: {
+    methodKind: "unary";
+    input: typeof EndEmploymentRequestSchema;
+    output: typeof EndEmploymentResponseSchema;
+  },
+  /**
+   * Ends the session user's own employment at this clinic, like EndEmployment but
+   * recorded as done by the employee. Every one of their sessions in this clinic
+   * ends at once, the calling one included. The owner cannot leave their own
+   * clinic: FAILED_PRECONDITION "cannot_remove_owner".
+   *
+   * @generated from rpc dental.v1.MemberService.EndMyEmployment
+   */
+  endMyEmployment: {
+    methodKind: "unary";
+    input: typeof EndMyEmploymentRequestSchema;
+    output: typeof EndMyEmploymentResponseSchema;
+  },
+  /**
+   * Starts a new employment period for a member whose employment ended: they may
+   * log in again from any installation of the clinic. Earlier periods and their
+   * events stay as they were. Needs a session of the clinic's owner; nobody can
+   * restart their own. Fails with PERMISSION_DENIED "not_clinic_owner", NOT_FOUND
+   * "user_not_found" or FAILED_PRECONDITION "employment_active".
+   *
+   * @generated from rpc dental.v1.MemberService.RestartEmployment
+   */
+  restartEmployment: {
+    methodKind: "unary";
+    input: typeof RestartEmploymentRequestSchema;
+    output: typeof RestartEmploymentResponseSchema;
+  },
+  /**
+   * Every employment event of one member (active or ended) at this clinic, oldest
+   * first. Needs a session of any member. Fails with NOT_FOUND "user_not_found"
+   * when the account never worked at this clinic.
+   *
+   * @generated from rpc dental.v1.MemberService.ListEmploymentHistory
+   */
+  listEmploymentHistory: {
+    methodKind: "unary";
+    input: typeof ListEmploymentHistoryRequestSchema;
+    output: typeof ListEmploymentHistoryResponseSchema;
   },
   /**
    * @generated from rpc dental.v1.MemberService.SetMemberAdmin

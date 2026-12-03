@@ -13,7 +13,7 @@ import {
   type SubscriptionsSearch,
 } from "@/pages/subscriptions-page";
 import { loadSubscription, SubscriptionPage } from "@/pages/subscription-page";
-import { ClinicPage, loadClinic } from "@/pages/clinic-page";
+import { ClinicPage, loadClinic, parseClinicSearch, type ClinicSearch } from "@/pages/clinic-page";
 import { loadPayments, parsePaymentsSearch, PaymentsPage, type PaymentsSearch } from "@/pages/payments-page";
 import { loadPaymentAccounts, PaymentAccountsPage } from "@/pages/payment-accounts-page";
 import { loadPatients, parsePatientsSearch, PatientsPage, type PatientsSearch } from "@/pages/patients-page";
@@ -38,7 +38,8 @@ import { loadSettings, SettingsPage } from "@/pages/settings-page";
  *                    │   ?code=… (one owner's account, by identification code)
  * /subscriptions/$id │ one subscription in full ($id: its UUID), with the search above
  *                    │   kept to go back where it was opened from
- * /clinics/$id       │ one clinic in full ($id: its UUID), with every device
+ * /clinics/$id       │ one clinic in full ($id: its UUID), with every member and device
+ *                    │   ?member=… (a member's UUID) opens that member's employment history
  * /payments          │   ?status=approved|rejected|canceled|all (none: pending, the queue to review) &q=… &page=…
  * /payment-accounts  │
  * /patients          │   ?q=… &page=…
@@ -130,7 +131,9 @@ const subscriptionRoute = createRoute({
 const clinicRoute = createRoute({
   getParentRoute: () => appRoute,
   path: "clinics/$clinicId",
-  loader: ({ params }) => loadClinic(params.clinicId),
+  validateSearch: (search: Record<string, unknown>): ClinicSearch => parseClinicSearch(search),
+  loaderDeps: ({ search }) => ({ member: search.member }),
+  loader: ({ params, deps }) => loadClinic(params.clinicId, deps),
   component: ClinicPage,
 });
 

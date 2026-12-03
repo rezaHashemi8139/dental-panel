@@ -325,7 +325,7 @@
     },
     "members": {
       "title": "Personal",
-      "description": "Alle Konten, die Mitglied dieser Praxis sind: zuerst der Inhaber, dann die anderen in der Reihenfolge, in der sie hinzugefügt wurden. Die letzte Anmeldung zählt nur Geräte dieser Praxis.",
+      "description": "Alle Konten, die Mitglied dieser Praxis sind: zuerst der Inhaber, dann die anderen in der Reihenfolge, in der sie hinzugefügt wurden. Mitglieder, deren Beschäftigung beendet ist, bleiben abgeschwächt in der Liste. Die letzte Anmeldung zählt nur Geräte dieser Praxis.",
       "empty": "Diese Praxis hat keine Mitglieder.",
       "role": "Rolle",
       "birthDate": "Geburtsdatum",
@@ -334,6 +334,32 @@
       "admin": "Administrator",
       "staff": "Mitarbeiter",
       "temporaryPassword": "Vorläufiges Passwort"
+    },
+    "employment": {
+      "title": "Beschäftigung",
+      "active": "Beschäftigt",
+      "ended": "Beschäftigung beendet",
+      "since": "Seit {{date}}",
+      "period": "{{start}} bis {{end}}",
+      "actor": {
+        "clinicOwner": "den Inhaber",
+        "employee": "den Mitarbeiter selbst",
+        "clinicMember": "ein anderes Mitglied",
+        "system": "das System",
+        "systemHint": "Vom Server für eine Mitgliedschaft erfasst, die schon bestand, bevor der Beschäftigungsverlauf geführt wurde."
+      },
+      "history": {
+        "button": "Verlauf",
+        "title": "Beschäftigungsverlauf: {{name}}",
+        "description": "Jeder Beginn und jedes Ende der Beschäftigung dieses Mitglieds in dieser Praxis, älteste zuerst, wie erfasst. Der Verlauf kann nicht geändert werden; eine Beschäftigung wird nur in der App beendet oder wieder aufgenommen.",
+        "empty": "Es ist kein Beschäftigungsverlauf erfasst.",
+        "started": "Beginn",
+        "ended": "Ende",
+        "restarted": "Wieder aufgenommen",
+        "ongoing": "Dauert an",
+        "by": "Durch {{actor}}",
+        "reason": "Grund: {{reason}}"
+      }
     },
     "devices": {
       "title": "Geräte",

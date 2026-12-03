@@ -325,7 +325,7 @@
     },
     "members": {
       "title": "Staff",
-      "description": "Every account that is a member of this clinic, the owner first, then the others in the order they were added. Last login counts only this clinic's devices.",
+      "description": "Every account that is a member of this clinic, the owner first, then the others in the order they were added. Members whose employment ended stay listed, muted. Last login counts only this clinic's devices.",
       "empty": "This clinic has no members.",
       "role": "Role",
       "birthDate": "Birth date",
@@ -334,6 +334,32 @@
       "admin": "Admin",
       "staff": "Staff",
       "temporaryPassword": "Temporary password"
+    },
+    "employment": {
+      "title": "Employment",
+      "active": "Employed",
+      "ended": "Employment ended",
+      "since": "Since {{date}}",
+      "period": "{{start}} to {{end}}",
+      "actor": {
+        "clinicOwner": "the owner",
+        "employee": "the employee themself",
+        "clinicMember": "another member",
+        "system": "the system",
+        "systemHint": "Recorded by the server for a membership that existed before employment history was kept."
+      },
+      "history": {
+        "button": "History",
+        "title": "Employment history: {{name}}",
+        "description": "Every start and end of this member's employment at this clinic, oldest first, as recorded. It cannot be changed, and employment is ended or restarted only in the app.",
+        "empty": "No employment history is recorded.",
+        "started": "Started",
+        "ended": "Ended",
+        "restarted": "Restarted",
+        "ongoing": "Still employed",
+        "by": "By {{actor}}",
+        "reason": "Reason: {{reason}}"
+      }
     },
     "devices": {
       "title": "Devices",

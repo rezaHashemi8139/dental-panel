@@ -1,16 +1,18 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { cn } from "cn";
-import { ExternalLinkIcon, InfoIcon, PencilIcon } from "lucide-react";
+import { ExternalLinkIcon, HistoryIcon, InfoIcon, PencilIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { ClinicDetail, ClinicMemberDetail, InstallationDetail } from "@/gen/dental/v1/admin_pb";
 import type { GeoLocation } from "@/gen/dental/v1/installation_pb";
+import { EmploymentStatus } from "@/gen/dental/v1/member_pb";
 import { parseBirthDate } from "@/lib/birth-date";
 import { useFormat } from "@/lib/format";
 import { fromPersonIdentity } from "@/lib/identity";
 import { toHex, uuidToString } from "@/lib/uuid";
 import { Detail } from "@/components/detail";
 import { DurationDialog } from "@/components/duration-dialog";
+import { EmploymentStatusBadge } from "@/components/employment-history-dialog";
 import { Username } from "@/components/username";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -331,9 +333,11 @@ function DeviceDialog({
 
 /**
  * Every member account of a clinic, in the server's order (the owner first, then
- * the others as they were added). The name opens the account's subscriptions page.
+ * the others as they were added), those whose employment ended included and muted.
+ * The name opens the account's subscriptions page; a button opens the member's
+ * employment history on the clinic's page (?member=…).
  */
-export function MembersTable({ members }: { members: readonly ClinicMemberDetail[] }) {
+export function MembersTable({ clinicId, members }: { clinicId: string; members: readonly ClinicMemberDetail[] }) {
   const { t } = useTranslation();
   const format = useFormat();
   const empty = t("common.empty");
@@ -349,7 +353,9 @@ export function MembersTable({ members }: { members: readonly ClinicMemberDetail
           <TableHead>{t("users.columns.email")}</TableHead>
           <TableHead>{t("clinic.members.birthDate")}</TableHead>
           <TableHead>{t("clinic.members.addedAt")}</TableHead>
+          <TableHead>{t("clinic.employment.title")}</TableHead>
           <TableHead>{t("users.columns.lastLogin")}</TableHead>
+          <TableHead />
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -357,8 +363,12 @@ export function MembersTable({ members }: { members: readonly ClinicMemberDetail
           const { user } = member;
           if (!user) return null;
           const code = fromPersonIdentity(member.identity);
+          const ended = member.employmentStatus === EmploymentStatus.ENDED;
           return (
-            <TableRow key={uuidToString(user.id)} className={member.disabled ? "text-muted-foreground" : undefined}>
+            <TableRow
+              key={uuidToString(user.id)}
+              className={member.disabled || ended ? "text-muted-foreground" : undefined}
+            >
               <TableCell>
                 {code ? (
                   <Link to="/subscriptions" search={{ code }} className="font-medium underline-offset-4 hover:underline">
@@ -399,7 +409,36 @@ export function MembersTable({ members }: { members: readonly ClinicMemberDetail
               <TableCell>{member.birthDate ? format.date(parseBirthDate(member.birthDate)) : empty}</TableCell>
               <TableCell>{member.addedAt ? format.date(member.addedAt) : empty}</TableCell>
               <TableCell>
+                <EmploymentStatusBadge status={member.employmentStatus} />
+                {/* The current period, or the last one if it ended. */}
+                {member.employmentStartedAt && (
+                  <span className="mt-1 block text-xs text-muted-foreground">
+                    {member.employmentEndedAt
+                      ? t("clinic.employment.period", {
+                          start: format.date(member.employmentStartedAt),
+                          end: format.date(member.employmentEndedAt),
+                        })
+                      : t("clinic.employment.since", { date: format.date(member.employmentStartedAt) })}
+                  </span>
+                )}
+              </TableCell>
+              <TableCell>
                 {member.lastLoginAt ? format.dateTime(member.lastLoginAt) : t("users.neverLoggedIn")}
+              </TableCell>
+              <TableCell className="text-end">
+                <Button variant="outline" size="sm" asChild>
+                  <Link
+                    to="/clinics/$clinicId"
+                    params={{ clinicId }}
+                    search={{ member: uuidToString(user.id) }}
+                    // Not a page of its own: "back" still leaves the clinic, and the list stays where it was.
+                    replace
+                    resetScroll={false}
+                  >
+                    <HistoryIcon data-icon="inline-start" />
+                    {t("clinic.employment.history.button")}
+                  </Link>
+                </Button>
               </TableCell>
             </TableRow>
           );
