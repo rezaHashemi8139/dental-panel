@@ -372,6 +372,9 @@ function UserDetails({
   const navigate = subscriptionsRoute.useNavigate();
   const router = useRouter();
   const code = fromPersonIdentity(user.identity);
+  // Not until the person signs up (no username), as on the users list: an account a clinic
+  // created for its patient or staff is not sold to, changed or deleted from here.
+  const registered = !!user.user?.username;
   const [selling, setSelling] = useState(false);
   const [canceling, setCanceling] = useState<Subscription | null>(null);
   const [deleting, setDeleting] = useState<{ subscription: Subscription; purchased: boolean } | null>(null);
@@ -392,18 +395,18 @@ function UserDetails({
           <CardDescription>
             {until ? t("subscriptions.user.paidUntil", { date: format.dateTime(until) }) : t("subscriptions.user.noPaidTime")}
           </CardDescription>
-          <CardAction className="flex flex-wrap gap-2">
-            <Button onClick={() => setSelling(true)}>
-              <PlusIcon data-icon="inline-start" />
-              {t("subscriptions.sell.button")}
-            </Button>
-            {user.user && (
+          {registered && (
+            <CardAction className="flex flex-wrap gap-2">
+              <Button onClick={() => setSelling(true)}>
+                <PlusIcon data-icon="inline-start" />
+                {t("subscriptions.sell.button")}
+              </Button>
               <Button variant="destructive" onClick={() => setDeletingUser(true)}>
                 <Trash2Icon data-icon="inline-start" />
                 {t("users.delete.button")}
               </Button>
-            )}
-          </CardAction>
+            </CardAction>
+          )}
         </CardHeader>
         <CardContent>
           <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -495,23 +498,25 @@ function UserDetails({
                       {subscription.note || t("common.empty")}
                     </TableCell>
                     <TableCell>
-                      <span className="flex justify-end gap-2">
-                        {(status === "active" || status === "upcoming") && (
-                          <Button variant="destructive" size="sm" onClick={() => setCanceling(subscription)}>
-                            <BanIcon data-icon="inline-start" />
-                            {t("subscriptions.cancel.button")}
+                      {registered && (
+                        <span className="flex justify-end gap-2">
+                          {(status === "active" || status === "upcoming") && (
+                            <Button variant="destructive" size="sm" onClick={() => setCanceling(subscription)}>
+                              <BanIcon data-icon="inline-start" />
+                              {t("subscriptions.cancel.button")}
+                            </Button>
+                          )}
+                          <Button
+                            variant="destructive"
+                            size="icon-sm"
+                            title={t("subscriptions.delete.button")}
+                            aria-label={t("subscriptions.delete.button")}
+                            onClick={() => setDeleting({ subscription, purchased: !!purchase })}
+                          >
+                            <Trash2Icon />
                           </Button>
-                        )}
-                        <Button
-                          variant="destructive"
-                          size="icon-sm"
-                          title={t("subscriptions.delete.button")}
-                          aria-label={t("subscriptions.delete.button")}
-                          onClick={() => setDeleting({ subscription, purchased: !!purchase })}
-                        >
-                          <Trash2Icon />
-                        </Button>
-                      </span>
+                        </span>
+                      )}
                     </TableCell>
                   </TableRow>
                 ))}
