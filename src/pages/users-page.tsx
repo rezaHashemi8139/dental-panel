@@ -158,9 +158,10 @@ export function UsersPage() {
                     </TableCell>
                     <TableCell>{format.date(item.createdAt)}</TableCell>
                     <TableCell>
-                      <div className="flex justify-end gap-1">
-                        {/* Not until the person signs up: the account has no username to log in with. */}
-                        {user.username && (
+                      {/* Neither until the person signs up (no username): there is no login to reset, and
+                          an account a clinic created for its patient or staff is not deleted from here. */}
+                      {user.username && (
+                        <div className="flex justify-end gap-1">
                           <Button
                             variant="outline"
                             size="icon-sm"
@@ -170,17 +171,17 @@ export function UsersPage() {
                           >
                             <KeyRoundIcon />
                           </Button>
-                        )}
-                        <Button
-                          variant="destructive"
-                          size="icon-sm"
-                          title={t("users.delete.button")}
-                          aria-label={t("users.delete.button")}
-                          onClick={() => setDeleting(item)}
-                        >
-                          <Trash2Icon />
-                        </Button>
-                      </div>
+                          <Button
+                            variant="destructive"
+                            size="icon-sm"
+                            title={t("users.delete.button")}
+                            aria-label={t("users.delete.button")}
+                            onClick={() => setDeleting(item)}
+                          >
+                            <Trash2Icon />
+                          </Button>
+                        </div>
+                      )}
                     </TableCell>
                   </TableRow>
                 );

@@ -545,7 +545,6 @@
       "description": "Das Konto von {{name}} wird endgültig gelöscht, mit seinen Abonnements und Zahlungen sowie seinen Praxen samt Geräten, Mitgliedern und Behandlungsdaten. Mitglieder seiner Praxen behalten ihre eigenen Konten. Dies kann nicht rückgängig gemacht werden.",
       "clinicsWarning": "Dieses Konto besitzt {{clinics}}. Sie werden mit allen Daten darin ebenfalls gelöscht.",
       "confirmLabel": "Geben Sie zur Bestätigung den Benutzernamen ein: {{username}}",
-      "confirmNameLabel": "Geben Sie zur Bestätigung den vollständigen Namen ein: {{name}}",
       "submit": "Endgültig löschen",
       "working": "Wird gelöscht..."
     },
