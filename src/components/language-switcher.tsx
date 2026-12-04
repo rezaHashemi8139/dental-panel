@@ -16,6 +16,9 @@ export function LanguageSwitcher() {
   const { t } = useTranslation();
   const { language, languages, setLanguage } = useLanguage();
 
+  // Nothing to choose from: the menu appears once a second language file is added.
+  if (languages.length < 2) return null;
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
