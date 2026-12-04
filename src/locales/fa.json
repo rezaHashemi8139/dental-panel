@@ -626,6 +626,7 @@
       "patient": "بیمار",
       "identityCode": "کد شناسایی",
       "phone": "تلفن",
+      "landline": "تلفن ثابت",
       "email": "ایمیل",
       "birthDate": "تاریخ تولد",
       "age": "سن",

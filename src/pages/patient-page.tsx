@@ -89,6 +89,9 @@ export function PatientPage() {
             <Detail label={t("patients.columns.phone")} ltr>
               {patient.phone || t("common.empty")}
             </Detail>
+            <Detail label={t("patients.columns.landline")} ltr>
+              {patient.landline || t("common.empty")}
+            </Detail>
             <Detail label={t("patients.columns.email")} ltr>
               {patient.email || t("common.empty")}
             </Detail>
