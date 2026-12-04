@@ -168,7 +168,7 @@ export function UsersPage() {
                       {age === undefined ? t("common.empty") : format.number(age)}
                     </TableCell>
                     <TableCell>
-                      <DoctorSwitch user={user} isDoctor={item.isDoctor} />
+                      <DoctorSwitch user={user} isDoctor={item.isDoctor} medicalCode={item.medicalCode} />
                     </TableCell>
                     <TableCell>
                       {item.planName ? (

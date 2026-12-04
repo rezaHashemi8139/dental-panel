@@ -29,6 +29,9 @@ const REASONS: Record<string, ParseKeys> = {
   patient_not_found: "errors.patientNotFound",
   // SetInstallationOfflineAccess: the device was deleted meanwhile.
   installation_not_found: "errors.installationNotFound",
+  // SetUserDoctor: a doctor needs a medical council code, and no two accounts share one.
+  medical_code_required: "errors.medicalCodeRequired",
+  medical_code_taken: "errors.medicalCodeTaken",
   // The administrator's own details and password (UpdateProfile, ChangePassword).
   username_taken: "errors.usernameTaken",
   weak_password: "errors.weakPassword",

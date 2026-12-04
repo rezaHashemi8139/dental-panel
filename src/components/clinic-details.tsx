@@ -390,7 +390,12 @@ export function MembersTable({ clinicId, members }: { clinicId: string; members:
                   ) : (
                     <Badge variant="outline">{t("clinic.members.staff")}</Badge>
                   )}
-                  {member.isDoctor && <Badge variant="secondary">{t("users.doctor.badge")}</Badge>}
+                  {member.isDoctor && (
+                    <Badge variant="secondary">
+                      {t("users.doctor.badge")}
+                      {member.medicalCode && <span dir="ltr">{member.medicalCode}</span>}
+                    </Badge>
+                  )}
                   {member.disabled && <Badge variant="destructive">{t("users.disabled")}</Badge>}
                   {member.mustChangePassword && (
                     <Badge variant="outline">{t("clinic.members.temporaryPassword")}</Badge>

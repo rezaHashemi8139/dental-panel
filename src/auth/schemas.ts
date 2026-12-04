@@ -62,6 +62,16 @@ export const resetPasswordSchema = z.object({
 });
 export type ResetPasswordValues = z.infer<typeof resetPasswordSchema>;
 
+// --- Doctors (src/components/medical-code-dialog.tsx) -----------------------
+
+/** Same rule as the server (SetUserDoctorRequest.medical_code in admin.proto). It stores the code as sent. */
+const MEDICAL_CODE_PATTERN = /^[A-Za-z0-9./-]{3,32}$/;
+
+export const medicalCodeSchema = z.object({
+  medicalCode: z.string().trim().regex(MEDICAL_CODE_PATTERN, message("users.doctor.code.invalid")),
+});
+export type MedicalCodeValues = z.infer<typeof medicalCodeSchema>;
+
 // --- Plans (src/components/plan-dialog.tsx) ---------------------------------
 
 /** A whole number typed as text, from `min` to `max`. Same limits as the server (admin.proto). */

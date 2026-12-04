@@ -560,8 +560,24 @@
     "noSubscription": "Kein Abonnement",
     "doctor": {
       "badge": "Arzt",
-      "hint": "Nur Ärzte können in der App als behandelnde Person ausgewählt werden.",
-      "toggle": "{{name}} ist Arzt"
+      "hint": "Nur Ärzte können in der App als behandelnde Person ausgewählt werden. Ein Arzt braucht eine Ärztekammer-Nummer.",
+      "toggle": "{{name}} ist Arzt",
+      "working": "Wird gespeichert...",
+      "make": {
+        "title": "Als Arzt kennzeichnen",
+        "description": "{{name}} wird in jeder Praxis Arzt. Ein Arzt braucht eine Ärztekammer-Nummer; zwei Konten können nicht dieselbe haben.",
+        "submit": "Als Arzt kennzeichnen"
+      },
+      "code": {
+        "title": "Ärztekammer-Nummer",
+        "description": "Die Ärztekammer-Nummer von {{name}}. Zwei Konten können nicht dieselbe haben.",
+        "label": "Ärztekammer-Nummer",
+        "hint": "3 bis 32 lateinische Buchstaben, Ziffern, Punkte, Schrägstriche oder Bindestriche, ohne Leerzeichen.",
+        "invalid": "Geben Sie 3 bis 32 lateinische Buchstaben, Ziffern, Punkte, Schrägstriche oder Bindestriche ohne Leerzeichen ein.",
+        "missing": "Keine Ärztekammer-Nummer",
+        "edit": "Ärztekammer-Nummer ändern",
+        "submit": "Speichern"
+      }
     },
     "paidUntil": "Bis {{date}}",
     "neverLoggedIn": "Nie",
@@ -791,6 +807,8 @@
     "paymentAccountNotFound": "Dieses Zahlungskonto existiert nicht mehr.",
     "patientNotFound": "Dieser Patient existiert nicht mehr.",
     "installationNotFound": "Dieses Gerät existiert nicht mehr.",
+    "medicalCodeRequired": "Ein Arzt braucht eine Ärztekammer-Nummer.",
+    "medicalCodeTaken": "Ein anderes Konto hat bereits diese Ärztekammer-Nummer.",
     "usernameTaken": "Dieser Benutzername ist bereits vergeben.",
     "weakPassword": "Das neue Passwort ist zu schwach.",
     "passwordUnchanged": "Das neue Passwort muss sich vom aktuellen unterscheiden.",

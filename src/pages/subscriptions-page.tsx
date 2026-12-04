@@ -425,7 +425,7 @@ function UserDetails({
             <Detail label={t("subscriptions.user.createdAt")}>{format.date(user.createdAt)}</Detail>
             {user.user && (
               <Detail label={t("users.columns.doctor")}>
-                <DoctorSwitch user={user.user} isDoctor={user.isDoctor} />
+                <DoctorSwitch user={user.user} isDoctor={user.isDoctor} medicalCode={user.medicalCode} />
                 <span className="block text-xs font-normal text-muted-foreground">{t("users.doctor.hint")}</span>
               </Detail>
             )}

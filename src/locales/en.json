@@ -560,8 +560,24 @@
     "noSubscription": "No subscription",
     "doctor": {
       "badge": "Doctor",
-      "hint": "Only doctors can be chosen in the app as who performed a treatment.",
-      "toggle": "{{name}} is a doctor"
+      "hint": "Only doctors can be chosen in the app as who performed a treatment. A doctor needs a medical council code.",
+      "toggle": "{{name}} is a doctor",
+      "working": "Saving...",
+      "make": {
+        "title": "Mark as a doctor",
+        "description": "{{name}} becomes a doctor in every clinic. A doctor needs a medical council code; no two accounts can have the same one.",
+        "submit": "Mark as a doctor"
+      },
+      "code": {
+        "title": "Medical council code",
+        "description": "The medical council code of {{name}}. No two accounts can have the same one.",
+        "label": "Medical council code",
+        "hint": "3 to 32 Latin letters, digits, dots, slashes or hyphens, with no spaces.",
+        "invalid": "Enter 3 to 32 Latin letters, digits, dots, slashes or hyphens, with no spaces.",
+        "missing": "No medical council code",
+        "edit": "Change medical council code",
+        "submit": "Save"
+      }
     },
     "paidUntil": "Until {{date}}",
     "neverLoggedIn": "Never",
@@ -791,6 +807,8 @@
     "paymentAccountNotFound": "This payment account no longer exists.",
     "patientNotFound": "This patient no longer exists.",
     "installationNotFound": "This device no longer exists.",
+    "medicalCodeRequired": "A doctor needs a medical council code.",
+    "medicalCodeTaken": "Another account already has this medical council code.",
     "usernameTaken": "This username is already taken.",
     "weakPassword": "The new password is too weak.",
     "passwordUnchanged": "The new password must be different from the current one.",
