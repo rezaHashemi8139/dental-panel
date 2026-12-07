@@ -20,6 +20,7 @@ import { loadPatients, parsePatientsSearch, PatientsPage, type PatientsSearch } 
 import { loadPatient, PatientPage } from "@/pages/patient-page";
 import { loadPatientAppointments, PatientAppointmentsPage } from "@/pages/patient-appointments-page";
 import { loadPatientTreatments, PatientTreatmentsPage } from "@/pages/patient-treatments-page";
+import { loadTreatmentTypes, TreatmentTypesPage } from "@/pages/treatment-types-page";
 import { loadUsers, parseUsersSearch, UsersPage, type UsersSearch } from "@/pages/users-page";
 import { loadSettings, SettingsPage } from "@/pages/settings-page";
 
@@ -47,6 +48,7 @@ import { loadSettings, SettingsPage } from "@/pages/settings-page";
  * /patients/$id      │ one patient ($id: its UUID), with their medical alerts and every change to them
  *   …/treatments     │ that patient's treatments from every clinic (each load is logged by the server)
  *   …/appointments   │ that patient's appointments from every clinic (each load is logged by the server)
+ * /treatment-types   │ the treatment types every clinic chooses from (never deleted, only deactivated)
  * /settings          ┘ settings of the whole server (offline access, desktop session length)
  * anything else      → /
  *
@@ -184,6 +186,13 @@ const patientAppointmentsRoute = createRoute({
   component: PatientAppointmentsPage,
 });
 
+const treatmentTypesRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "treatment-types",
+  loader: loadTreatmentTypes,
+  component: TreatmentTypesPage,
+});
+
 const settingsRoute = createRoute({
   getParentRoute: () => appRoute,
   path: "settings",
@@ -207,6 +216,7 @@ const routeTree = rootRoute.addChildren([
     patientRoute,
     patientTreatmentsRoute,
     patientAppointmentsRoute,
+    treatmentTypesRoute,
     settingsRoute,
   ]),
 ]);

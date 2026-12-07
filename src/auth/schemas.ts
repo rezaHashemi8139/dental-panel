@@ -154,6 +154,23 @@ export const rejectPaymentSchema = z.object({
 });
 export type RejectPaymentValues = z.infer<typeof rejectPaymentSchema>;
 
+// --- Treatment types (src/components/treatment-type-dialog.tsx) --------------
+
+/**
+ * Same rules as the server (CreateTreatmentTypeRequest.name in admin.proto): 1–200
+ * characters on one line, sent trimmed. Whether the name is taken, compared as the
+ * server compares names, only the server can tell.
+ */
+export const treatmentTypeSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(1, message("auth.validation.required"))
+    .refine((v) => [...v].length <= 200 && !/\n/.test(v), message("treatmentTypes.validation.nameLength")),
+  active: z.boolean(),
+});
+export type TreatmentTypeValues = z.infer<typeof treatmentTypeSchema>;
+
 // --- Payment accounts (src/components/payment-account-dialog.tsx) ------------
 
 const accountName = z

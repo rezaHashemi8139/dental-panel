@@ -15,7 +15,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file dental/v1/patient.proto.
  */
 export const file_dental_v1_patient: GenFile = /*@__PURE__*/
-  fileDesc("ChdkZW50YWwvdjEvcGF0aWVudC5wcm90bxIJZGVudGFsLnYxIpgECgdQYXRpZW50EhMKAmlkGAEgASgMQge6SAR6AmgQEjMKCGlkZW50aXR5GAIgASgLMhkuZGVudGFsLnYxLlBlcnNvbklkZW50aXR5Qga6SAPIAQESHQoKZmlyc3RfbmFtZRgDIAEoCUIJukgGcgQQARhkEhwKCWxhc3RfbmFtZRgEIAEoCUIJukgGcgQQARhkEjoKCmJpcnRoX2RhdGUYBSABKAlCJrpII3IhMh9eKFswLTldezR9LVswLTldezJ9LVswLTldezJ9KT8kEisKBmdlbmRlchgGIAEoDjIRLmRlbnRhbC52MS5HZW5kZXJCCLpIBYIBAhABEikKBXBob25lGAcgASgJQhq6SBdyFTITXihcKz9bMC05XXs3LDE1fSk/JBIZCgdhZGRyZXNzGAggASgJQgi6SAVyAxj0AxIfCg1tZWRpY2FsX25vdGVzGAkgASgJQgi6SAVyAxiIJxI2Cgp1cGRhdGVkX2F0GAogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIGukgDyAEBEhwKBWVtYWlsGAsgASgJQg26SArYAQFyBRj+AWABEjIKCmJsb29kX3R5cGUYDCABKA4yFC5kZW50YWwudjEuQmxvb2RUeXBlQgi6SAWCAQIQARIsCghsYW5kbGluZRgNIAEoCUIaukgXchUyE14oXCs/WzAtOV17NywxNX0pPyQi2QQKCVRyZWF0bWVudBITCgJpZBgBIAEoDEIHukgEegJoEBIbCgpwYXRpZW50X2lkGAIgASgMQge6SAR6AmgQEnEKDHBlcmZvcm1lZF9ieRgDIAEoDEJbukhYugFVChNwZXJmb3JtZWRfYnlfbGVuZ3RoEhltdXN0IGJlIGVtcHR5IG9yIDE2IGJ5dGVzGiNzaXplKHRoaXMpID09IDAgfHwgc2l6ZSh0aGlzKSA9PSAxNhI4CgxwZXJmb3JtZWRfYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQga6SAPIAQESFgoFdG9vdGgYBSABKAlCB7pIBHICGBQSHQoJcHJvY2VkdXJlGAYgASgJQgq6SAdyBRABGMgBEhcKBW5vdGVzGAcgASgJQgi6SAVyAxiIJxI2Cgp1cGRhdGVkX2F0GAggASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIGukgDyAEBEi4KCmRlbGV0ZWRfYXQYCSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEm8KC3JlY29yZGVkX2J5GAogASgMQlq6SFe6AVQKEnJlY29yZGVkX2J5X2xlbmd0aBIZbXVzdCBiZSBlbXB0eSBvciAxNiBieXRlcxojc2l6ZSh0aGlzKSA9PSAwIHx8IHNpemUodGhpcykgPT0gMTYSIAoYcmVjb3JkZWRfaW5zdGFsbGF0aW9uX2lkGAsgASgMEiIKGnJlY29yZGVkX2luc3RhbGxhdGlvbl9uYW1lGAwgASgJIr8DCgtBcHBvaW50bWVudBITCgJpZBgBIAEoDEIHukgEegJoEBIbCgpwYXRpZW50X2lkGAIgASgMQge6SAR6AmgQEmsKCWRvY3Rvcl9pZBgDIAEoDEJYukhVugFSChBkb2N0b3JfaWRfbGVuZ3RoEhltdXN0IGJlIGVtcHR5IG9yIDE2IGJ5dGVzGiNzaXplKHRoaXMpID09IDAgfHwgc2l6ZSh0aGlzKSA9PSAxNhI4CgxzY2hlZHVsZWRfYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQga6SAPIAQESNgoKdXBkYXRlZF9hdBgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBCBrpIA8gBARIuCgpkZWxldGVkX2F0GAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBJvCgtyZWNvcmRlZF9ieRgHIAEoDEJaukhXugFUChJyZWNvcmRlZF9ieV9sZW5ndGgSGW11c3QgYmUgZW1wdHkgb3IgMTYgYnl0ZXMaI3NpemUodGhpcykgPT0gMCB8fCBzaXplKHRoaXMpID09IDE2IukFCgxNZWRpY2FsQWxlcnQSEwoCaWQYASABKAxCB7pIBHoCaBASGQoIZW50cnlfaWQYAiABKAxCB7pIBHoCaBASbwoLcmVwbGFjZXNfaWQYAyABKAxCWrpIV7oBVAoScmVwbGFjZXNfaWRfbGVuZ3RoEhltdXN0IGJlIGVtcHR5IG9yIDE2IGJ5dGVzGiNzaXplKHRoaXMpID09IDAgfHwgc2l6ZSh0aGlzKSA9PSAxNhIbCgpwYXRpZW50X2lkGAQgASgMQge6SAR6AmgQEj0KCGNhdGVnb3J5GAUgASgOMh8uZGVudGFsLnYxLk1lZGljYWxBbGVydENhdGVnb3J5Qgq6SAeCAQQQASAAEj0KCHNldmVyaXR5GAYgASgOMh8uZGVudGFsLnYxLk1lZGljYWxBbGVydFNldmVyaXR5Qgq6SAeCAQQQASAAEiQKBXRpdGxlGAcgASgJQhW6SBJyEBjIATILXlxTKC4qXFMpPyQSGQoHZGV0YWlscxgIIAEoCUIIukgFcgMY0A8SDwoHcmVtb3ZlZBgJIAEoCBI3CgtyZWNvcmRlZF9hdBgKIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBCBrpIA8gBARIcCgtyZWNvcmRlZF9ieRgLIAEoDEIHukgEegJoEDrzAbpI7wEamwEKDWZpcnN0X3ZlcnNpb24STXRoZSBmaXJzdCB2ZXJzaW9uIChlbnRyeV9pZCA9IGlkKSByZXBsYWNlcyBub25lOyBldmVyeSBsYXRlciBvbmUgcmVwbGFjZXMgb25lGjsodGhpcy5lbnRyeV9pZCA9PSB0aGlzLmlkKSA9PSAoc2l6ZSh0aGlzLnJlcGxhY2VzX2lkKSA9PSAwKRpPCg9yZXBsYWNlc19pdHNlbGYSH2EgdmVyc2lvbiBjYW5ub3QgcmVwbGFjZSBpdHNlbGYaG3RoaXMucmVwbGFjZXNfaWQgIT0gdGhpcy5pZCKBAgoSTWVkaWNhbEFsZXJ0UmVjb3JkEiYKBWFsZXJ0GAEgASgLMhcuZGVudGFsLnYxLk1lZGljYWxBbGVydBIYChByZWNvcmRlZF9ieV9uYW1lGAIgASgJEhEKCWNsaW5pY19pZBgDIAEoDBITCgtjbGluaWNfbmFtZRgEIAEoCRIXCg9pbnN0YWxsYXRpb25faWQYBSABKAwSGQoRaW5zdGFsbGF0aW9uX25hbWUYBiABKAkSLwoLcmVjZWl2ZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhwKFHJlY29yZGVkX2J5X3VzZXJuYW1lGAggASgJIk8KGEdldFBhdGllbnRIaXN0b3J5UmVxdWVzdBIzCghpZGVudGl0eRgBIAEoCzIZLmRlbnRhbC52MS5QZXJzb25JZGVudGl0eUIGukgDyAEBIukBCg9UcmVhdG1lbnRSZWNvcmQSJwoJdHJlYXRtZW50GAEgASgLMhQuZGVudGFsLnYxLlRyZWF0bWVudBIRCgljbGluaWNfaWQYAiABKAwSEwoLY2xpbmljX25hbWUYAyABKAkSEwoLY2xpbmljX2NpdHkYBCABKAkSGQoRcGVyZm9ybWVkX2J5X25hbWUYBSABKAkSHQoVcGVyZm9ybWVkX2J5X3VzZXJuYW1lGAYgASgJEhgKEHJlY29yZGVkX2J5X25hbWUYByABKAkSHAoUcmVjb3JkZWRfYnlfdXNlcm5hbWUYCCABKAkiowMKEUFwcG9pbnRtZW50UmVjb3JkEisKC2FwcG9pbnRtZW50GAEgASgLMhYuZGVudGFsLnYxLkFwcG9pbnRtZW50EhEKCWNsaW5pY19pZBgCIAEoDBITCgtjbGluaWNfbmFtZRgDIAEoCRITCgtjbGluaWNfY2l0eRgEIAEoCRITCgtkb2N0b3JfbmFtZRgFIAEoCRIXCg9kb2N0b3JfdXNlcm5hbWUYBiABKAkSGAoQcmVjb3JkZWRfYnlfbmFtZRgHIAEoCRIcChRyZWNvcmRlZF9ieV91c2VybmFtZRgIIAEoCRISCgp1cGRhdGVkX2J5GAkgASgMEhcKD3VwZGF0ZWRfYnlfbmFtZRgKIAEoCRIbChN1cGRhdGVkX2J5X3VzZXJuYW1lGAsgASgJEi4KCmNyZWF0ZWRfYXQYDCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEiAKGHJlY29yZGVkX2luc3RhbGxhdGlvbl9pZBgNIAEoDBIiChpyZWNvcmRlZF9pbnN0YWxsYXRpb25fbmFtZRgOIAEoCSKFAQoVVHJlYXRtZW50SGlzdG9yeUVudHJ5EicKCXRyZWF0bWVudBgBIAEoCzIULmRlbnRhbC52MS5UcmVhdG1lbnQSEwoLY2xpbmljX25hbWUYAiABKAkSEwoLY2xpbmljX2NpdHkYAyABKAkSGQoRcGVyZm9ybWVkX2J5X25hbWUYBCABKAkipwEKGUdldFBhdGllbnRIaXN0b3J5UmVzcG9uc2USIwoHcGF0aWVudBgBIAEoCzISLmRlbnRhbC52MS5QYXRpZW50EjQKCnRyZWF0bWVudHMYAiADKAsyIC5kZW50YWwudjEuVHJlYXRtZW50SGlzdG9yeUVudHJ5Ei8KDm1lZGljYWxfYWxlcnRzGAMgAygLMhcuZGVudGFsLnYxLk1lZGljYWxBbGVydCpECgZHZW5kZXISFgoSR0VOREVSX1VOU1BFQ0lGSUVEEAASDwoLR0VOREVSX01BTEUQARIRCg1HRU5ERVJfRkVNQUxFEAIqgQIKCUJsb29kVHlwZRIaChZCTE9PRF9UWVBFX1VOU1BFQ0lGSUVEEAASGQoVQkxPT0RfVFlQRV9BX1BPU0lUSVZFEAESGQoVQkxPT0RfVFlQRV9BX05FR0FUSVZFEAISGQoVQkxPT0RfVFlQRV9CX1BPU0lUSVZFEAMSGQoVQkxPT0RfVFlQRV9CX05FR0FUSVZFEAQSGgoWQkxPT0RfVFlQRV9BQl9QT1NJVElWRRAFEhoKFkJMT09EX1RZUEVfQUJfTkVHQVRJVkUQBhIZChVCTE9PRF9UWVBFX09fUE9TSVRJVkUQBxIZChVCTE9PRF9UWVBFX09fTkVHQVRJVkUQCCrQAQoUTWVkaWNhbEFsZXJ0Q2F0ZWdvcnkSJgoiTUVESUNBTF9BTEVSVF9DQVRFR09SWV9VTlNQRUNJRklFRBAAEiIKHk1FRElDQUxfQUxFUlRfQ0FURUdPUllfQUxMRVJHWRABEiUKIU1FRElDQUxfQUxFUlRfQ0FURUdPUllfTUVESUNBVElPThACEiQKIE1FRElDQUxfQUxFUlRfQ0FURUdPUllfQ09ORElUSU9OEAMSHwobTUVESUNBTF9BTEVSVF9DQVRFR09SWV9OT1RFEAQqqAEKFE1lZGljYWxBbGVydFNldmVyaXR5EiYKIk1FRElDQUxfQUxFUlRfU0VWRVJJVFlfVU5TUEVDSUZJRUQQABIfChtNRURJQ0FMX0FMRVJUX1NFVkVSSVRZX0lORk8QARIiCh5NRURJQ0FMX0FMRVJUX1NFVkVSSVRZX1dBUk5JTkcQAhIjCh9NRURJQ0FMX0FMRVJUX1NFVkVSSVRZX0NSSVRJQ0FMEAMycgoOUGF0aWVudFNlcnZpY2USYAoRR2V0UGF0aWVudEhpc3RvcnkSIy5kZW50YWwudjEuR2V0UGF0aWVudEhpc3RvcnlSZXF1ZXN0GiQuZGVudGFsLnYxLkdldFBhdGllbnRIaXN0b3J5UmVzcG9uc2UiAGIGcHJvdG8z", [file_buf_validate_validate, file_dental_v1_person, file_google_protobuf_timestamp]);
+  fileDesc("ChdkZW50YWwvdjEvcGF0aWVudC5wcm90bxIJZGVudGFsLnYxIrYECgdQYXRpZW50EhMKAmlkGAEgASgMQge6SAR6AmgQEjMKCGlkZW50aXR5GAIgASgLMhkuZGVudGFsLnYxLlBlcnNvbklkZW50aXR5Qga6SAPIAQESHQoKZmlyc3RfbmFtZRgDIAEoCUIJukgGcgQQARhkEhwKCWxhc3RfbmFtZRgEIAEoCUIJukgGcgQQARhkEjoKCmJpcnRoX2RhdGUYBSABKAlCJrpII3IhMh9eKFswLTldezR9LVswLTldezJ9LVswLTldezJ9KT8kEisKBmdlbmRlchgGIAEoDjIRLmRlbnRhbC52MS5HZW5kZXJCCLpIBYIBAhABEikKBXBob25lGAcgASgJQhq6SBdyFTITXihcKz9bMC05XXs3LDE1fSk/JBIZCgdhZGRyZXNzGAggASgJQgi6SAVyAxj0AxIfCg1tZWRpY2FsX25vdGVzGAkgASgJQgi6SAVyAxiIJxI2Cgp1cGRhdGVkX2F0GAogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIGukgDyAEBEhwKBWVtYWlsGAsgASgJQg26SArYAQFyBRj+AWABEjIKCmJsb29kX3R5cGUYDCABKA4yFC5kZW50YWwudjEuQmxvb2RUeXBlQgi6SAWCAQIQARIsCghsYW5kbGluZRgNIAEoCUIaukgXchUyE14oXCs/WzAtOV17NywxNX0pPyQSHAoLZmF0aGVyX25hbWUYDiABKAlCB7pIBHICGGQiOQoNVHJlYXRtZW50VHlwZRIKCgJpZBgBIAEoDBIMCgRuYW1lGAIgASgJEg4KBmFjdGl2ZRgDIAEoCCLUBQoJVHJlYXRtZW50EhMKAmlkGAEgASgMQge6SAR6AmgQEhsKCnBhdGllbnRfaWQYAiABKAxCB7pIBHoCaBAScQoMcGVyZm9ybWVkX2J5GAMgASgMQlu6SFi6AVUKE3BlcmZvcm1lZF9ieV9sZW5ndGgSGW11c3QgYmUgZW1wdHkgb3IgMTYgYnl0ZXMaI3NpemUodGhpcykgPT0gMCB8fCBzaXplKHRoaXMpID09IDE2EjgKDHBlcmZvcm1lZF9hdBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBCBrpIA8gBARIWCgV0b290aBgFIAEoCUIHukgEcgIYFBIbCglwcm9jZWR1cmUYBiABKAlCCLpIBXIDGMgBEhcKBW5vdGVzGAcgASgJQgi6SAVyAxiIJxI2Cgp1cGRhdGVkX2F0GAggASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIGukgDyAEBEi4KCmRlbGV0ZWRfYXQYCSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEm8KC3JlY29yZGVkX2J5GAogASgMQlq6SFe6AVQKEnJlY29yZGVkX2J5X2xlbmd0aBIZbXVzdCBiZSBlbXB0eSBvciAxNiBieXRlcxojc2l6ZSh0aGlzKSA9PSAwIHx8IHNpemUodGhpcykgPT0gMTYSIAoYcmVjb3JkZWRfaW5zdGFsbGF0aW9uX2lkGAsgASgMEiIKGnJlY29yZGVkX2luc3RhbGxhdGlvbl9uYW1lGAwgASgJEnsKEXRyZWF0bWVudF90eXBlX2lkGA0gASgMQmC6SF26AVoKGHRyZWF0bWVudF90eXBlX2lkX2xlbmd0aBIZbXVzdCBiZSBlbXB0eSBvciAxNiBieXRlcxojc2l6ZSh0aGlzKSA9PSAwIHx8IHNpemUodGhpcykgPT0gMTYivwMKC0FwcG9pbnRtZW50EhMKAmlkGAEgASgMQge6SAR6AmgQEhsKCnBhdGllbnRfaWQYAiABKAxCB7pIBHoCaBASawoJZG9jdG9yX2lkGAMgASgMQli6SFW6AVIKEGRvY3Rvcl9pZF9sZW5ndGgSGW11c3QgYmUgZW1wdHkgb3IgMTYgYnl0ZXMaI3NpemUodGhpcykgPT0gMCB8fCBzaXplKHRoaXMpID09IDE2EjgKDHNjaGVkdWxlZF9hdBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBCBrpIA8gBARI2Cgp1cGRhdGVkX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIGukgDyAEBEi4KCmRlbGV0ZWRfYXQYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEm8KC3JlY29yZGVkX2J5GAcgASgMQlq6SFe6AVQKEnJlY29yZGVkX2J5X2xlbmd0aBIZbXVzdCBiZSBlbXB0eSBvciAxNiBieXRlcxojc2l6ZSh0aGlzKSA9PSAwIHx8IHNpemUodGhpcykgPT0gMTYi6QUKDE1lZGljYWxBbGVydBITCgJpZBgBIAEoDEIHukgEegJoEBIZCghlbnRyeV9pZBgCIAEoDEIHukgEegJoEBJvCgtyZXBsYWNlc19pZBgDIAEoDEJaukhXugFUChJyZXBsYWNlc19pZF9sZW5ndGgSGW11c3QgYmUgZW1wdHkgb3IgMTYgYnl0ZXMaI3NpemUodGhpcykgPT0gMCB8fCBzaXplKHRoaXMpID09IDE2EhsKCnBhdGllbnRfaWQYBCABKAxCB7pIBHoCaBASPQoIY2F0ZWdvcnkYBSABKA4yHy5kZW50YWwudjEuTWVkaWNhbEFsZXJ0Q2F0ZWdvcnlCCrpIB4IBBBABIAASPQoIc2V2ZXJpdHkYBiABKA4yHy5kZW50YWwudjEuTWVkaWNhbEFsZXJ0U2V2ZXJpdHlCCrpIB4IBBBABIAASJAoFdGl0bGUYByABKAlCFbpIEnIQGMgBMgteXFMoLipcUyk/JBIZCgdkZXRhaWxzGAggASgJQgi6SAVyAxjQDxIPCgdyZW1vdmVkGAkgASgIEjcKC3JlY29yZGVkX2F0GAogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIGukgDyAEBEhwKC3JlY29yZGVkX2J5GAsgASgMQge6SAR6AmgQOvMBukjvARqbAQoNZmlyc3RfdmVyc2lvbhJNdGhlIGZpcnN0IHZlcnNpb24gKGVudHJ5X2lkID0gaWQpIHJlcGxhY2VzIG5vbmU7IGV2ZXJ5IGxhdGVyIG9uZSByZXBsYWNlcyBvbmUaOyh0aGlzLmVudHJ5X2lkID09IHRoaXMuaWQpID09IChzaXplKHRoaXMucmVwbGFjZXNfaWQpID09IDApGk8KD3JlcGxhY2VzX2l0c2VsZhIfYSB2ZXJzaW9uIGNhbm5vdCByZXBsYWNlIGl0c2VsZhobdGhpcy5yZXBsYWNlc19pZCAhPSB0aGlzLmlkIoECChJNZWRpY2FsQWxlcnRSZWNvcmQSJgoFYWxlcnQYASABKAsyFy5kZW50YWwudjEuTWVkaWNhbEFsZXJ0EhgKEHJlY29yZGVkX2J5X25hbWUYAiABKAkSEQoJY2xpbmljX2lkGAMgASgMEhMKC2NsaW5pY19uYW1lGAQgASgJEhcKD2luc3RhbGxhdGlvbl9pZBgFIAEoDBIZChFpbnN0YWxsYXRpb25fbmFtZRgGIAEoCRIvCgtyZWNlaXZlZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASHAoUcmVjb3JkZWRfYnlfdXNlcm5hbWUYCCABKAkiTwoYR2V0UGF0aWVudEhpc3RvcnlSZXF1ZXN0EjMKCGlkZW50aXR5GAEgASgLMhkuZGVudGFsLnYxLlBlcnNvbklkZW50aXR5Qga6SAPIAQEihgIKD1RyZWF0bWVudFJlY29yZBInCgl0cmVhdG1lbnQYASABKAsyFC5kZW50YWwudjEuVHJlYXRtZW50EhEKCWNsaW5pY19pZBgCIAEoDBITCgtjbGluaWNfbmFtZRgDIAEoCRITCgtjbGluaWNfY2l0eRgEIAEoCRIZChFwZXJmb3JtZWRfYnlfbmFtZRgFIAEoCRIdChVwZXJmb3JtZWRfYnlfdXNlcm5hbWUYBiABKAkSGAoQcmVjb3JkZWRfYnlfbmFtZRgHIAEoCRIcChRyZWNvcmRlZF9ieV91c2VybmFtZRgIIAEoCRIbChN0cmVhdG1lbnRfdHlwZV9uYW1lGAkgASgJIqMDChFBcHBvaW50bWVudFJlY29yZBIrCgthcHBvaW50bWVudBgBIAEoCzIWLmRlbnRhbC52MS5BcHBvaW50bWVudBIRCgljbGluaWNfaWQYAiABKAwSEwoLY2xpbmljX25hbWUYAyABKAkSEwoLY2xpbmljX2NpdHkYBCABKAkSEwoLZG9jdG9yX25hbWUYBSABKAkSFwoPZG9jdG9yX3VzZXJuYW1lGAYgASgJEhgKEHJlY29yZGVkX2J5X25hbWUYByABKAkSHAoUcmVjb3JkZWRfYnlfdXNlcm5hbWUYCCABKAkSEgoKdXBkYXRlZF9ieRgJIAEoDBIXCg91cGRhdGVkX2J5X25hbWUYCiABKAkSGwoTdXBkYXRlZF9ieV91c2VybmFtZRgLIAEoCRIuCgpjcmVhdGVkX2F0GAwgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIgChhyZWNvcmRlZF9pbnN0YWxsYXRpb25faWQYDSABKAwSIgoacmVjb3JkZWRfaW5zdGFsbGF0aW9uX25hbWUYDiABKAkiogEKFVRyZWF0bWVudEhpc3RvcnlFbnRyeRInCgl0cmVhdG1lbnQYASABKAsyFC5kZW50YWwudjEuVHJlYXRtZW50EhMKC2NsaW5pY19uYW1lGAIgASgJEhMKC2NsaW5pY19jaXR5GAMgASgJEhkKEXBlcmZvcm1lZF9ieV9uYW1lGAQgASgJEhsKE3RyZWF0bWVudF90eXBlX25hbWUYBSABKAkipwEKGUdldFBhdGllbnRIaXN0b3J5UmVzcG9uc2USIwoHcGF0aWVudBgBIAEoCzISLmRlbnRhbC52MS5QYXRpZW50EjQKCnRyZWF0bWVudHMYAiADKAsyIC5kZW50YWwudjEuVHJlYXRtZW50SGlzdG9yeUVudHJ5Ei8KDm1lZGljYWxfYWxlcnRzGAMgAygLMhcuZGVudGFsLnYxLk1lZGljYWxBbGVydCpECgZHZW5kZXISFgoSR0VOREVSX1VOU1BFQ0lGSUVEEAASDwoLR0VOREVSX01BTEUQARIRCg1HRU5ERVJfRkVNQUxFEAIqgQIKCUJsb29kVHlwZRIaChZCTE9PRF9UWVBFX1VOU1BFQ0lGSUVEEAASGQoVQkxPT0RfVFlQRV9BX1BPU0lUSVZFEAESGQoVQkxPT0RfVFlQRV9BX05FR0FUSVZFEAISGQoVQkxPT0RfVFlQRV9CX1BPU0lUSVZFEAMSGQoVQkxPT0RfVFlQRV9CX05FR0FUSVZFEAQSGgoWQkxPT0RfVFlQRV9BQl9QT1NJVElWRRAFEhoKFkJMT09EX1RZUEVfQUJfTkVHQVRJVkUQBhIZChVCTE9PRF9UWVBFX09fUE9TSVRJVkUQBxIZChVCTE9PRF9UWVBFX09fTkVHQVRJVkUQCCrQAQoUTWVkaWNhbEFsZXJ0Q2F0ZWdvcnkSJgoiTUVESUNBTF9BTEVSVF9DQVRFR09SWV9VTlNQRUNJRklFRBAAEiIKHk1FRElDQUxfQUxFUlRfQ0FURUdPUllfQUxMRVJHWRABEiUKIU1FRElDQUxfQUxFUlRfQ0FURUdPUllfTUVESUNBVElPThACEiQKIE1FRElDQUxfQUxFUlRfQ0FURUdPUllfQ09ORElUSU9OEAMSHwobTUVESUNBTF9BTEVSVF9DQVRFR09SWV9OT1RFEAQqqAEKFE1lZGljYWxBbGVydFNldmVyaXR5EiYKIk1FRElDQUxfQUxFUlRfU0VWRVJJVFlfVU5TUEVDSUZJRUQQABIfChtNRURJQ0FMX0FMRVJUX1NFVkVSSVRZX0lORk8QARIiCh5NRURJQ0FMX0FMRVJUX1NFVkVSSVRZX1dBUk5JTkcQAhIjCh9NRURJQ0FMX0FMRVJUX1NFVkVSSVRZX0NSSVRJQ0FMEAMycgoOUGF0aWVudFNlcnZpY2USYAoRR2V0UGF0aWVudEhpc3RvcnkSIy5kZW50YWwudjEuR2V0UGF0aWVudEhpc3RvcnlSZXF1ZXN0GiQuZGVudGFsLnYxLkdldFBhdGllbnRIaXN0b3J5UmVzcG9uc2UiAGIGcHJvdG8z", [file_buf_validate_validate, file_dental_v1_person, file_google_protobuf_timestamp]);
 
 /**
  * A patient's own details, shared by every clinic that treats them. Text is sent trimmed.
@@ -119,6 +119,15 @@ export type Patient = Message<"dental.v1.Patient"> & {
    * @generated from field: string landline = 13;
    */
   landline: string;
+
+  /**
+   * Optional father's name: empty, or at most 100 characters. Changed together with
+   * the other details: the latest change wins, so a client must send the father's
+   * name it has, not an empty one.
+   *
+   * @generated from field: string father_name = 14;
+   */
+  fatherName: string;
 };
 
 /**
@@ -127,6 +136,52 @@ export type Patient = Message<"dental.v1.Patient"> & {
  */
 export const PatientSchema: GenMessage<Patient> = /*@__PURE__*/
   messageDesc(file_dental_v1_patient, 0);
+
+/**
+ * A kind of treatment (e.g. "Root canal therapy"), from the list the administrators
+ * keep in the admin panel (AdminService.CreateTreatmentType). The list is the same
+ * for every clinic. Every treatment names one (Treatment.treatment_type_id).
+ *
+ * Installations keep a copy of the whole list in their local database: SyncService.Pull
+ * sends every type created or changed after since_revision (PullResponse.treatment_types),
+ * inactive ones included. A type is never deleted; administrators deactivate it
+ * instead. Clients offer only active types when recording or changing a treatment,
+ * and still show inactive ones on the treatments that have them.
+ *
+ * @generated from message dental.v1.TreatmentType
+ */
+export type TreatmentType = Message<"dental.v1.TreatmentType"> & {
+  /**
+   * 16 bytes, chosen by the server.
+   *
+   * @generated from field: bytes id = 1;
+   */
+  id: Uint8Array;
+
+  /**
+   * 1–200 characters on one line. Unique, compared as supplier names are (see
+   * Supplier.name).
+   *
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * Offered when recording a treatment. An inactive type stays on the treatments
+   * that have it, and the server still accepts treatments with it (recorded offline,
+   * or before it was deactivated).
+   *
+   * @generated from field: bool active = 3;
+   */
+  active: boolean;
+};
+
+/**
+ * Describes the message dental.v1.TreatmentType.
+ * Use `create(TreatmentTypeSchema)` to create a new message.
+ */
+export const TreatmentTypeSchema: GenMessage<TreatmentType> = /*@__PURE__*/
+  messageDesc(file_dental_v1_patient, 1);
 
 /**
  * One treatment, recorded by a clinic. Text is sent trimmed.
@@ -172,7 +227,8 @@ export type Treatment = Message<"dental.v1.Treatment"> & {
   tooth: string;
 
   /**
-   * What was done. 1–200 characters.
+   * What was done, in more detail than treatment_type_id says: optional, at most 200
+   * characters. Treatments recorded before treatment types existed have only this.
    *
    * @generated from field: string procedure = 6;
    */
@@ -229,6 +285,18 @@ export type Treatment = Message<"dental.v1.Treatment"> & {
    * @generated from field: string recorded_installation_name = 12;
    */
   recordedInstallationName: string;
+
+  /**
+   * The kind of treatment (TreatmentType.id, 16 bytes). Required: Push rejects a
+   * treatment without one ("treatment_type_required") and one naming a type the
+   * server does not have ("unknown_treatment_type"). Inactive types are accepted.
+   * Empty only on treatments recorded before treatment types existed: a change to
+   * such a treatment may keep it empty, as may a deletion (deleted_at). Once set,
+   * it cannot be cleared: a deletion without it keeps the server's.
+   *
+   * @generated from field: bytes treatment_type_id = 13;
+   */
+  treatmentTypeId: Uint8Array;
 };
 
 /**
@@ -236,7 +304,7 @@ export type Treatment = Message<"dental.v1.Treatment"> & {
  * Use `create(TreatmentSchema)` to create a new message.
  */
 export const TreatmentSchema: GenMessage<Treatment> = /*@__PURE__*/
-  messageDesc(file_dental_v1_patient, 1);
+  messageDesc(file_dental_v1_patient, 2);
 
 /**
  * One appointment, booked by a clinic for one of its patients. Belongs to the
@@ -309,7 +377,7 @@ export type Appointment = Message<"dental.v1.Appointment"> & {
  * Use `create(AppointmentSchema)` to create a new message.
  */
 export const AppointmentSchema: GenMessage<Appointment> = /*@__PURE__*/
-  messageDesc(file_dental_v1_patient, 2);
+  messageDesc(file_dental_v1_patient, 3);
 
 /**
  * One version of a medical alert: what a doctor must know about a patient before
@@ -419,7 +487,7 @@ export type MedicalAlert = Message<"dental.v1.MedicalAlert"> & {
  * Use `create(MedicalAlertSchema)` to create a new message.
  */
 export const MedicalAlertSchema: GenMessage<MedicalAlert> = /*@__PURE__*/
-  messageDesc(file_dental_v1_patient, 3);
+  messageDesc(file_dental_v1_patient, 4);
 
 /**
  * A medical alert version as the server stores it, with what only the server
@@ -488,7 +556,7 @@ export type MedicalAlertRecord = Message<"dental.v1.MedicalAlertRecord"> & {
  * Use `create(MedicalAlertRecordSchema)` to create a new message.
  */
 export const MedicalAlertRecordSchema: GenMessage<MedicalAlertRecord> = /*@__PURE__*/
-  messageDesc(file_dental_v1_patient, 4);
+  messageDesc(file_dental_v1_patient, 5);
 
 /**
  * @generated from message dental.v1.GetPatientHistoryRequest
@@ -505,7 +573,7 @@ export type GetPatientHistoryRequest = Message<"dental.v1.GetPatientHistoryReque
  * Use `create(GetPatientHistoryRequestSchema)` to create a new message.
  */
 export const GetPatientHistoryRequestSchema: GenMessage<GetPatientHistoryRequest> = /*@__PURE__*/
-  messageDesc(file_dental_v1_patient, 5);
+  messageDesc(file_dental_v1_patient, 6);
 
 /**
  * A treatment as the admin panel sees it (AdminService.ListPatientTreatments): who
@@ -563,6 +631,13 @@ export type TreatmentRecord = Message<"dental.v1.TreatmentRecord"> & {
    * @generated from field: string recorded_by_username = 8;
    */
   recordedByUsername: string;
+
+  /**
+   * Current name of Treatment.treatment_type_id; empty if the treatment has none.
+   *
+   * @generated from field: string treatment_type_name = 9;
+   */
+  treatmentTypeName: string;
 };
 
 /**
@@ -570,7 +645,7 @@ export type TreatmentRecord = Message<"dental.v1.TreatmentRecord"> & {
  * Use `create(TreatmentRecordSchema)` to create a new message.
  */
 export const TreatmentRecordSchema: GenMessage<TreatmentRecord> = /*@__PURE__*/
-  messageDesc(file_dental_v1_patient, 6);
+  messageDesc(file_dental_v1_patient, 7);
 
 /**
  * An appointment as the admin panel sees it (AdminService.ListPatientAppointments):
@@ -673,7 +748,7 @@ export type AppointmentRecord = Message<"dental.v1.AppointmentRecord"> & {
  * Use `create(AppointmentRecordSchema)` to create a new message.
  */
 export const AppointmentRecordSchema: GenMessage<AppointmentRecord> = /*@__PURE__*/
-  messageDesc(file_dental_v1_patient, 7);
+  messageDesc(file_dental_v1_patient, 8);
 
 /**
  * A treatment as another clinic sees it: who performed it, but not who recorded it
@@ -705,6 +780,13 @@ export type TreatmentHistoryEntry = Message<"dental.v1.TreatmentHistoryEntry"> &
    * @generated from field: string performed_by_name = 4;
    */
   performedByName: string;
+
+  /**
+   * Current name of Treatment.treatment_type_id; empty if the treatment has none.
+   *
+   * @generated from field: string treatment_type_name = 5;
+   */
+  treatmentTypeName: string;
 };
 
 /**
@@ -712,7 +794,7 @@ export type TreatmentHistoryEntry = Message<"dental.v1.TreatmentHistoryEntry"> &
  * Use `create(TreatmentHistoryEntrySchema)` to create a new message.
  */
 export const TreatmentHistoryEntrySchema: GenMessage<TreatmentHistoryEntry> = /*@__PURE__*/
-  messageDesc(file_dental_v1_patient, 8);
+  messageDesc(file_dental_v1_patient, 9);
 
 /**
  * @generated from message dental.v1.GetPatientHistoryResponse
@@ -746,7 +828,7 @@ export type GetPatientHistoryResponse = Message<"dental.v1.GetPatientHistoryResp
  * Use `create(GetPatientHistoryResponseSchema)` to create a new message.
  */
 export const GetPatientHistoryResponseSchema: GenMessage<GetPatientHistoryResponse> = /*@__PURE__*/
-  messageDesc(file_dental_v1_patient, 9);
+  messageDesc(file_dental_v1_patient, 10);
 
 /**
  * @generated from enum dental.v1.Gender

@@ -5,15 +5,17 @@
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_buf_validate_validate } from "../../buf/validate/validate_pb";
-import type { Appointment, MedicalAlert, Patient, Treatment } from "./patient_pb";
+import type { Appointment, MedicalAlert, Patient, Treatment, TreatmentType } from "./patient_pb";
 import { file_dental_v1_patient } from "./patient_pb";
+import type { Supplier } from "./supplier_pb";
+import { file_dental_v1_supplier } from "./supplier_pb";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file dental/v1/sync.proto.
  */
 export const file_dental_v1_sync: GenFile = /*@__PURE__*/
-  fileDesc("ChRkZW50YWwvdjEvc3luYy5wcm90bxIJZGVudGFsLnYxIogDCgtQdXNoUmVxdWVzdBIvCghwYXRpZW50cxgBIAMoCzISLmRlbnRhbC52MS5QYXRpZW50Qgm6SAaSAQMQ9AMSMwoKdHJlYXRtZW50cxgCIAMoCzIULmRlbnRhbC52MS5UcmVhdG1lbnRCCbpIBpIBAxD0AxI6Cg5tZWRpY2FsX2FsZXJ0cxgDIAMoCzIXLmRlbnRhbC52MS5NZWRpY2FsQWxlcnRCCbpIBpIBAxD0AxI3CgxhcHBvaW50bWVudHMYBCADKAsyFi5kZW50YWwudjEuQXBwb2ludG1lbnRCCbpIBpIBAxD0AzqdAbpImQEalgEKCXB1c2hfc2l6ZRIfYXQgbW9zdCA1MDAgcmVjb3JkcyBwZXIgcmVxdWVzdBpoc2l6ZSh0aGlzLnBhdGllbnRzKSArIHNpemUodGhpcy50cmVhdG1lbnRzKSArIHNpemUodGhpcy5tZWRpY2FsX2FsZXJ0cykgKyBzaXplKHRoaXMuYXBwb2ludG1lbnRzKSA8PSA1MDAiLAoOUmVqZWN0ZWRSZWNvcmQSCgoCaWQYASABKAwSDgoGcmVhc29uGAIgASgJIk0KDFB1c2hSZXNwb25zZRIQCghhY2NlcHRlZBgBIAEoDRIrCghyZWplY3RlZBgCIAMoCzIZLmRlbnRhbC52MS5SZWplY3RlZFJlY29yZCIuCgtQdWxsUmVxdWVzdBIfCg5zaW5jZV9yZXZpc2lvbhgBIAEoA0IHukgEIgIoACLhAQoMUHVsbFJlc3BvbnNlEiQKCHBhdGllbnRzGAEgAygLMhIuZGVudGFsLnYxLlBhdGllbnQSKAoKdHJlYXRtZW50cxgCIAMoCzIULmRlbnRhbC52MS5UcmVhdG1lbnQSEAoIcmV2aXNpb24YAyABKAMSEAoIaGFzX21vcmUYBCABKAgSLwoObWVkaWNhbF9hbGVydHMYBSADKAsyFy5kZW50YWwudjEuTWVkaWNhbEFsZXJ0EiwKDGFwcG9pbnRtZW50cxgGIAMoCzIWLmRlbnRhbC52MS5BcHBvaW50bWVudDKDAQoLU3luY1NlcnZpY2USOQoEUHVzaBIWLmRlbnRhbC52MS5QdXNoUmVxdWVzdBoXLmRlbnRhbC52MS5QdXNoUmVzcG9uc2UiABI5CgRQdWxsEhYuZGVudGFsLnYxLlB1bGxSZXF1ZXN0GhcuZGVudGFsLnYxLlB1bGxSZXNwb25zZSIAYgZwcm90bzM", [file_buf_validate_validate, file_dental_v1_patient]);
+  fileDesc("ChRkZW50YWwvdjEvc3luYy5wcm90bxIJZGVudGFsLnYxItIDCgtQdXNoUmVxdWVzdBIvCghwYXRpZW50cxgBIAMoCzISLmRlbnRhbC52MS5QYXRpZW50Qgm6SAaSAQMQ9AMSMwoKdHJlYXRtZW50cxgCIAMoCzIULmRlbnRhbC52MS5UcmVhdG1lbnRCCbpIBpIBAxD0AxI6Cg5tZWRpY2FsX2FsZXJ0cxgDIAMoCzIXLmRlbnRhbC52MS5NZWRpY2FsQWxlcnRCCbpIBpIBAxD0AxI3CgxhcHBvaW50bWVudHMYBCADKAsyFi5kZW50YWwudjEuQXBwb2ludG1lbnRCCbpIBpIBAxD0AxIxCglzdXBwbGllcnMYBSADKAsyEy5kZW50YWwudjEuU3VwcGxpZXJCCbpIBpIBAxD0Azq0AbpIsAEarQEKCXB1c2hfc2l6ZRIfYXQgbW9zdCA1MDAgcmVjb3JkcyBwZXIgcmVxdWVzdBp/c2l6ZSh0aGlzLnBhdGllbnRzKSArIHNpemUodGhpcy50cmVhdG1lbnRzKSArIHNpemUodGhpcy5tZWRpY2FsX2FsZXJ0cykgKyBzaXplKHRoaXMuYXBwb2ludG1lbnRzKSArIHNpemUodGhpcy5zdXBwbGllcnMpIDw9IDUwMCJBCg5SZWplY3RlZFJlY29yZBIKCgJpZBgBIAEoDBIOCgZyZWFzb24YAiABKAkSEwoLZXhpc3RpbmdfaWQYAyABKAwiTQoMUHVzaFJlc3BvbnNlEhAKCGFjY2VwdGVkGAEgASgNEisKCHJlamVjdGVkGAIgAygLMhkuZGVudGFsLnYxLlJlamVjdGVkUmVjb3JkIi4KC1B1bGxSZXF1ZXN0Eh8KDnNpbmNlX3JldmlzaW9uGAEgASgDQge6SAQiAigAIrwCCgxQdWxsUmVzcG9uc2USJAoIcGF0aWVudHMYASADKAsyEi5kZW50YWwudjEuUGF0aWVudBIoCgp0cmVhdG1lbnRzGAIgAygLMhQuZGVudGFsLnYxLlRyZWF0bWVudBIQCghyZXZpc2lvbhgDIAEoAxIQCghoYXNfbW9yZRgEIAEoCBIvCg5tZWRpY2FsX2FsZXJ0cxgFIAMoCzIXLmRlbnRhbC52MS5NZWRpY2FsQWxlcnQSLAoMYXBwb2ludG1lbnRzGAYgAygLMhYuZGVudGFsLnYxLkFwcG9pbnRtZW50EiYKCXN1cHBsaWVycxgHIAMoCzITLmRlbnRhbC52MS5TdXBwbGllchIxCg90cmVhdG1lbnRfdHlwZXMYCCADKAsyGC5kZW50YWwudjEuVHJlYXRtZW50VHlwZTKDAQoLU3luY1NlcnZpY2USOQoEUHVzaBIWLmRlbnRhbC52MS5QdXNoUmVxdWVzdBoXLmRlbnRhbC52MS5QdXNoUmVzcG9uc2UiABI5CgRQdWxsEhYuZGVudGFsLnYxLlB1bGxSZXF1ZXN0GhcuZGVudGFsLnYxLlB1bGxSZXNwb25zZSIAYgZwcm90bzM", [file_buf_validate_validate, file_dental_v1_patient, file_dental_v1_supplier]);
 
 /**
  * @generated from message dental.v1.PushRequest
@@ -44,6 +46,14 @@ export type PushRequest = Message<"dental.v1.PushRequest"> & {
    * @generated from field: repeated dental.v1.Appointment appointments = 4;
    */
   appointments: Appointment[];
+
+  /**
+   * New or changed suppliers, and suppliers found with SupplierService.SearchSuppliers
+   * that the clinic starts using (see SupplierService).
+   *
+   * @generated from field: repeated dental.v1.Supplier suppliers = 5;
+   */
+  suppliers: Supplier[];
 };
 
 /**
@@ -61,7 +71,7 @@ export const PushRequestSchema: GenMessage<PushRequest> = /*@__PURE__*/
  */
 export type RejectedRecord = Message<"dental.v1.RejectedRecord"> & {
   /**
-   * Patient.id, Treatment.id, MedicalAlert.id or Appointment.id.
+   * Patient.id, Treatment.id, MedicalAlert.id, Appointment.id or Supplier.id.
    *
    * @generated from field: bytes id = 1;
    */
@@ -76,12 +86,31 @@ export type RejectedRecord = Message<"dental.v1.RejectedRecord"> & {
    *   account (an unknown recorded_by is not rejected: the record is stored without it);
    * - "other_clinic": the treatment or appointment id belongs to another clinic's
    *   treatment or appointment;
+   * - "treatment_type_required": the treatment has no treatment_type_id, and may
+   *   not be without one (see Treatment.treatment_type_id);
+   * - "unknown_treatment_type": Treatment.treatment_type_id is not a TreatmentType.id;
    * - "entry_mismatch": MedicalAlert.entry_id is an alert of another patient, or
-   *   MedicalAlert.id is already a version of another alert.
+   *   MedicalAlert.id is already a version of another alert;
+   * - "unknown_city": Supplier.city_id is not a City.id;
+   * - "invalid_supplier_name": Supplier.name has nothing left as a name key (e.g.
+   *   only tatweels);
+   * - "supplier_mobile_taken", "supplier_landline_taken", "supplier_name_taken":
+   *   the supplier would be the same as another one (see SupplierService), by its
+   *   mobile, its landline or its name and city; existing_id names that one. When
+   *   several match, mobile comes before landline, and landline before name. A
+   *   rejected change of a supplier leaves the server's details as they are.
    *
    * @generated from field: string reason = 2;
    */
   reason: string;
+
+  /**
+   * For the supplier_*_taken reasons: the Supplier.id of the existing supplier
+   * (16 bytes). Empty otherwise.
+   *
+   * @generated from field: bytes existing_id = 3;
+   */
+  existingId: Uint8Array;
 };
 
 /**
@@ -180,6 +209,26 @@ export type PullResponse = Message<"dental.v1.PullResponse"> & {
    * @generated from field: repeated dental.v1.Appointment appointments = 6;
    */
   appointments: Appointment[];
+
+  /**
+   * Suppliers the clinic is linked to that changed, or that it was just linked to;
+   * and tombstones (deleted_at) of those it stopped using.
+   *
+   * @generated from field: repeated dental.v1.Supplier suppliers = 7;
+   */
+  suppliers: Supplier[];
+
+  /**
+   * Treatment types created or changed by the administrators, inactive ones
+   * included: each replaces what the installation had for its id. A pull from
+   * revision 0 sends the whole list. Store them before the treatments of the same
+   * response. A treatment can still arrive in an earlier page than its type (when
+   * the type changed after the treatment was recorded), so do not require the type
+   * to be there until has_more is false.
+   *
+   * @generated from field: repeated dental.v1.TreatmentType treatment_types = 8;
+   */
+  treatmentTypes: TreatmentType[];
 };
 
 /**
@@ -205,6 +254,11 @@ export const PullResponseSchema: GenMessage<PullResponse> = /*@__PURE__*/
  *   latest. Versions never change.
  * - Appointments belong to the clinic that booked them; only that clinic's
  *   installations receive or change them.
+ * - Suppliers (Supplier) are shared by every clinic linked to them: a clinic gets
+ *   the suppliers it has sent itself, until it stops using them (see SupplierService).
+ * - Treatment types (TreatmentType) are kept by the administrators and are the same
+ *   for every clinic: every installation gets all of them, and is never sent them
+ *   in Push.
  * - The latest change wins (by `updated_at`), record by record.
  * - Financial data is never synced: these messages have no field for it.
  *

@@ -27,6 +27,12 @@ const REASONS: Record<string, ParseKeys> = {
   renewal_queued: "errors.renewalQueued",
   payment_account_not_found: "errors.paymentAccountNotFound",
   patient_not_found: "errors.patientNotFound",
+  // CreateTreatmentType and UpdateTreatmentType. Names are compared loosely (case,
+  // repeated spaces, Arabic/Persian letter variants, ZWNJ, tatweel, Persian digits);
+  // "invalid" means nothing is left of the name once those are set aside.
+  treatment_type_not_found: "errors.treatmentTypeNotFound",
+  treatment_type_name_taken: "errors.treatmentTypeNameTaken",
+  invalid_treatment_type_name: "errors.invalidTreatmentTypeName",
   // SetInstallationOfflineAccess: the device was deleted meanwhile.
   installation_not_found: "errors.installationNotFound",
   // SetUserDoctor: a doctor needs a medical council code, and no two accounts share one.

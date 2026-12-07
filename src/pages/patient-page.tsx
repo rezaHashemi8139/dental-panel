@@ -86,6 +86,7 @@ export function PatientPage() {
         </CardHeader>
         <CardContent>
           <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <Detail label={t("patients.columns.fatherName")}>{patient.fatherName || t("common.empty")}</Detail>
             <Detail label={t("patients.columns.phone")} ltr>
               {patient.phone || t("common.empty")}
             </Detail>

@@ -127,6 +127,12 @@ export function PatientsPage() {
                       >
                         {patient.firstName} {patient.lastName}
                       </Link>
+                      {/* Under the name rather than in a column of its own: the table is already wide. */}
+                      {patient.fatherName && (
+                        <span className="block text-xs text-muted-foreground">
+                          {t("patients.fatherName", { name: patient.fatherName })}
+                        </span>
+                      )}
                     </TableCell>
                     <TableCell>
                       <span dir="ltr">{fromPersonIdentity(patient.identity) ?? t("common.empty")}</span>

@@ -58,7 +58,14 @@ export function TreatmentsTable({ records }: { records: readonly TreatmentRecord
                 <span dir="ltr">{treatment.tooth || empty}</span>
               </TableCell>
               <TableCell className="max-w-72 whitespace-normal">
-                <span className={cn("font-medium", deleted && "line-through")}>{treatment.procedure}</span>
+                {/* The treatment type, with the procedure as optional extra detail. Older
+                    treatments have no type, only a procedure. */}
+                <span className={cn("block font-medium", deleted && "line-through")}>
+                  {record.treatmentTypeName || treatment.procedure || empty}
+                </span>
+                {record.treatmentTypeName && treatment.procedure && (
+                  <span className="block text-xs text-muted-foreground">{treatment.procedure}</span>
+                )}
                 {treatment.deletedAt && (
                   <span className="mt-1 flex flex-wrap items-center gap-1 text-xs">
                     <Badge variant="destructive">{t("patient.treatments.deleted")}</Badge>
