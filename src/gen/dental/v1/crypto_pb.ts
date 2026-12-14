@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file dental/v1/crypto.proto.
  */
 export const file_dental_v1_crypto: GenFile = /*@__PURE__*/
-  fileDesc("ChZkZW50YWwvdjEvY3J5cHRvLnByb3RvEglkZW50YWwudjEiXAoJU2VhbGVkQm94EhkKEXNlcnZlcl9wdWJsaWNfa2V5GAEgASgMEg0KBW5vbmNlGAIgASgMEhIKCmNpcGhlcnRleHQYAyABKAwSEQoJc2lnbmF0dXJlGAQgASgMIk4KDERhdGFiYXNlS2V5cxIXCg9jdXJyZW50X3ZlcnNpb24YASABKA0SEwoLY3VycmVudF9rZXkYAiABKAwSEAoIbmV4dF9rZXkYAyABKAwizgEKDE9mZmxpbmVHcmFudBIXCg9pbnN0YWxsYXRpb25faWQYASABKAwSDwoHdXNlcl9pZBgCIAEoDBIQCgh1c2VybmFtZRgDIAEoCRIRCglmdWxsX25hbWUYBCABKAkSEAoIaXNfYWRtaW4YBSABKAgSLQoJaXNzdWVkX2F0GAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIuCgpleHBpcmVzX2F0GAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCI2ChJTaWduZWRPZmZsaW5lR3JhbnQSDQoFZ3JhbnQYASABKAwSEQoJc2lnbmF0dXJlGAIgASgMYgZwcm90bzM", [file_google_protobuf_timestamp]);
+  fileDesc("ChZkZW50YWwvdjEvY3J5cHRvLnByb3RvEglkZW50YWwudjEiXAoJU2VhbGVkQm94EhkKEXNlcnZlcl9wdWJsaWNfa2V5GAEgASgMEg0KBW5vbmNlGAIgASgMEhIKCmNpcGhlcnRleHQYAyABKAwSEQoJc2lnbmF0dXJlGAQgASgMIk4KDERhdGFiYXNlS2V5cxIXCg9jdXJyZW50X3ZlcnNpb24YASABKA0SEwoLY3VycmVudF9rZXkYAiABKAwSEAoIbmV4dF9rZXkYAyABKAwizgEKDE9mZmxpbmVHcmFudBIXCg9pbnN0YWxsYXRpb25faWQYASABKAwSDwoHdXNlcl9pZBgCIAEoDBIQCgh1c2VybmFtZRgDIAEoCRIRCglmdWxsX25hbWUYBCABKAkSEAoIaXNfYWRtaW4YBSABKAgSLQoJaXNzdWVkX2F0GAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIuCgpleHBpcmVzX2F0GAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCI2ChJTaWduZWRPZmZsaW5lR3JhbnQSDQoFZ3JhbnQYASABKAwSEQoJc2lnbmF0dXJlGAIgASgMItQBCg9QZWVyQ2VydGlmaWNhdGUSEQoJY2xpbmljX2lkGAEgASgMEhcKD2luc3RhbGxhdGlvbl9pZBgCIAEoDBIPCgd1c2VyX2lkGAMgASgMEhEKCWZ1bGxfbmFtZRgEIAEoCRISCgpwdWJsaWNfa2V5GAUgASgMEi0KCWlzc3VlZF9hdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKZXhwaXJlc19hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiPwoVU2lnbmVkUGVlckNlcnRpZmljYXRlEhMKC2NlcnRpZmljYXRlGAEgASgMEhEKCXNpZ25hdHVyZRgCIAEoDGIGcHJvdG8z", [file_google_protobuf_timestamp]);
 
 /**
  * Data encrypted to a one-time X25519 key of the client, on top of TLS.
@@ -211,4 +211,95 @@ export type SignedOfflineGrant = Message<"dental.v1.SignedOfflineGrant"> & {
  */
 export const SignedOfflineGrantSchema: GenMessage<SignedOfflineGrant> = /*@__PURE__*/
   messageDesc(file_dental_v1_crypto, 3);
+
+/**
+ * Proves to other installations of the same clinic on the local network who a
+ * logged-in user is (the desktop app's LAN messaging). Issued with every offline
+ * grant, for the X25519 key pair the app made for that login; only the holder of
+ * its private key can complete the handshake with it, so a copied certificate is
+ * useless.
+ *
+ * @generated from message dental.v1.PeerCertificate
+ */
+export type PeerCertificate = Message<"dental.v1.PeerCertificate"> & {
+  /**
+   * 16 raw UUID bytes.
+   *
+   * @generated from field: bytes clinic_id = 1;
+   */
+  clinicId: Uint8Array;
+
+  /**
+   * 16 raw UUID bytes.
+   *
+   * @generated from field: bytes installation_id = 2;
+   */
+  installationId: Uint8Array;
+
+  /**
+   * 16 raw UUID bytes.
+   *
+   * @generated from field: bytes user_id = 3;
+   */
+  userId: Uint8Array;
+
+  /**
+   * @generated from field: string full_name = 4;
+   */
+  fullName: string;
+
+  /**
+   * The user's X25519 public key on this installation (32 bytes).
+   *
+   * @generated from field: bytes public_key = 5;
+   */
+  publicKey: Uint8Array;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp issued_at = 6;
+   */
+  issuedAt?: Timestamp | undefined;
+
+  /**
+   * The same as the offline grant issued with it.
+   *
+   * @generated from field: google.protobuf.Timestamp expires_at = 7;
+   */
+  expiresAt?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message dental.v1.PeerCertificate.
+ * Use `create(PeerCertificateSchema)` to create a new message.
+ */
+export const PeerCertificateSchema: GenMessage<PeerCertificate> = /*@__PURE__*/
+  messageDesc(file_dental_v1_crypto, 4);
+
+/**
+ * @generated from message dental.v1.SignedPeerCertificate
+ */
+export type SignedPeerCertificate = Message<"dental.v1.SignedPeerCertificate"> & {
+  /**
+   * A serialized PeerCertificate. Kept as bytes so the signature covers exactly what was signed.
+   *
+   * @generated from field: bytes certificate = 1;
+   */
+  certificate: Uint8Array;
+
+  /**
+   * Ed25519 signature (64 bytes), with the same server key as SignedOfflineGrant, over
+   *   "dental/peer-certificate/v1" || certificate
+   * so it can never pass for the signature of an offline grant or a sealed box.
+   *
+   * @generated from field: bytes signature = 2;
+   */
+  signature: Uint8Array;
+};
+
+/**
+ * Describes the message dental.v1.SignedPeerCertificate.
+ * Use `create(SignedPeerCertificateSchema)` to create a new message.
+ */
+export const SignedPeerCertificateSchema: GenMessage<SignedPeerCertificate> = /*@__PURE__*/
+  messageDesc(file_dental_v1_crypto, 5);
 

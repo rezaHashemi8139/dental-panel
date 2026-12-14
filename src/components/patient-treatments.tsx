@@ -4,6 +4,7 @@ import { ClipboardListIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { TreatmentRecord } from "@/gen/dental/v1/patient_pb";
 import { useFormat } from "@/lib/format";
+import { parseToothCodes } from "@/lib/teeth";
 import { uuidToString } from "@/lib/uuid";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -54,8 +55,10 @@ export function TreatmentsTable({ records }: { records: readonly TreatmentRecord
           return (
             <TableRow key={uuidToString(treatment.id)} className={cn("align-top", deleted && "text-muted-foreground")}>
               <TableCell>{format.dateTime(treatment.performedAt)}</TableCell>
-              <TableCell>
-                <span dir="ltr">{treatment.tooth || empty}</span>
+              <TableCell className="max-w-40 whitespace-normal">
+                {/* FDI codes ("11,12,21") are spaced so they wrap; anything else, such as
+                    free text from older versions, is shown as it is. */}
+                <span dir="ltr">{(parseToothCodes(treatment.tooth)?.join(", ") ?? treatment.tooth) || empty}</span>
               </TableCell>
               <TableCell className="max-w-72 whitespace-normal">
                 {/* The treatment type, with the procedure as optional extra detail. Older
