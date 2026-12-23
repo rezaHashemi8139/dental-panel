@@ -66,7 +66,8 @@ export function AiSetupMissing({ missing }: { missing: AiSetupItem[] }) {
 
 /**
  * What needs an administrator's attention, the serious ones first. `missing` are the
- * settings without which every request is refused; they are named instead of only counted.
+ * settings without which every request is refused; they are named instead of only counted,
+ * and without any dollar rate there is no earlier one in use to warn about.
  */
 export function AiAlerts({ alerts, missing }: { alerts: AiAlert[]; missing: AiSetupItem[] }) {
   const { t } = useTranslation();
@@ -74,6 +75,9 @@ export function AiAlerts({ alerts, missing }: { alerts: AiAlert[]; missing: AiSe
 
   const shown = alerts
     .filter((alert) => alert.kind !== AiAlertKind.SETUP_INCOMPLETE || missing.length === 0)
+    .filter(
+      (alert) => alert.kind !== AiAlertKind.RATE_NOT_SET_THIS_MONTH || !missing.includes(AiSetupItem.EXCHANGE_RATE),
+    )
     // A kind this panel does not know yet still shows, with a general text.
     .map((alert) => ({ alert, ...(ALERTS[alert.kind] ?? { text: "ai.alerts.other" as const, serious: false }) }))
     .sort((a, b) => Number(b.serious ?? false) - Number(a.serious ?? false));

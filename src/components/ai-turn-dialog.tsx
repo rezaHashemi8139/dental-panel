@@ -113,9 +113,13 @@ export function AiTurnDialog({ turn, onClose }: { turn: GetAiTurnResponse; onClo
                     </TableCell>
                     <TableCell>{format.number(decision.candidates)}</TableCell>
                     <TableCell>
-                      <span dir="ltr" className="font-mono text-xs">
-                        {[decision.category, decision.reasonCode].filter(Boolean).join(" · ") || t("common.empty")}
-                      </span>
+                      {decision.reasonCode === "fixed" ? (
+                        t("ai.routing.fixed")
+                      ) : (
+                        <span dir="ltr" className="font-mono text-xs">
+                          {[decision.category, decision.reasonCode].filter(Boolean).join(" · ") || t("common.empty")}
+                        </span>
+                      )}
                     </TableCell>
                   </TableRow>
                 ))}
