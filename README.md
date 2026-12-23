@@ -52,7 +52,8 @@ A part of the AI pages the server does not have yet says so quietly. Costs and p
 5. `/ai/providers`: turn the provider on, check the connection and refresh the model list.
 6. `/ai/models`: turn on the models that may answer (new ones arrive turned off; one for voice also needs its audio
    format); then see in `/ai/providers` that every kind of request has a model.
-7. `/subscriptions/$id`: turn AI on for the owner.
+7. `/subscriptions/$id`: turn AI on for the owner. **For now only for the test owner:** the panel does not stop you from
+   turning on a real one.
 8. The owner accepts it for each clinic in the desktop app. The panel cannot do this for them.
 
 - **React** 19, **TypeScript**, **Vite**

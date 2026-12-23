@@ -81,12 +81,11 @@ export function AiModelsPage() {
   const format = useFormat();
   const navigate = useNavigate();
   const { search, list, enabled, providers, routing, aiEnabled } = modelsRoute.useLoaderData();
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [open, setOpen] = useState<AiModel | null>(null);
   const query = search.q ?? "";
   const filtered = !!(search.q || search.vendor || search.capability || search.state);
   const change = (next: AiModelsSearch) =>
     void navigate({ to: "/ai/models", search: { ...search, page: undefined, ...next } });
-  const open = list?.models.find((model) => uuidToString(model.id) === openId);
 
   return (
     <ListPage>
@@ -159,7 +158,7 @@ export function AiModelsPage() {
                           variant="link"
                           className="h-auto max-w-64 justify-start p-0 text-foreground"
                           title={model.modelId}
-                          onClick={() => setOpenId(uuidToString(model.id))}
+                          onClick={() => setOpen(model)}
                         >
                           <span dir="ltr" className="truncate font-mono text-xs">
                             {model.modelId}
@@ -203,7 +202,7 @@ export function AiModelsPage() {
           models={enabled}
           providers={providers}
           routing={routing}
-          onOpenChange={(next) => !next && setOpenId(null)}
+          onOpenChange={(next) => !next && setOpen(null)}
         />
       )}
     </ListPage>

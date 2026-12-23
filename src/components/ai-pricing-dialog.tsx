@@ -100,9 +100,10 @@ export function AiPricingDialog({ target, terms, scheduled, onOpenChange }: AiPr
   const [owner, setOwner] = useState(target.kind === "owner" ? target.owner : null);
   const [canceled, setCanceled] = useState(scheduled);
   const [preview, setPreview] = useState<PreviewState>({ kind: "waiting", belowCost: false });
-  // The server refused to sell below cost without a confirmation.
-  const [refusedBelowCost, setRefusedBelowCost] = useState(false);
-  const [confirmed, setConfirmed] = useState(false);
+  // The price the server refused as below cost, and the one confirmed to be below cost:
+  // another price has to be confirmed again.
+  const [refusedPrice, setRefusedPrice] = useState<string | null>(null);
+  const [confirmedPrice, setConfirmedPrice] = useState<string | null>(null);
   // The custom rates confirmed without an example; other rates have to be confirmed again.
   const [confirmedRates, setConfirmedRates] = useState<string | null>(null);
   const {
@@ -119,9 +120,11 @@ export function AiPricingDialog({ target, terms, scheduled, onOpenChange }: AiPr
   const values = watch();
   const valid = aiPricingSchema.safeParse({ ...values, reason: "-" });
   const start = values.start === "later" ? parsePersianDateTime(values.startDate, values.startTime) : null;
+  const price = valid.success ? JSON.stringify(toTerms(valid.data)) : null;
+  const confirmed = price !== null && confirmedPrice === price;
   const belowCost =
     preview.belowCost ||
-    refusedBelowCost ||
+    (price !== null && refusedPrice === price) ||
     (values.mode === "markup" && Number(values.markupPercent) < 0) ||
     (values.mode === "multiplier" && values.multiplier.trim() !== "" && Number(values.multiplier) < 1);
 
@@ -160,7 +163,7 @@ export function AiPricingDialog({ target, terms, scheduled, onOpenChange }: AiPr
       await router.invalidate({ sync: true });
       onOpenChange(false);
     } catch (e) {
-      if (hasReason(e, "ai_price_below_cost")) setRefusedBelowCost(true);
+      if (hasReason(e, "ai_price_below_cost")) setRefusedPrice(price);
       setError(toMessage(e));
     }
   }
@@ -331,7 +334,7 @@ export function AiPricingDialog({ target, terms, scheduled, onOpenChange }: AiPr
                         id="pricing-below-cost"
                         className="mt-0.5"
                         checked={confirmed}
-                        onCheckedChange={setConfirmed}
+                        onCheckedChange={(checked) => setConfirmedPrice(checked ? price : null)}
                       />
                       <Label htmlFor="pricing-below-cost" className="leading-normal">
                         {t("ai.pricing.dialog.belowCost")}

@@ -110,7 +110,7 @@ export function AiProvidersPage() {
               action={editing.action}
               provider={editing.provider}
               providers={providers}
-              models={models ?? []}
+              models={models}
               routing={routing}
               onOpenChange={(open) => !open && setEditing(null)}
             />
@@ -261,7 +261,7 @@ interface RoutingCardProps {
 /** For each kind of request: how its model is chosen, and which one would answer now. */
 function RoutingCard({ routing, models, providers }: RoutingCardProps) {
   const { t } = useTranslation();
-  const [editing, setEditing] = useState<{ task: TaskName; route: AiRoute } | null>(null);
+  const [editing, setEditing] = useState<{ task: TaskName; route: AiRoute; decisionEnabled: boolean } | null>(null);
   const anyUsable = providers.some(isUsable);
 
   function modelName(id: Uint8Array) {
@@ -333,7 +333,11 @@ function RoutingCard({ routing, models, providers }: RoutingCardProps) {
                   <TableCell>{modelName(route.fallbackModelId)}</TableCell>
                   <TableCell>
                     <div className="flex justify-end">
-                      <Button variant="ghost" size="sm" onClick={() => setEditing({ task, route })}>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setEditing({ task, route, decisionEnabled: routing.decisionEngineEnabled })}
+                      >
                         <PencilIcon data-icon="inline-start" />
                         {t("settings.edit")}
                       </Button>
@@ -349,7 +353,7 @@ function RoutingCard({ routing, models, providers }: RoutingCardProps) {
         <AiRouteDialog
           task={editing.task}
           route={editing.route}
-          decisionEnabled={routing.decisionEngineEnabled}
+          decisionEnabled={editing.decisionEnabled}
           models={models}
           providers={providers}
           onOpenChange={(open) => !open && setEditing(null)}

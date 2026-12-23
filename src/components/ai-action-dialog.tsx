@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "@tanstack/react-router";
 import { LoaderCircleIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { toMessage } from "@/api/errors";
+import { ChangedMeanwhileError, toMessage } from "@/api/errors";
 import { aiReasonSchema, type AiReasonValues } from "@/auth/schemas";
 import { translateMessage, type Message } from "@/i18n/message";
 import { fieldError } from "@/lib/form";
@@ -55,6 +55,8 @@ export function AiActionDialog({
   const { t } = useTranslation();
   const router = useRouter();
   const [error, setError] = useState<Message | null>(null);
+  // The dialog shows an old state: it can only be closed, and the page then loads the new one.
+  const [outdated, setOutdated] = useState(false);
   const {
     register,
     handleSubmit,
@@ -68,12 +70,18 @@ export function AiActionDialog({
       await router.invalidate({ sync: true });
       onOpenChange(false);
     } catch (e) {
+      setOutdated(e instanceof ChangedMeanwhileError);
       setError(toMessage(e));
     }
   }
 
+  function close() {
+    if (outdated) void router.invalidate();
+    onOpenChange(false);
+  }
+
   return (
-    <Dialog open onOpenChange={(next) => !isSubmitting && onOpenChange(next)}>
+    <Dialog open onOpenChange={(next) => !next && !isSubmitting && close()}>
       <DialogContent className={cn("max-h-[calc(100svh-2rem)] overflow-y-auto", wide ? "sm:max-w-2xl" : "sm:max-w-md")}>
         <form className="flex flex-col gap-4" onSubmit={handleSubmit(submit)} noValidate>
           <DialogHeader>
@@ -98,10 +106,14 @@ export function AiActionDialog({
           />
 
           <DialogFooter>
-            <Button type="button" variant="outline" disabled={isSubmitting} onClick={() => onOpenChange(false)}>
+            <Button type="button" variant="outline" disabled={isSubmitting} onClick={close}>
               {t("common.cancel")}
             </Button>
-            <Button type="submit" variant={destructive ? "destructive" : "default"} disabled={isSubmitting || blocked}>
+            <Button
+              type="submit"
+              variant={destructive ? "destructive" : "default"}
+              disabled={isSubmitting || blocked || outdated}
+            >
               {isSubmitting && <LoaderCircleIcon className="animate-spin" />}
               {isSubmitting ? t("ai.saving") : submitLabel}
             </Button>

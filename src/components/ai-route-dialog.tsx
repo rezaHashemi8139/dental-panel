@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { adminClient } from "@/api/client";
+import { ChangedMeanwhileError } from "@/api/errors";
 import { AiRouteMode, type AiModel, type AiProvider, type AiRoute } from "@/gen/dental/v1/admin_ai_pb";
 import { modelProblem } from "@/lib/ai-models";
 import type { TaskName } from "@/lib/ai-usage";
@@ -15,12 +16,27 @@ const NONE = "none";
 
 interface AiRouteDialogProps {
   task: TaskName;
+  /** As it was when the dialog was opened, like `decisionEnabled`. */
   route: AiRoute;
   /** Whether the decision engine is on; only for its own route. */
   decisionEnabled: boolean;
   models: AiModel[];
   providers: AiProvider[];
   onOpenChange: (open: boolean) => void;
+}
+
+/**
+ * Refuses when the route is no longer the one the dialog was opened with: a save replaces all of
+ * it, and would bring back what another administrator has just changed.
+ */
+async function checkUnchanged(opened: AiRoute, decisionEnabled: boolean) {
+  const { routes, decisionEngineEnabled } = await adminClient.getAiRouting({});
+  const newest = routes.find(({ task }) => task === opened.task);
+  const settings = ({ mode, fixedModelId, fallbackModelId }: AiRoute) =>
+    [mode, fixedModelId.join(), fallbackModelId.join()].join(";");
+  if (!newest || settings(newest) !== settings(opened) || decisionEngineEnabled !== decisionEnabled) {
+    throw new ChangedMeanwhileError();
+  }
 }
 
 /**
@@ -41,7 +57,8 @@ export function AiRouteDialog({ task, route, decisionEnabled, models, providers,
   };
   const blocked = (fixed && (!canUse(modelId) || modelId === fallbackId)) || (fallbackId !== NONE && !canUse(fallbackId));
 
-  function save(reason: string) {
+  async function save(reason: string) {
+    await checkUnchanged(route, decisionEnabled);
     const fixedModelId = fixed ? bytes(modelId) : undefined;
     if (isDecision) return adminClient.updateAiDecisionEngine({ enabled: fixed, modelId: fixedModelId, reason });
     return adminClient.updateAiRoute({

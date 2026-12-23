@@ -90,6 +90,9 @@ const REASONS: Record<string, ParseKeys> = {
   unavailable: "errors.serverUnavailable",
 };
 
+/** Another administrator changed what a dialog was opened with, so nothing was saved. */
+export class ChangedMeanwhileError extends Error {}
+
 /** Whether an API call failed with this reason (e.g. "user_not_found"). */
 export function hasReason(error: unknown, reason: string): boolean {
   return error instanceof ConnectError && error.rawMessage === reason;
@@ -114,8 +117,15 @@ export function isUnsupported(error: unknown): boolean {
   return error instanceof ConnectError && error.code === Code.Unimplemented;
 }
 
+/** Whether the server may have done what was asked although the call failed: its answer was lost, or it broke off. */
+export function isUncertain(error: unknown): boolean {
+  if (!(error instanceof ConnectError)) return true;
+  return [Code.Unknown, Code.Unavailable, Code.DeadlineExceeded, Code.Internal].includes(error.code);
+}
+
 /** Turns anything an API call threw into a message to show. */
 export function toMessage(error: unknown): Message {
+  if (error instanceof ChangedMeanwhileError) return { key: "errors.aiChangedMeanwhile" };
   if (!(error instanceof ConnectError)) {
     const details = error instanceof Error ? error.message : String(error);
     return { key: "errors.unknown", params: { details } };

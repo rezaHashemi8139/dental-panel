@@ -4,8 +4,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "@tanstack/react-router";
 import { LoaderCircleIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { listAiCorrectionIds } from "@/api/ai";
 import { adminClient } from "@/api/client";
-import { toMessage } from "@/api/errors";
+import { isUncertain, toMessage } from "@/api/errors";
 import { aiAdjustmentSchema, type AiAdjustmentValues } from "@/auth/schemas";
 import { translateMessage, type Message } from "@/i18n/message";
 import { toAdjustmentKind } from "@/lib/ai-statement";
@@ -37,12 +38,20 @@ interface AiAdjustmentDialogProps {
 /**
  * Takes an amount off, or adds one to, the owner's oldest statement that is not finalized
  * yet; or gives the trial credit, once. The page reloads once saved.
+ *
+ * The server books what it is sent every time. So after a save that failed, the next one first
+ * looks for a credit or debit that was not there before: the first one may have been booked
+ * although its answer was lost.
  */
 export function AiAdjustmentDialog({ ownerId, ownerName, canGrantTrial, onOpenChange }: AiAdjustmentDialogProps) {
   const { t } = useTranslation();
   const format = useFormat();
   const router = useRouter();
   const [error, setError] = useState<Message | null>(null);
+  // The owner's credits and debits before the first save.
+  const [known, setKnown] = useState<Set<string> | null>(null);
+  const [uncertain, setUncertain] = useState(false);
+  const [booked, setBooked] = useState(false);
   const {
     register,
     control,
@@ -59,7 +68,16 @@ export function AiAdjustmentDialog({ ownerId, ownerName, canGrantTrial, onOpenCh
 
   async function submit(values: AiAdjustmentValues) {
     setError(null);
+    setUncertain(false);
+    let sent = false;
     try {
+      const ids = await listAiCorrectionIds(ownerId);
+      if (known && [...ids].some((id) => !known.has(id))) {
+        setBooked(true);
+        return;
+      }
+      setKnown(ids);
+      sent = true;
       await adminClient.createAiAdjustment({
         ownerId,
         kind: toAdjustmentKind(values.kind),
@@ -70,11 +88,18 @@ export function AiAdjustmentDialog({ ownerId, ownerName, canGrantTrial, onOpenCh
       onOpenChange(false);
     } catch (e) {
       setError(toMessage(e));
+      setUncertain(sent && isUncertain(e));
     }
   }
 
+  function close() {
+    // Something may have been booked, so the page is not to be trusted any more.
+    if (known) void router.invalidate();
+    onOpenChange(false);
+  }
+
   return (
-    <Dialog open onOpenChange={(next) => !isSubmitting && onOpenChange(next)}>
+    <Dialog open onOpenChange={(next) => !next && !isSubmitting && close()}>
       <DialogContent className="max-h-[calc(100svh-2rem)] overflow-y-auto sm:max-w-md">
         <form className="flex flex-col gap-4" onSubmit={handleSubmit(submit)} noValidate>
           <DialogHeader>
@@ -84,7 +109,15 @@ export function AiAdjustmentDialog({ ownerId, ownerName, canGrantTrial, onOpenCh
 
           {error && (
             <Alert variant="destructive">
-              <AlertDescription>{translateMessage(error)}</AlertDescription>
+              <AlertDescription>
+                <p>{translateMessage(error)}</p>
+                {uncertain && <p>{t("ai.adjustment.dialog.uncertain")}</p>}
+              </AlertDescription>
+            </Alert>
+          )}
+          {booked && (
+            <Alert variant="warning">
+              <AlertDescription>{t("ai.adjustment.dialog.booked")}</AlertDescription>
             </Alert>
           )}
 
@@ -131,10 +164,10 @@ export function AiAdjustmentDialog({ ownerId, ownerName, canGrantTrial, onOpenCh
           />
 
           <DialogFooter>
-            <Button type="button" variant="outline" disabled={isSubmitting} onClick={() => onOpenChange(false)}>
+            <Button type="button" variant="outline" disabled={isSubmitting} onClick={close}>
               {t("common.cancel")}
             </Button>
-            <Button type="submit" disabled={isSubmitting}>
+            <Button type="submit" disabled={isSubmitting || booked}>
               {isSubmitting && <LoaderCircleIcon className="animate-spin" />}
               {isSubmitting ? t("ai.saving") : t("ai.save")}
             </Button>

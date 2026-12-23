@@ -4,10 +4,11 @@ import { FormField } from "@/components/form-field";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
 /** Whether some kind of request would get no answer any more. */
-export const stopsRequests = (impacts: RouteImpact[]) => impacts.some(({ next }) => next === "stops");
+export const stopsRequests = (impacts: RouteImpact[] | null) => !!impacts?.some(({ next }) => next === "stops");
 
 interface AiRouteImpactProps {
-  impacts: RouteImpact[];
+  /** Null: which model answers what could not be loaded. */
+  impacts: RouteImpact[] | null;
   /** What has to be typed to confirm that some requests stop. */
   name: string;
   typed: string;
@@ -20,6 +21,13 @@ interface AiRouteImpactProps {
  */
 export function AiRouteImpact({ impacts, name, typed, onType }: AiRouteImpactProps) {
   const { t } = useTranslation();
+  if (!impacts) {
+    return (
+      <Alert variant="warning">
+        <AlertDescription>{t("ai.impact.unknown")}</AlertDescription>
+      </Alert>
+    );
+  }
   if (impacts.length === 0) return <p className="text-sm text-muted-foreground">{t("ai.impact.none")}</p>;
   const stops = stopsRequests(impacts);
   return (

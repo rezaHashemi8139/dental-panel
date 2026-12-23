@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { listAllAiModels } from "@/api/ai";
 import { adminClient } from "@/api/client";
-import { toMessage, unlessUnsupported } from "@/api/errors";
+import { ChangedMeanwhileError, toMessage, unlessUnsupported } from "@/api/errors";
 import type { AiModel, AiModelPrice, AiProvider, GetAiRoutingResponse } from "@/gen/dental/v1/admin_ai_pb";
 import { translateMessage, type Message } from "@/i18n/message";
 import { AUDIO_FORMATS, CAPABILITY_NAMES, routeImpacts, support } from "@/lib/ai-models";
@@ -18,12 +19,36 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 
 interface AiModelDialogProps {
+  /** As it was when the dialog was opened; it stays that one while the dialog is open. */
   model: AiModel;
   /** At least every model that is switched on. */
   models: AiModel[];
   providers: AiProvider[];
   routing: GetAiRoutingResponse | null;
   onOpenChange: (open: boolean) => void;
+}
+
+const sameFormats = (a: string[], b: string[]) => [...a].sort().join() === [...b].sort().join();
+
+/**
+ * Saves what was changed in the dialog. The server replaces both settings, so the model is read
+ * again just before: a page that was opened earlier must not switch it back on. Switching it off
+ * is never held up by somebody else's change.
+ */
+async function updateModel(opened: AiModel, enabled: boolean, formats: string[], reason: string) {
+  // GetAiModel would be enough, but not every server has it yet.
+  const found = await listAllAiModels(undefined, opened.modelId.slice(0, 100));
+  const newest = found?.find((model) => uuidToString(model.id) === uuidToString(opened.id));
+  const switchesOff = opened.enabled && !enabled;
+  const unchanged =
+    newest?.enabled === opened.enabled && sameFormats(newest.acceptedAudioFormats, opened.acceptedAudioFormats);
+  if (!newest || (!unchanged && !switchesOff)) throw new ChangedMeanwhileError();
+  await adminClient.updateAiModel({
+    id: opened.id,
+    enabled,
+    acceptedAudioFormats: sameFormats(formats, opened.acceptedAudioFormats) ? newest.acceptedAudioFormats : formats,
+    reason,
+  });
 }
 
 /** One model in full; switches it on or off and says which recordings it may get. Mounted only while open. */
@@ -35,10 +60,9 @@ export function AiModelDialog({ model, models, providers, routing, onOpenChange 
   const [typed, setTyped] = useState("");
   const isTranscription = model.mode === "transcription";
   const losesAudio = isTranscription && model.acceptedAudioFormats.length > 0 && formats.length === 0;
-  const changed =
-    enabled !== model.enabled || [...formats].sort().join() !== [...model.acceptedAudioFormats].sort().join();
-  const impacts =
-    routing && model.enabled && (!enabled || losesAudio) ? routeImpacts(routing, models, providers, [model]) : [];
+  const changed = enabled !== model.enabled || !sameFormats(formats, model.acceptedAudioFormats);
+  const switchesOff = model.enabled && (!enabled || losesAudio);
+  const impacts = routing && routeImpacts(routing, models, providers, [model]);
 
   const uses = (routing?.routes ?? []).flatMap((route) => {
     const task = fromTask(route.task);
@@ -55,10 +79,8 @@ export function AiModelDialog({ model, models, providers, routing, onOpenChange 
       description={t("ai.models.dialogDescription", { vendor: model.ownedBy || t("common.empty") })}
       submitLabel={t("ai.save")}
       destructive={!enabled && model.enabled}
-      blocked={!changed || (stopsRequests(impacts) && typed.trim() !== model.modelId)}
-      onSubmit={(reason) =>
-        adminClient.updateAiModel({ id: model.id, enabled, acceptedAudioFormats: formats, reason })
-      }
+      blocked={!changed || (switchesOff && stopsRequests(impacts) && typed.trim() !== model.modelId)}
+      onSubmit={(reason) => updateModel(model, enabled, formats, reason)}
       onOpenChange={onOpenChange}
     >
       <dl className="grid gap-4 sm:grid-cols-3">
@@ -134,7 +156,7 @@ export function AiModelDialog({ model, models, providers, routing, onOpenChange 
           </AlertDescription>
         </Alert>
       )}
-      {model.enabled && (!enabled || losesAudio) && (
+      {switchesOff && (
         <AiRouteImpact impacts={impacts} name={model.modelId} typed={typed} onType={setTyped} />
       )}
     </AiActionDialog>
