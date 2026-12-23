@@ -37,7 +37,8 @@ Web panel for the system administrators of the dental server (`../dental-server`
   model answers each kind of request. The provider key is set only in the server's environment; the panel shows
   whether it is there, never the key.
 - **AI models** (`/ai/models`): what each model can do and costs, and which ones may answer clinics.
-- **AI limits** (`/ai/limits`): the switch for everybody, the dollar rate, budgets, spend alarm and other limits.
+- **AI limits** (`/ai/limits`): the switch for everybody, the dollar rate, budgets, spend alarm and other limits, and
+  whether AvalAI's account lost only the money the server knows about.
 - **AI of one owner**: a card on the subscription's page (`/subscriptions/$id`) with the switch, budget, price,
   consent of each clinic and last statements.
 
@@ -45,14 +46,18 @@ A part of the AI pages the server does not have yet says so quietly. Costs and p
 
 ### Turning AI on for the first time
 
-1. Put the provider key in the server's environment and restart the server.
+Update and start the server first, then the panel: an older server ignores the ID of a credit or debit and would book
+every retry.
+
+1. In the server's environment, set the provider key and `AI_ALLOWED_CLINICS`: the ID of the only clinic that may use AI,
+   the last part of its page's address (`/clinics/<id>`). Restart the server.
 2. `/ai/limits`: set the monthly budget, the daily cost cap, the three amounts of the spend alarm and the dollar rate.
 3. `/ai/pricing`: set the profit.
 4. `/ai/limits`: turn AI on for everybody. Owners stay off until step 7.
 5. `/ai/providers`: turn the provider on, check the connection and refresh the model list.
 6. `/ai/models`: turn on the models that may answer (new ones arrive turned off; one for voice also needs its audio
-   format); then choose a fixed model in `/ai/providers` for both kinds of chat. The server does not answer yet while a
-   chat is on automatic, although the page names a model.
+   format). For the first clinic turn on exactly one; all other models must be off, also those from earlier. Choose it in
+   `/ai/providers` as the fixed model for both kinds of chat.
 7. `/subscriptions/$id`: turn AI on for the owner. **For now only for the test owner:** the panel does not stop you from
    turning on a real one.
 8. The owner accepts it for each clinic in the desktop app. The panel cannot do this for them.
@@ -109,7 +114,9 @@ pnpm check-locales       # every language file has every key of fa.json, same pl
 `pnpm build` produces static files in `dist/`. The panel calls the API on **its own origin**
 (the server sends no CORS headers), so serve it behind a web server that:
 
-- forwards every path starting with `/dental.v1.` to the dental server, and
+- forwards every path starting with `/dental.v1.` to the dental server,
+- waits up to 17 minutes for the answer of `/dental.v1.AdminService/RunAiSpendCheck` only (a check of AvalAI's account
+  answers when it is over; one that is cut off stores nothing), and
 - serves `dist/` for everything else, falling back to `dist/index.html` (the panel uses real URLs such as `/home`).
 
 Use HTTPS: the session's JWT is a `Secure` cookie (browsers only send it over HTTPS, or to

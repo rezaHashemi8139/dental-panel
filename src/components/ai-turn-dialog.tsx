@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "@tanstack/react-router";
+import type { ParseKeys } from "i18next";
 import { useTranslation } from "react-i18next";
 import { adminClient } from "@/api/client";
 import { toMessage } from "@/api/errors";
@@ -29,6 +30,14 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+
+/** Why the rules chose a model (`reason_code`); one that is not here shows as it is. */
+const ROUTING_REASONS: Record<string, ParseKeys> = {
+  fixed: "ai.routing.fixed",
+  automatic: "ai.routing.automatic",
+  automatic_fixed_not_listed: "ai.turn.routing.fixedNotListed",
+  fallback_fixed_not_eligible: "ai.turn.routing.fixedNotEligible",
+};
 
 /**
  * One request of a user in full: every use of AvalAI it took, how its models were chosen,
@@ -113,8 +122,8 @@ export function AiTurnDialog({ turn, onClose }: { turn: GetAiTurnResponse; onClo
                     </TableCell>
                     <TableCell>{format.number(decision.candidates)}</TableCell>
                     <TableCell>
-                      {decision.reasonCode === "fixed" ? (
-                        t("ai.routing.fixed")
+                      {ROUTING_REASONS[decision.reasonCode] ? (
+                        t(ROUTING_REASONS[decision.reasonCode])
                       ) : (
                         <span dir="ltr" className="font-mono text-xs">
                           {[decision.category, decision.reasonCode].filter(Boolean).join(" · ") || t("common.empty")}

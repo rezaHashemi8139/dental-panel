@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { getRouteApi } from "@tanstack/react-router";
 import { PencilIcon, PowerIcon, TriangleAlertIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -7,18 +7,22 @@ import { adminClient } from "@/api/client";
 import { unlessUnsupported } from "@/api/errors";
 import {
   AiSetupItem,
+  AiSpendCheckOutcome,
   AiSwitchActor,
   type AiLimits,
   type AiSpendCheck,
+  type GetAiSpendCheckResponse,
   type ListAiExchangeRatesResponse,
 } from "@/gen/dental/v1/admin_ai_pb";
 import { LIMIT_GROUPS, LIMITS, limitValue, type LimitGroup, type LimitName } from "@/lib/ai-limits";
 import { currentMonth, persianDate } from "@/lib/ai-month";
+import { isNonZero } from "@/lib/decimal";
 import { useFormat } from "@/lib/format";
 import { AiSetupMissing } from "@/components/ai-alerts";
 import { AiExchangeRateDialog } from "@/components/ai-exchange-rate-dialog";
 import { AiLimitsDialog } from "@/components/ai-limits-dialog";
 import { AiNotAvailable } from "@/components/ai-not-available";
+import { AiSpendCheckCard } from "@/components/ai-spend-check-card";
 import { AiSwitchDialog } from "@/components/ai-switch-dialog";
 import { Detail } from "@/components/detail";
 import { ListFilters, ListPage } from "@/components/list-page";
@@ -33,22 +37,52 @@ const limitsRoute = getRouteApi("/app/ai/limits");
 /** The dollar rate is set once a month, so this is a year of them. */
 const RATES_SHOWN = 12;
 
+/** Of the spend checks with a finding of their own; more are asked for, because most alerts only repeat an older one. */
+const CHECKS_SHOWN = 10;
+const CHECKS_ASKED = 100;
+
 export interface AiLimitsData {
   /** Each is null while the server does not have it yet. */
   limits: AiLimits | null;
   rates: ListAiExchangeRatesResponse | null;
-  /** The check that switched AI off by itself, if one did. */
-  lastTrip?: AiSpendCheck;
+  check: GetAiSpendCheckResponse | null;
+  /** The newest spend checks that found something; null when they could not be loaded. */
+  found: AiSpendCheck[] | null;
 }
 
 /** Data of /ai/limits (src/router.tsx). */
 export async function loadAiLimits(): Promise<AiLimitsData> {
-  const [limits, rates, check] = await Promise.all([
+  const [limits, rates, check, found] = await Promise.all([
     unlessUnsupported(adminClient.getAiLimits({})),
     unlessUnsupported(adminClient.listAiExchangeRates({ page: 1, pageSize: RATES_SHOWN })),
     unlessUnsupported(adminClient.getAiSpendCheck({})),
+    findSpendChecks(),
   ]);
-  return { limits: limits?.limits ?? null, rates, lastTrip: check?.lastTrip };
+  return { limits: limits?.limits ?? null, rates, check, found };
+}
+
+/**
+ * The newest checks that found missing money or somebody else's use themselves. After a finding,
+ * the server repeats its alert in every check for a day; those would push out the one that found it.
+ */
+async function findSpendChecks(): Promise<AiSpendCheck[] | null> {
+  const answers = await Promise.all(
+    [AiSpendCheckOutcome.ALERT, AiSpendCheckOutcome.TRIPPED].map((outcome) =>
+      unlessUnsupported(adminClient.listAiSpendChecks({ outcome, page: 1, pageSize: CHECKS_ASKED })),
+    ),
+    // The page holds the switch for everybody, so it opens without them. The card says that they are missing.
+  ).catch(() => null);
+  if (!answers) return null;
+  return answers
+    .flatMap((answer) => answer?.checks ?? [])
+    .filter(
+      (check) =>
+        check.outcome === AiSpendCheckOutcome.TRIPPED ||
+        check.foreignTransactions > 0 ||
+        isNonZero(check.unexplainedRialsDec),
+    )
+    .sort((a, b) => Number((b.checkedAt?.seconds ?? 0n) - (a.checkedAt?.seconds ?? 0n)))
+    .slice(0, CHECKS_SHOWN);
 }
 
 /** The dialog that is open, if any. */
@@ -57,7 +91,7 @@ type Editing = LimitGroup | "switch" | "exchangeRate" | null;
 /** The switch of the whole AI gateway, the dollar rate, and every limit. */
 export function AiLimitsPage() {
   const { t } = useTranslation();
-  const { limits, rates, lastTrip } = limitsRoute.useLoaderData();
+  const { limits, rates, check, found } = limitsRoute.useLoaderData();
   const [editing, setEditing] = useState<Editing>(null);
   const close = (open: boolean) => !open && setEditing(null);
 
@@ -77,11 +111,14 @@ export function AiLimitsPage() {
             onEditBand={() => setEditing("rateBand")}
           />
           {(["budget", "dailyCap", "spend", "statements", "rate", "turn"] as const).map((group) => (
-            <LimitsCard key={group} group={group} limits={limits} onEdit={() => setEditing(group)} />
+            <Fragment key={group}>
+              <LimitsCard group={group} limits={limits} onEdit={() => setEditing(group)} />
+              {group === "spend" && <AiSpendCheckCard check={check} found={found} limits={limits} />}
+            </Fragment>
           ))}
 
           {editing === "switch" ? (
-            <AiSwitchDialog limits={limits} lastTrip={lastTrip} onOpenChange={close} />
+            <AiSwitchDialog limits={limits} lastTrip={check?.lastTrip} onOpenChange={close} />
           ) : editing === "exchangeRate" ? (
             <AiExchangeRateDialog
               current={rates?.rates[0]}

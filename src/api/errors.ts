@@ -60,6 +60,8 @@ const REASONS: Record<string, ParseKeys> = {
   ai_provider_not_configured: "errors.aiProviderNotConfigured",
   // CheckAiProvider and RefreshAiModels: AI is switched off, so nothing is asked of the company.
   ai_disabled: "errors.aiDisabled",
+  // RunAiSpendCheck: another check is running.
+  ai_rate_limited: "errors.aiSpendCheckRunning",
   // RefreshAiModels: the company did not answer.
   ai_unavailable: "errors.aiUnavailable",
   // PreviewAiPricing: no dollar rate to turn the cost into rials with.

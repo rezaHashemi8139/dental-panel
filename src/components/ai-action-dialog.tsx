@@ -25,6 +25,8 @@ interface AiActionDialogProps {
   title: string;
   description: string;
   submitLabel: string;
+  /** In place of "saving" while it is done. */
+  busyLabel?: string;
   destructive?: boolean;
   /** For more than a few lines above the reason; the keyboard then starts at the top. */
   wide?: boolean;
@@ -45,6 +47,7 @@ export function AiActionDialog({
   title,
   description,
   submitLabel,
+  busyLabel,
   destructive,
   wide,
   blocked,
@@ -115,7 +118,7 @@ export function AiActionDialog({
               disabled={isSubmitting || blocked || outdated}
             >
               {isSubmitting && <LoaderCircleIcon className="animate-spin" />}
-              {isSubmitting ? t("ai.saving") : submitLabel}
+              {isSubmitting ? (busyLabel ?? t("ai.saving")) : submitLabel}
             </Button>
           </DialogFooter>
         </form>
