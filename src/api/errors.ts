@@ -45,6 +45,47 @@ const REASONS: Record<string, ParseKeys> = {
   // RESOURCE_EXHAUSTED from Login and ChangePassword: too many wrong passwords for the
   // account or from this address in the last 15 minutes. Not a session problem.
   too_many_attempts: "errors.tooManyAttempts",
+  // --- AI gateway (dental-server/proto/dental/v1/admin.proto) ---
+  // A price at which the company would lose money, saved without confirming it.
+  ai_price_below_cost: "errors.aiPriceBelowCost",
+  ai_effective_at_past: "errors.aiEffectiveAtPast",
+  // The owner already follows the general price.
+  ai_override_not_found: "errors.aiOverrideNotFound",
+  ai_value_out_of_range: "errors.aiValueOutOfRange",
+  ai_model_not_found: "errors.aiModelNotFound",
+  // UpdateAiModel: it left the company's catalogue meanwhile.
+  ai_model_not_listed: "errors.aiModelNotListed",
+  ai_model_not_eligible: "errors.aiModelNotEligible",
+  // UpdateAiProvider: the server has no key for the company.
+  ai_provider_not_configured: "errors.aiProviderNotConfigured",
+  // CheckAiProvider and RefreshAiModels: AI is switched off, so nothing is asked of the company.
+  ai_disabled: "errors.aiDisabled",
+  // RefreshAiModels: the company did not answer.
+  ai_unavailable: "errors.aiUnavailable",
+  // PreviewAiPricing: no dollar rate to turn the cost into rials with.
+  ai_rate_not_set: "errors.aiRateNotSet",
+  // The detail of a call or turn is deleted after 24 months.
+  ai_turn_not_found: "errors.aiTurnNotFound",
+  ai_usage_not_found: "errors.aiTurnNotFound",
+  // ResolveAiHeldCost: decided meanwhile, or a negative amount, which can only be rejected.
+  ai_cost_not_held: "errors.aiCostNotHeld",
+  ai_cost_negative: "errors.aiCostNegative",
+  // ExportAiUsage: more than 100,000 rows.
+  ai_export_too_large: "errors.aiExportTooLarge",
+  // Statements: somebody else changed the statement meanwhile, or it may not change that way.
+  ai_statement_not_found: "errors.aiStatementNotFound",
+  ai_statement_not_provisional: "errors.aiStatementNotProvisional",
+  ai_statement_has_open_costs: "errors.aiStatementHasOpenCosts",
+  ai_statement_not_finalized: "errors.aiStatementNotFinalized",
+  ai_statement_paid: "errors.aiStatementPaid",
+  ai_statement_not_voided: "errors.aiStatementNotVoided",
+  ai_statement_replaced: "errors.aiStatementReplaced",
+  ai_statement_credit_carried: "errors.aiStatementCreditCarried",
+  ai_amount_mismatch: "errors.aiAmountMismatch",
+  ai_trial_credit_already_granted: "errors.aiTrialCreditGranted",
+  // The server may not finalize before its database user is separate from the tables' owner.
+  ai_database_role_required: "errors.aiDatabaseRoleRequired",
+  ai_clock_difference: "errors.aiClockDifference",
   // The server is up but its database is not ready yet.
   unavailable: "errors.serverUnavailable",
 };
@@ -52,6 +93,25 @@ const REASONS: Record<string, ParseKeys> = {
 /** Whether an API call failed with this reason (e.g. "user_not_found"). */
 export function hasReason(error: unknown, reason: string): boolean {
   return error instanceof ConnectError && error.rawMessage === reason;
+}
+
+/**
+ * The answer of a call the server may not have yet; null when it does not (UNIMPLEMENTED).
+ * For the AI pages, whose server part arrives in steps: they say so quietly (AiNotAvailable)
+ * instead of failing. Every other error is thrown on.
+ */
+export async function unlessUnsupported<T>(call: Promise<T>): Promise<T | null> {
+  try {
+    return await call;
+  } catch (error) {
+    if (isUnsupported(error)) return null;
+    throw error;
+  }
+}
+
+/** Whether the server does not have the RPC that was called (yet). */
+export function isUnsupported(error: unknown): boolean {
+  return error instanceof ConnectError && error.code === Code.Unimplemented;
 }
 
 /** Turns anything an API call threw into a message to show. */

@@ -10,6 +10,7 @@ import { fromPersonIdentity } from "@/lib/identity";
 import { paymentMethodKey } from "@/lib/payment";
 import { daysLeft, fromListedStatus } from "@/lib/subscription";
 import { uuidFromString, uuidToString } from "@/lib/uuid";
+import { AiOwnerCard, loadAiOwner, type AiOwnerData } from "@/components/ai-owner-card";
 import { CancelSubscriptionDialog } from "@/components/cancel-subscription-dialog";
 import { ClinicFacts, DevicesTable } from "@/components/clinic-details";
 import { DeleteSubscriptionDialog } from "@/components/delete-subscription-dialog";
@@ -24,19 +25,28 @@ import { STATUS_BADGE } from "./subscriptions-page";
 
 const subscriptionRoute = getRouteApi("/app/subscriptions/$subscriptionId");
 
+export interface SubscriptionData {
+  subscription: GetSubscriptionResponse;
+  /** AI for its owner; null while the server does not have it yet. */
+  ai: AiOwnerData | null;
+}
+
 /** Data of /subscriptions/$subscriptionId (src/router.tsx); null when there is no such subscription. */
-export async function loadSubscription(subscriptionId: string): Promise<GetSubscriptionResponse | null> {
+export async function loadSubscription(subscriptionId: string): Promise<SubscriptionData | null> {
   const id = uuidFromString(subscriptionId);
   if (!id) return null;
-  return adminClient.getSubscription({ id }).catch((error: unknown) => {
+  const subscription = await adminClient.getSubscription({ id }).catch((error: unknown) => {
     if (hasReason(error, "subscription_not_found")) return null;
     throw error;
   });
+  if (!subscription) return null;
+  const owner = subscription.item?.user;
+  return { subscription, ai: owner ? await loadAiOwner(owner.id, owner.fullName) : null };
 }
 
 /**
- * One subscription in full: its owner, how it was bought, and the owner's clinics
- * with every device. The address bar keeps where it was opened from (the list's
+ * One subscription in full: its owner, how it was bought, AI for the owner, and the
+ * owner's clinics with every device. The address bar keeps where it was opened from (the list's
  * filters, or an owner's account: ?code=…), so going back returns there.
  */
 export function SubscriptionPage() {
@@ -55,8 +65,8 @@ export function SubscriptionPage() {
 
   return (
     <ListPage>
-      {data?.item?.subscription ? (
-        <SubscriptionDetails data={data} back={back} />
+      {data?.subscription.item?.subscription ? (
+        <SubscriptionDetails data={data.subscription} ai={data.ai} back={back} />
       ) : (
         <>
           <div>{back}</div>
@@ -70,7 +80,13 @@ export function SubscriptionPage() {
   );
 }
 
-function SubscriptionDetails({ data, back }: { data: GetSubscriptionResponse; back: ReactNode }) {
+interface SubscriptionDetailsProps {
+  data: GetSubscriptionResponse;
+  ai: AiOwnerData | null;
+  back: ReactNode;
+}
+
+function SubscriptionDetails({ data, ai, back }: SubscriptionDetailsProps) {
   const { t } = useTranslation();
   const format = useFormat();
   // Where it was opened from, to go back there once it is deleted.
@@ -167,6 +183,8 @@ function SubscriptionDetails({ data, back }: { data: GetSubscriptionResponse; ba
           </dl>
         </CardContent>
       </Card>
+
+      <AiOwnerCard data={ai} />
 
       <Card>
         <CardHeader>

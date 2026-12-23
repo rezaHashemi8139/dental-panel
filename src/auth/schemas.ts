@@ -1,5 +1,7 @@
 import { z } from "zod";
 import type { ParseKeys } from "i18next";
+import { parsePersianDate, parsePersianDateTime } from "@/lib/ai-month";
+import { CUSTOM_RATES, PRICING_MODES } from "@/lib/ai-pricing";
 import { DURATION_UNITS, durationSeconds, MAX_DURATION_SECONDS, MIN_DURATION_SECONDS } from "@/lib/duration";
 import { CARD_NUMBER_PATTERN, IBAN_PATTERN, normalizeCardNumber, normalizeIban } from "@/lib/payment";
 
@@ -211,3 +213,88 @@ export const paymentAccountSchema = z
     }
   });
 export type PaymentAccountValues = z.infer<typeof paymentAccountSchema>;
+
+// --- AI pricing (src/components/ai-pricing-dialog.tsx) -------------------------
+
+/** Why an administrator changes something of the AI gateway; goes to its audit log. */
+const aiReason = z
+  .string()
+  .trim()
+  .min(1, message("ai.validation.reasonRequired"))
+  .refine((v) => [...v].length <= 500, message("ai.validation.reasonLength"));
+
+/** Within `min` (left out itself) and `max`, with at most `digits` decimals. */
+const isDecimal = (value: string, digits: number, min: number, max: number) =>
+  new RegExp(`^-?[0-9]{1,6}(\\.[0-9]{1,${digits}})?$`).test(value) && Number(value) > min && Number(value) <= max;
+
+/** Up to 18 digits and 6 decimals, like the server (AiCustomRates). */
+const RATE_PATTERN = /^[0-9]{1,18}(\.[0-9]{1,6})?$/;
+
+/** Only the fields of the chosen mode, and the start only when it is not "now", are checked. */
+export const aiPricingSchema = z
+  .object({
+    mode: z.enum(PRICING_MODES),
+    markupPercent: z.string().trim(),
+    multiplier: z.string().trim(),
+    rates: z.object({
+      inputPerMtokDec: z.string().trim(),
+      cachedInputPerMtokDec: z.string().trim(),
+      outputPerMtokDec: z.string().trim(),
+      audioPerMinuteDec: z.string().trim(),
+      imageDec: z.string().trim(),
+    }),
+    start: z.enum(["now", "later"]),
+    startDate: z.string().trim(),
+    startTime: z.string().trim(),
+    reason: aiReason,
+  })
+  .superRefine((v, ctx) => {
+    const issue = (path: (string | number)[], key: ParseKeys) =>
+      ctx.addIssue({ code: "custom", path, message: message(key) });
+    if (v.mode === "markup" && !isDecimal(v.markupPercent, 4, -100, 10_000)) {
+      issue(["markupPercent"], "ai.validation.markup");
+    }
+    if (v.mode === "multiplier" && !isDecimal(v.multiplier, 6, 0, 1000)) {
+      issue(["multiplier"], "ai.validation.multiplier");
+    }
+    if (v.mode === "customRates") {
+      for (const rate of CUSTOM_RATES) {
+        if (!RATE_PATTERN.test(v.rates[rate])) issue(["rates", rate], "ai.validation.rate");
+      }
+    }
+    if (v.start === "later") {
+      const start = parsePersianDateTime(v.startDate, v.startTime);
+      if (!start) issue(["startDate"], "ai.validation.startDate");
+      else if (start.getTime() <= Date.now()) issue(["startDate"], "ai.validation.startPast");
+    }
+  });
+export type AiPricingValues = z.infer<typeof aiPricingSchema>;
+
+export const aiReasonSchema = z.object({ reason: aiReason });
+export type AiReasonValues = z.infer<typeof aiReasonSchema>;
+
+// --- AI statements (src/components/pay-ai-statement-dialog.tsx, ai-adjustment-dialog.tsx) ---
+
+/** A payment is always the full amount, so only when, how and why are typed. */
+export const aiPaymentSchema = z.object({
+  paidOn: z.string().superRefine((v, ctx) => {
+    const day = parsePersianDate(v);
+    if (!day) ctx.addIssue({ code: "custom", message: message("ai.validation.date") });
+    else if (day.getTime() > Date.now()) ctx.addIssue({ code: "custom", message: message("ai.validation.dateFuture") });
+  }),
+  reference: z
+    .string()
+    .trim()
+    .min(1, message("ai.validation.reference"))
+    .refine((v) => [...v].length <= 100, message("ai.validation.reference")),
+  reason: aiReason,
+});
+export type AiPaymentValues = z.infer<typeof aiPaymentSchema>;
+
+export const aiAdjustmentSchema = z.object({
+  kind: z.enum(["credit", "debit", "trialCredit"]),
+  // Up to 18 digits always fits the server's int64.
+  amountRials: z.string().trim().regex(/^(?!0+$)[0-9]{1,18}$/, message("ai.validation.amount")),
+  reason: aiReason,
+});
+export type AiAdjustmentValues = z.infer<typeof aiAdjustmentSchema>;

@@ -178,3 +178,12 @@
 ::-webkit-scrollbar-button {
     display: none;
 }
+
+/*
+ * A sheet that leaves the company (the clinic copy of an AI statement). Browsers write the
+ * page's address and title into the paper's margin; without a margin they cannot, so the
+ * sheet brings its own as padding.
+ */
+@page paper {
+  margin: 0;
+}

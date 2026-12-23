@@ -23,6 +23,37 @@ Web panel for the system administrators of the dental server (`../dental-server`
   are never shown. Each patient's treatments (`/patients/$id/treatments`) and appointments
   (`/patients/$id/appointments`, cancelled ones included: when, which clinic and computer, which doctor,
   who booked it and who changed it last) are on their own pages, and the server logs every view of them.
+- **AI overview** (`/ai/overview`): one Persian month of the AI gateway: what AvalAI cost, what clinics are
+  charged, the profit in rials and percent, how much of it is still an estimate, and what needs attention.
+- **AI usage** (`/ai/usage`): every use of AvalAI by month or range of days, filtered and split by owner, clinic,
+  user, model, device or subscription; the detail of one request, the decision about a cost that looks wrong,
+  and a CSV export. The export holds costs and profit: it is internal, never for a clinic.
+- **AI statements** (`/ai/statements`): the monthly statement of each owner, made by the server. Finalize it, record
+  its payment, void and replace it, or correct the amount. The clinic copy (`/ai/statements/$id/copy`, to print
+  or as CSV) is the only version meant for clinics and has no cost, profit or number of requests.
+- **AI pricing** (`/ai/pricing`): the profit on AI, with its history, and owners with a price of their own;
+  each change has a reason, an example before and after, and may start later.
+- **AI providers and routing** (`/ai/providers`): the connection check, the refresh of the model list, and which
+  model answers each kind of request. The provider key is set only in the server's environment; the panel shows
+  whether it is there, never the key.
+- **AI models** (`/ai/models`): what each model can do and costs, and which ones may answer clinics.
+- **AI limits** (`/ai/limits`): the switch for everybody, the dollar rate, budgets, spend alarm and other limits.
+- **AI of one owner**: a card on the subscription's page (`/subscriptions/$id`) with the switch, budget, price,
+  consent of each clinic and last statements.
+
+A part of the AI pages the server does not have yet says so quietly. Costs and profit are never shown to clinics.
+
+### Turning AI on for the first time
+
+1. Put the provider key in the server's environment and restart the server.
+2. `/ai/limits`: set the monthly budget, the daily cost cap, the three amounts of the spend alarm and the dollar rate.
+3. `/ai/pricing`: set the profit.
+4. `/ai/limits`: turn AI on for everybody. Owners stay off until step 7.
+5. `/ai/providers`: turn the provider on, check the connection and refresh the model list.
+6. `/ai/models`: turn on the models that may answer (new ones arrive turned off; one for voice also needs its audio
+   format); then see in `/ai/providers` that every kind of request has a model.
+7. `/subscriptions/$id`: turn AI on for the owner.
+8. The owner accepts it for each clinic in the desktop app. The panel cannot do this for them.
 
 - **React** 19, **TypeScript**, **Vite**
 - **Tailwind CSS** 4 + **shadcn/ui** (radix-nova, RTL), same look and components as `../dental-desktop`

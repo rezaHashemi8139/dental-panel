@@ -5,6 +5,8 @@
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_buf_validate_validate } from "../../buf/validate/validate_pb";
+import type { AiAdjustmentKind, AiMonth, AiStatementStatus } from "./ai_pb";
+import { file_dental_v1_ai } from "./ai_pb";
 import type { ManualTransfer, Payment, PaymentAccount, PaymentMethod, PaymentQuote, Plan, PurchaseMode, Subscription } from "./subscription_pb";
 import { file_dental_v1_subscription } from "./subscription_pb";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
@@ -15,7 +17,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file dental/v1/billing.proto.
  */
 export const file_dental_v1_billing: GenFile = /*@__PURE__*/
-  fileDesc("ChdkZW50YWwvdjEvYmlsbGluZy5wcm90bxIJZGVudGFsLnYxIiAKHkJpbGxpbmdTZXJ2aWNlTGlzdFBsYW5zUmVxdWVzdCJuCh9CaWxsaW5nU2VydmljZUxpc3RQbGFuc1Jlc3BvbnNlEh4KBXBsYW5zGAEgAygLMg8uZGVudGFsLnYxLlBsYW4SKwoJcHVyY2hhc2VzGAIgAygLMhguZGVudGFsLnYxLlBsYW5QdXJjaGFzZXMiLwoNUGxhblB1cmNoYXNlcxIPCgdwbGFuX2lkGAEgASgMEg0KBWNvdW50GAIgASgNIhkKF0dldEJpbGxpbmdTdGF0dXNSZXF1ZXN0IqACChhHZXRCaWxsaW5nU3RhdHVzUmVzcG9uc2USKAoHY3VycmVudBgBIAEoCzIXLmRlbnRhbC52MS5TdWJzY3JpcHRpb24SKQoIdXBjb21pbmcYAiADKAsyFy5kZW50YWwudjEuU3Vic2NyaXB0aW9uEi4KCnBhaWRfdW50aWwYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEicKB2NsaW5pY3MYBCADKAsyFi5kZW50YWwudjEuQ2xpbmljVXNhZ2USKQoGcGF5X3RvGAUgAygLMhkuZGVudGFsLnYxLlBheW1lbnRBY2NvdW50EisKD3BlbmRpbmdfcGF5bWVudBgGIAEoCzISLmRlbnRhbC52MS5QYXltZW50InoKC0NsaW5pY1VzYWdlEgoKAmlkGAEgASgMEgwKBG5hbWUYAiABKAkSFgoObGljZW5zZV9udW1iZXIYAyABKAkSDAoEY2l0eRgEIAEoCRIaChJpbnN0YWxsYXRpb25fY291bnQYBSABKA0SDwoHY292ZXJlZBgGIAEoCCJiChNRdW90ZVBheW1lbnRSZXF1ZXN0EhgKB3BsYW5faWQYASABKAxCB7pIBHoCaBASMQoEbW9kZRgCIAEoDjIXLmRlbnRhbC52MS5QdXJjaGFzZU1vZGVCCrpIB4IBBBABIAAiPgoUUXVvdGVQYXltZW50UmVzcG9uc2USJgoFcXVvdGUYASABKAsyFy5kZW50YWwudjEuUGF5bWVudFF1b3RlIqQEChRDcmVhdGVQYXltZW50UmVxdWVzdBIYCgdwbGFuX2lkGAEgASgMQge6SAR6AmgQEjEKBG1vZGUYAiABKA4yFy5kZW50YWwudjEuUHVyY2hhc2VNb2RlQgq6SAeCAQQQASAAEjQKBm1ldGhvZBgDIAEoDjIYLmRlbnRhbC52MS5QYXltZW50TWV0aG9kQgq6SAeCAQQQASAAEi0KCHRyYW5zZmVyGAQgASgLMhkuZGVudGFsLnYxLk1hbnVhbFRyYW5zZmVySAA6zgK6SMoCGqsBChNjYXJkX2xhc3Q0X3JlcXVpcmVkEkJhIGNhcmQgdG8gY2FyZCBwYXltZW50IG5lZWRzIHRoZSBsYXN0IDQgZGlnaXRzIG9mIHRoZSBwYXllcidzIGNhcmQaUHRoaXMubWV0aG9kICE9IDEgfHwgKGhhcyh0aGlzLnRyYW5zZmVyKSAmJiB0aGlzLnRyYW5zZmVyLnBheWVyX2NhcmRfbGFzdDQgIT0gJycpGpkBChd0cmFuc2Zlcl9tYXRjaGVzX21ldGhvZBJTYSB0cmFuc2ZlciBpcyByZXF1aXJlZCBmb3IgY2FyZCB0byBjYXJkIGFuZCBiYW5rIHRyYW5zZmVyLCBhbmQgbm90IGFsbG93ZWQgZm9yIGZyZWUaKSh0aGlzLm1ldGhvZCA9PSAzKSA9PSAhaGFzKHRoaXMudHJhbnNmZXIpQgkKB2RldGFpbHMiPAoVQ3JlYXRlUGF5bWVudFJlc3BvbnNlEiMKB3BheW1lbnQYASABKAsyEi5kZW50YWwudjEuUGF5bWVudCIXChVMaXN0TXlQYXltZW50c1JlcXVlc3QiPgoWTGlzdE15UGF5bWVudHNSZXNwb25zZRIkCghwYXltZW50cxgBIAMoCzISLmRlbnRhbC52MS5QYXltZW50IisKFENhbmNlbFBheW1lbnRSZXF1ZXN0EhMKAmlkGAEgASgMQge6SAR6AmgQIjwKFUNhbmNlbFBheW1lbnRSZXNwb25zZRIjCgdwYXltZW50GAEgASgLMhIuZGVudGFsLnYxLlBheW1lbnQyrQQKDkJpbGxpbmdTZXJ2aWNlEmQKCUxpc3RQbGFucxIpLmRlbnRhbC52MS5CaWxsaW5nU2VydmljZUxpc3RQbGFuc1JlcXVlc3QaKi5kZW50YWwudjEuQmlsbGluZ1NlcnZpY2VMaXN0UGxhbnNSZXNwb25zZSIAEl0KEEdldEJpbGxpbmdTdGF0dXMSIi5kZW50YWwudjEuR2V0QmlsbGluZ1N0YXR1c1JlcXVlc3QaIy5kZW50YWwudjEuR2V0QmlsbGluZ1N0YXR1c1Jlc3BvbnNlIgASUQoMUXVvdGVQYXltZW50Eh4uZGVudGFsLnYxLlF1b3RlUGF5bWVudFJlcXVlc3QaHy5kZW50YWwudjEuUXVvdGVQYXltZW50UmVzcG9uc2UiABJUCg1DcmVhdGVQYXltZW50Eh8uZGVudGFsLnYxLkNyZWF0ZVBheW1lbnRSZXF1ZXN0GiAuZGVudGFsLnYxLkNyZWF0ZVBheW1lbnRSZXNwb25zZSIAElcKDkxpc3RNeVBheW1lbnRzEiAuZGVudGFsLnYxLkxpc3RNeVBheW1lbnRzUmVxdWVzdBohLmRlbnRhbC52MS5MaXN0TXlQYXltZW50c1Jlc3BvbnNlIgASVAoNQ2FuY2VsUGF5bWVudBIfLmRlbnRhbC52MS5DYW5jZWxQYXltZW50UmVxdWVzdBogLmRlbnRhbC52MS5DYW5jZWxQYXltZW50UmVzcG9uc2UiAGIGcHJvdG8z", [file_buf_validate_validate, file_dental_v1_subscription, file_google_protobuf_timestamp]);
+  fileDesc("ChdkZW50YWwvdjEvYmlsbGluZy5wcm90bxIJZGVudGFsLnYxIiAKHkJpbGxpbmdTZXJ2aWNlTGlzdFBsYW5zUmVxdWVzdCJuCh9CaWxsaW5nU2VydmljZUxpc3RQbGFuc1Jlc3BvbnNlEh4KBXBsYW5zGAEgAygLMg8uZGVudGFsLnYxLlBsYW4SKwoJcHVyY2hhc2VzGAIgAygLMhguZGVudGFsLnYxLlBsYW5QdXJjaGFzZXMiLwoNUGxhblB1cmNoYXNlcxIPCgdwbGFuX2lkGAEgASgMEg0KBWNvdW50GAIgASgNIhkKF0dldEJpbGxpbmdTdGF0dXNSZXF1ZXN0IqACChhHZXRCaWxsaW5nU3RhdHVzUmVzcG9uc2USKAoHY3VycmVudBgBIAEoCzIXLmRlbnRhbC52MS5TdWJzY3JpcHRpb24SKQoIdXBjb21pbmcYAiADKAsyFy5kZW50YWwudjEuU3Vic2NyaXB0aW9uEi4KCnBhaWRfdW50aWwYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEicKB2NsaW5pY3MYBCADKAsyFi5kZW50YWwudjEuQ2xpbmljVXNhZ2USKQoGcGF5X3RvGAUgAygLMhkuZGVudGFsLnYxLlBheW1lbnRBY2NvdW50EisKD3BlbmRpbmdfcGF5bWVudBgGIAEoCzISLmRlbnRhbC52MS5QYXltZW50InoKC0NsaW5pY1VzYWdlEgoKAmlkGAEgASgMEgwKBG5hbWUYAiABKAkSFgoObGljZW5zZV9udW1iZXIYAyABKAkSDAoEY2l0eRgEIAEoCRIaChJpbnN0YWxsYXRpb25fY291bnQYBSABKA0SDwoHY292ZXJlZBgGIAEoCCJiChNRdW90ZVBheW1lbnRSZXF1ZXN0EhgKB3BsYW5faWQYASABKAxCB7pIBHoCaBASMQoEbW9kZRgCIAEoDjIXLmRlbnRhbC52MS5QdXJjaGFzZU1vZGVCCrpIB4IBBBABIAAiPgoUUXVvdGVQYXltZW50UmVzcG9uc2USJgoFcXVvdGUYASABKAsyFy5kZW50YWwudjEuUGF5bWVudFF1b3RlIqQEChRDcmVhdGVQYXltZW50UmVxdWVzdBIYCgdwbGFuX2lkGAEgASgMQge6SAR6AmgQEjEKBG1vZGUYAiABKA4yFy5kZW50YWwudjEuUHVyY2hhc2VNb2RlQgq6SAeCAQQQASAAEjQKBm1ldGhvZBgDIAEoDjIYLmRlbnRhbC52MS5QYXltZW50TWV0aG9kQgq6SAeCAQQQASAAEi0KCHRyYW5zZmVyGAQgASgLMhkuZGVudGFsLnYxLk1hbnVhbFRyYW5zZmVySAA6zgK6SMoCGqsBChNjYXJkX2xhc3Q0X3JlcXVpcmVkEkJhIGNhcmQgdG8gY2FyZCBwYXltZW50IG5lZWRzIHRoZSBsYXN0IDQgZGlnaXRzIG9mIHRoZSBwYXllcidzIGNhcmQaUHRoaXMubWV0aG9kICE9IDEgfHwgKGhhcyh0aGlzLnRyYW5zZmVyKSAmJiB0aGlzLnRyYW5zZmVyLnBheWVyX2NhcmRfbGFzdDQgIT0gJycpGpkBChd0cmFuc2Zlcl9tYXRjaGVzX21ldGhvZBJTYSB0cmFuc2ZlciBpcyByZXF1aXJlZCBmb3IgY2FyZCB0byBjYXJkIGFuZCBiYW5rIHRyYW5zZmVyLCBhbmQgbm90IGFsbG93ZWQgZm9yIGZyZWUaKSh0aGlzLm1ldGhvZCA9PSAzKSA9PSAhaGFzKHRoaXMudHJhbnNmZXIpQgkKB2RldGFpbHMiPAoVQ3JlYXRlUGF5bWVudFJlc3BvbnNlEiMKB3BheW1lbnQYASABKAsyEi5kZW50YWwudjEuUGF5bWVudCIXChVMaXN0TXlQYXltZW50c1JlcXVlc3QiPgoWTGlzdE15UGF5bWVudHNSZXNwb25zZRIkCghwYXltZW50cxgBIAMoCzISLmRlbnRhbC52MS5QYXltZW50IisKFENhbmNlbFBheW1lbnRSZXF1ZXN0EhMKAmlkGAEgASgMQge6SAR6AmgQIjwKFUNhbmNlbFBheW1lbnRSZXNwb25zZRIjCgdwYXltZW50GAEgASgLMhIuZGVudGFsLnYxLlBheW1lbnQiOAoTR2V0TXlBaVVzYWdlUmVxdWVzdBIhCgVtb250aBgBIAEoCzISLmRlbnRhbC52MS5BaU1vbnRoIoQCChRHZXRNeUFpVXNhZ2VSZXNwb25zZRIhCgVtb250aBgBIAEoCzISLmRlbnRhbC52MS5BaU1vbnRoEhQKDGNoYXJnZV9yaWFscxgCIAEoAxIUCgxidWRnZXRfcmlhbHMYAyABKAMSGwoTYnVkZ2V0X3VzZWRfcGVyY2VudBgEIAEoDRIvCglieV9jbGluaWMYBiADKAsyHC5kZW50YWwudjEuQWlPd25lclVzYWdlR3JvdXASLQoHYnlfdXNlchgHIAMoCzIcLmRlbnRhbC52MS5BaU93bmVyVXNhZ2VHcm91cBITCgtwcm92aXNpb25hbBgIIAEoCEoECAUQBlIFY2FsbHMibQoRQWlPd25lclVzYWdlR3JvdXASCgoCaWQYASABKAwSDQoFbGFiZWwYAiABKAkSFAoMY2hhcmdlX3JpYWxzGAUgASgDSgQIAxAESgQIBBAFUgVjYWxsc1IUYnVkZ2V0X3NoYXJlX3BlcmNlbnQiUAoZTGlzdE15QWlTdGF0ZW1lbnRzUmVxdWVzdBIXCgRwYWdlGAEgASgNQgm6SAYqBBigjQYSGgoJcGFnZV9zaXplGAIgASgNQge6SAQqAhhkImQKGkxpc3RNeUFpU3RhdGVtZW50c1Jlc3BvbnNlEjEKBWl0ZW1zGAEgAygLMiIuZGVudGFsLnYxLkFpT3duZXJTdGF0ZW1lbnRTdW1tYXJ5EhMKC3RvdGFsX2NvdW50GAIgASgNIi4KF0dldE15QWlTdGF0ZW1lbnRSZXF1ZXN0EhMKAmlkGAEgASgMQge6SAR6AmgQIkoKGEdldE15QWlTdGF0ZW1lbnRSZXNwb25zZRIuCglzdGF0ZW1lbnQYASABKAsyGy5kZW50YWwudjEuQWlPd25lclN0YXRlbWVudCKSAgoXQWlPd25lclN0YXRlbWVudFN1bW1hcnkSCgoCaWQYASABKAwSDgoGbnVtYmVyGAIgASgJEhIKCm93bmVyX25hbWUYAyABKAkSIQoFbW9udGgYBCABKAsyEi5kZW50YWwudjEuQWlNb250aBIsCgZzdGF0dXMYBSABKA4yHC5kZW50YWwudjEuQWlTdGF0ZW1lbnRTdGF0dXMSFwoPdG90YWxfZHVlX3JpYWxzGAYgASgDEjAKDGZpbmFsaXplZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASKwoHcGFpZF9hdBgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiywIKEEFpT3duZXJTdGF0ZW1lbnQSMwoHc3VtbWFyeRgBIAEoCzIiLmRlbnRhbC52MS5BaU93bmVyU3RhdGVtZW50U3VtbWFyeRIxCgdieV90YXNrGAIgAygLMiAuZGVudGFsLnYxLkFpT3duZXJTdGF0ZW1lbnRHcm91cBIzCglieV9jbGluaWMYAyADKAsyIC5kZW50YWwudjEuQWlPd25lclN0YXRlbWVudEdyb3VwEjEKB2J5X3VzZXIYBCADKAsyIC5kZW50YWwudjEuQWlPd25lclN0YXRlbWVudEdyb3VwEhUKDWNoYXJnZXNfcmlhbHMYBSABKAMSMQoLYWRqdXN0bWVudHMYBiADKAsyHC5kZW50YWwudjEuQWlPd25lckFkanVzdG1lbnQSHQoVY2FycmllZF90b19uZXh0X3JpYWxzGAcgASgDIlUKFUFpT3duZXJTdGF0ZW1lbnRHcm91cBIKCgJpZBgBIAEoDBINCgVsYWJlbBgCIAEoCRIUCgxjaGFyZ2VfcmlhbHMYAyABKANKBAgEEAVSBWNhbGxzInwKEUFpT3duZXJBZGp1c3RtZW50EikKBGtpbmQYASABKA4yGy5kZW50YWwudjEuQWlBZGp1c3RtZW50S2luZBIUCgxhbW91bnRfcmlhbHMYAiABKAMSJgoKZnJvbV9tb250aBgDIAEoCzISLmRlbnRhbC52MS5BaU1vbnRoMsQGCg5CaWxsaW5nU2VydmljZRJkCglMaXN0UGxhbnMSKS5kZW50YWwudjEuQmlsbGluZ1NlcnZpY2VMaXN0UGxhbnNSZXF1ZXN0GiouZGVudGFsLnYxLkJpbGxpbmdTZXJ2aWNlTGlzdFBsYW5zUmVzcG9uc2UiABJdChBHZXRCaWxsaW5nU3RhdHVzEiIuZGVudGFsLnYxLkdldEJpbGxpbmdTdGF0dXNSZXF1ZXN0GiMuZGVudGFsLnYxLkdldEJpbGxpbmdTdGF0dXNSZXNwb25zZSIAElEKDFF1b3RlUGF5bWVudBIeLmRlbnRhbC52MS5RdW90ZVBheW1lbnRSZXF1ZXN0Gh8uZGVudGFsLnYxLlF1b3RlUGF5bWVudFJlc3BvbnNlIgASVAoNQ3JlYXRlUGF5bWVudBIfLmRlbnRhbC52MS5DcmVhdGVQYXltZW50UmVxdWVzdBogLmRlbnRhbC52MS5DcmVhdGVQYXltZW50UmVzcG9uc2UiABJXCg5MaXN0TXlQYXltZW50cxIgLmRlbnRhbC52MS5MaXN0TXlQYXltZW50c1JlcXVlc3QaIS5kZW50YWwudjEuTGlzdE15UGF5bWVudHNSZXNwb25zZSIAElQKDUNhbmNlbFBheW1lbnQSHy5kZW50YWwudjEuQ2FuY2VsUGF5bWVudFJlcXVlc3QaIC5kZW50YWwudjEuQ2FuY2VsUGF5bWVudFJlc3BvbnNlIgASUQoMR2V0TXlBaVVzYWdlEh4uZGVudGFsLnYxLkdldE15QWlVc2FnZVJlcXVlc3QaHy5kZW50YWwudjEuR2V0TXlBaVVzYWdlUmVzcG9uc2UiABJjChJMaXN0TXlBaVN0YXRlbWVudHMSJC5kZW50YWwudjEuTGlzdE15QWlTdGF0ZW1lbnRzUmVxdWVzdBolLmRlbnRhbC52MS5MaXN0TXlBaVN0YXRlbWVudHNSZXNwb25zZSIAEl0KEEdldE15QWlTdGF0ZW1lbnQSIi5kZW50YWwudjEuR2V0TXlBaVN0YXRlbWVudFJlcXVlc3QaIy5kZW50YWwudjEuR2V0TXlBaVN0YXRlbWVudFJlc3BvbnNlIgBiBnByb3RvMw", [file_buf_validate_validate, file_dental_v1_ai, file_dental_v1_subscription, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message dental.v1.BillingServiceListPlansRequest
@@ -368,6 +370,354 @@ export const CancelPaymentResponseSchema: GenMessage<CancelPaymentResponse> = /*
   messageDesc(file_dental_v1_billing, 13);
 
 /**
+ * @generated from message dental.v1.GetMyAiUsageRequest
+ */
+export type GetMyAiUsageRequest = Message<"dental.v1.GetMyAiUsageRequest"> & {
+  /**
+   * unset = current month
+   *
+   * @generated from field: dental.v1.AiMonth month = 1;
+   */
+  month?: AiMonth | undefined;
+};
+
+/**
+ * Describes the message dental.v1.GetMyAiUsageRequest.
+ * Use `create(GetMyAiUsageRequestSchema)` to create a new message.
+ */
+export const GetMyAiUsageRequestSchema: GenMessage<GetMyAiUsageRequest> = /*@__PURE__*/
+  messageDesc(file_dental_v1_billing, 14);
+
+/**
+ * @generated from message dental.v1.GetMyAiUsageResponse
+ */
+export type GetMyAiUsageResponse = Message<"dental.v1.GetMyAiUsageResponse"> & {
+  /**
+   * @generated from field: dental.v1.AiMonth month = 1;
+   */
+  month?: AiMonth | undefined;
+
+  /**
+   * month to date, rounded once, half up
+   *
+   * @generated from field: int64 charge_rials = 2;
+   */
+  chargeRials: bigint;
+
+  /**
+   * @generated from field: int64 budget_rials = 3;
+   */
+  budgetRials: bigint;
+
+  /**
+   * @generated from field: uint32 budget_used_percent = 4;
+   */
+  budgetUsedPercent: number;
+
+  /**
+   * @generated from field: repeated dental.v1.AiOwnerUsageGroup by_clinic = 6;
+   */
+  byClinic: AiOwnerUsageGroup[];
+
+  /**
+   * @generated from field: repeated dental.v1.AiOwnerUsageGroup by_user = 7;
+   */
+  byUser: AiOwnerUsageGroup[];
+
+  /**
+   * true until the month's statement is finalized
+   *
+   * @generated from field: bool provisional = 8;
+   */
+  provisional: boolean;
+};
+
+/**
+ * Describes the message dental.v1.GetMyAiUsageResponse.
+ * Use `create(GetMyAiUsageResponseSchema)` to create a new message.
+ */
+export const GetMyAiUsageResponseSchema: GenMessage<GetMyAiUsageResponse> = /*@__PURE__*/
+  messageDesc(file_dental_v1_billing, 15);
+
+/**
+ * The owner's own clinics and staff only. Groups sum to charge_rials (largest remainder).
+ *
+ * @generated from message dental.v1.AiOwnerUsageGroup
+ */
+export type AiOwnerUsageGroup = Message<"dental.v1.AiOwnerUsageGroup"> & {
+  /**
+   * @generated from field: bytes id = 1;
+   */
+  id: Uint8Array;
+
+  /**
+   * @generated from field: string label = 2;
+   */
+  label: string;
+
+  /**
+   * @generated from field: int64 charge_rials = 5;
+   */
+  chargeRials: bigint;
+};
+
+/**
+ * Describes the message dental.v1.AiOwnerUsageGroup.
+ * Use `create(AiOwnerUsageGroupSchema)` to create a new message.
+ */
+export const AiOwnerUsageGroupSchema: GenMessage<AiOwnerUsageGroup> = /*@__PURE__*/
+  messageDesc(file_dental_v1_billing, 16);
+
+/**
+ * @generated from message dental.v1.ListMyAiStatementsRequest
+ */
+export type ListMyAiStatementsRequest = Message<"dental.v1.ListMyAiStatementsRequest"> & {
+  /**
+   * @generated from field: uint32 page = 1;
+   */
+  page: number;
+
+  /**
+   * @generated from field: uint32 page_size = 2;
+   */
+  pageSize: number;
+};
+
+/**
+ * Describes the message dental.v1.ListMyAiStatementsRequest.
+ * Use `create(ListMyAiStatementsRequestSchema)` to create a new message.
+ */
+export const ListMyAiStatementsRequestSchema: GenMessage<ListMyAiStatementsRequest> = /*@__PURE__*/
+  messageDesc(file_dental_v1_billing, 17);
+
+/**
+ * @generated from message dental.v1.ListMyAiStatementsResponse
+ */
+export type ListMyAiStatementsResponse = Message<"dental.v1.ListMyAiStatementsResponse"> & {
+  /**
+   * @generated from field: repeated dental.v1.AiOwnerStatementSummary items = 1;
+   */
+  items: AiOwnerStatementSummary[];
+
+  /**
+   * @generated from field: uint32 total_count = 2;
+   */
+  totalCount: number;
+};
+
+/**
+ * Describes the message dental.v1.ListMyAiStatementsResponse.
+ * Use `create(ListMyAiStatementsResponseSchema)` to create a new message.
+ */
+export const ListMyAiStatementsResponseSchema: GenMessage<ListMyAiStatementsResponse> = /*@__PURE__*/
+  messageDesc(file_dental_v1_billing, 18);
+
+/**
+ * @generated from message dental.v1.GetMyAiStatementRequest
+ */
+export type GetMyAiStatementRequest = Message<"dental.v1.GetMyAiStatementRequest"> & {
+  /**
+   * @generated from field: bytes id = 1;
+   */
+  id: Uint8Array;
+};
+
+/**
+ * Describes the message dental.v1.GetMyAiStatementRequest.
+ * Use `create(GetMyAiStatementRequestSchema)` to create a new message.
+ */
+export const GetMyAiStatementRequestSchema: GenMessage<GetMyAiStatementRequest> = /*@__PURE__*/
+  messageDesc(file_dental_v1_billing, 19);
+
+/**
+ * @generated from message dental.v1.GetMyAiStatementResponse
+ */
+export type GetMyAiStatementResponse = Message<"dental.v1.GetMyAiStatementResponse"> & {
+  /**
+   * @generated from field: dental.v1.AiOwnerStatement statement = 1;
+   */
+  statement?: AiOwnerStatement | undefined;
+};
+
+/**
+ * Describes the message dental.v1.GetMyAiStatementResponse.
+ * Use `create(GetMyAiStatementResponseSchema)` to create a new message.
+ */
+export const GetMyAiStatementResponseSchema: GenMessage<GetMyAiStatementResponse> = /*@__PURE__*/
+  messageDesc(file_dental_v1_billing, 20);
+
+/**
+ * The owner's view of a statement: owner, number, month, status, charges by clinic, user and kind
+ * of request (two groups), labelled adjustments without reasons, total due (open statements: with the
+ * credits they would use).
+ * Whole rials. No model, provider, token or call count, cost status, pricing version or any admin-only figure.
+ *
+ * @generated from message dental.v1.AiOwnerStatementSummary
+ */
+export type AiOwnerStatementSummary = Message<"dental.v1.AiOwnerStatementSummary"> & {
+  /**
+   * @generated from field: bytes id = 1;
+   */
+  id: Uint8Array;
+
+  /**
+   * @generated from field: string number = 2;
+   */
+  number: string;
+
+  /**
+   * @generated from field: string owner_name = 3;
+   */
+  ownerName: string;
+
+  /**
+   * @generated from field: dental.v1.AiMonth month = 4;
+   */
+  month?: AiMonth | undefined;
+
+  /**
+   * @generated from field: dental.v1.AiStatementStatus status = 5;
+   */
+  status: AiStatementStatus;
+
+  /**
+   * @generated from field: int64 total_due_rials = 6;
+   */
+  totalDueRials: bigint;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp finalized_at = 7;
+   */
+  finalizedAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp paid_at = 8;
+   */
+  paidAt?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message dental.v1.AiOwnerStatementSummary.
+ * Use `create(AiOwnerStatementSummarySchema)` to create a new message.
+ */
+export const AiOwnerStatementSummarySchema: GenMessage<AiOwnerStatementSummary> = /*@__PURE__*/
+  messageDesc(file_dental_v1_billing, 21);
+
+/**
+ * @generated from message dental.v1.AiOwnerStatement
+ */
+export type AiOwnerStatement = Message<"dental.v1.AiOwnerStatement"> & {
+  /**
+   * @generated from field: dental.v1.AiOwnerStatementSummary summary = 1;
+   */
+  summary?: AiOwnerStatementSummary | undefined;
+
+  /**
+   * Two groups, never a task type of its own: "text_voice" (text, tools, transcription, structured output,
+   * decision) and "photos" (vision). A voice line alone would make the markup easy to work out. id empty; the client
+   * words the label.
+   *
+   * @generated from field: repeated dental.v1.AiOwnerStatementGroup by_task = 2;
+   */
+  byTask: AiOwnerStatementGroup[];
+
+  /**
+   * @generated from field: repeated dental.v1.AiOwnerStatementGroup by_clinic = 3;
+   */
+  byClinic: AiOwnerStatementGroup[];
+
+  /**
+   * @generated from field: repeated dental.v1.AiOwnerStatementGroup by_user = 4;
+   */
+  byUser: AiOwnerStatementGroup[];
+
+  /**
+   * exact sum rounded once, half up
+   *
+   * @generated from field: int64 charges_rials = 5;
+   */
+  chargesRials: bigint;
+
+  /**
+   * @generated from field: repeated dental.v1.AiOwnerAdjustment adjustments = 6;
+   */
+  adjustments: AiOwnerAdjustment[];
+
+  /**
+   * CARRIED_OVER only: "carried to next month"
+   *
+   * @generated from field: int64 carried_to_next_rials = 7;
+   */
+  carriedToNextRials: bigint;
+};
+
+/**
+ * Describes the message dental.v1.AiOwnerStatement.
+ * Use `create(AiOwnerStatementSchema)` to create a new message.
+ */
+export const AiOwnerStatementSchema: GenMessage<AiOwnerStatement> = /*@__PURE__*/
+  messageDesc(file_dental_v1_billing, 22);
+
+/**
+ * Groups of one breakdown are rounded by largest remainder, so they sum to charges_rials.
+ *
+ * @generated from message dental.v1.AiOwnerStatementGroup
+ */
+export type AiOwnerStatementGroup = Message<"dental.v1.AiOwnerStatementGroup"> & {
+  /**
+   * @generated from field: bytes id = 1;
+   */
+  id: Uint8Array;
+
+  /**
+   * @generated from field: string label = 2;
+   */
+  label: string;
+
+  /**
+   * @generated from field: int64 charge_rials = 3;
+   */
+  chargeRials: bigint;
+};
+
+/**
+ * Describes the message dental.v1.AiOwnerStatementGroup.
+ * Use `create(AiOwnerStatementGroupSchema)` to create a new message.
+ */
+export const AiOwnerStatementGroupSchema: GenMessage<AiOwnerStatementGroup> = /*@__PURE__*/
+  messageDesc(file_dental_v1_billing, 23);
+
+/**
+ * Kind and signed amount only (above 0 = the owner owes more); the admin's reason never reaches the owner. One line
+ * per kind and source month. An unused credit shows on the next statement as a negative CARRY_OVER.
+ *
+ * @generated from message dental.v1.AiOwnerAdjustment
+ */
+export type AiOwnerAdjustment = Message<"dental.v1.AiOwnerAdjustment"> & {
+  /**
+   * @generated from field: dental.v1.AiAdjustmentKind kind = 1;
+   */
+  kind: AiAdjustmentKind;
+
+  /**
+   * @generated from field: int64 amount_rials = 2;
+   */
+  amountRials: bigint;
+
+  /**
+   * @generated from field: dental.v1.AiMonth from_month = 3;
+   */
+  fromMonth?: AiMonth | undefined;
+};
+
+/**
+ * Describes the message dental.v1.AiOwnerAdjustment.
+ * Use `create(AiOwnerAdjustmentSchema)` to create a new message.
+ */
+export const AiOwnerAdjustmentSchema: GenMessage<AiOwnerAdjustment> = /*@__PURE__*/
+  messageDesc(file_dental_v1_billing, 24);
+
+/**
  * Buying subscriptions in the desktop app: plans for sale, the owner's subscriptions
  * and their payments (see subscription.proto for how payments work).
  *
@@ -459,6 +809,36 @@ export const BillingService: GenService<{
     methodKind: "unary";
     input: typeof CancelPaymentRequestSchema;
     output: typeof CancelPaymentResponseSchema;
+  },
+  /**
+   * This month's AI charges against the budget, by clinic and by user.
+   *
+   * @generated from rpc dental.v1.BillingService.GetMyAiUsage
+   */
+  getMyAiUsage: {
+    methodKind: "unary";
+    input: typeof GetMyAiUsageRequestSchema;
+    output: typeof GetMyAiUsageResponseSchema;
+  },
+  /**
+   * The owner's AI statements, newest month first, drafts included.
+   *
+   * @generated from rpc dental.v1.BillingService.ListMyAiStatements
+   */
+  listMyAiStatements: {
+    methodKind: "unary";
+    input: typeof ListMyAiStatementsRequestSchema;
+    output: typeof ListMyAiStatementsResponseSchema;
+  },
+  /**
+   * One of the owner's statements. Fails with NOT_FOUND "ai_statement_not_found".
+   *
+   * @generated from rpc dental.v1.BillingService.GetMyAiStatement
+   */
+  getMyAiStatement: {
+    methodKind: "unary";
+    input: typeof GetMyAiStatementRequestSchema;
+    output: typeof GetMyAiStatementResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_dental_v1_billing, 0);

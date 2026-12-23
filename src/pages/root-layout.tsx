@@ -15,8 +15,8 @@ export function RootLayout() {
   // A page's data is loading: the current page stays until it is in.
   const loading = useRouterState({ select: (state) => state.status === "pending" });
   return (
-    <div className="flex h-svh flex-col">
-      <header className="flex items-center justify-between gap-4 border-b px-4 py-2">
+    <div className="flex h-svh flex-col print:block print:h-auto">
+      <header className="flex items-center justify-between gap-4 border-b px-4 py-2 print:hidden">
         <div className="flex min-w-0 items-center gap-2">
           <img src="/logo.svg" alt="" className="size-6" />
           <h1 className="truncate text-sm font-semibold">{t("app.title")}</h1>
@@ -33,7 +33,7 @@ export function RootLayout() {
       </header>
 
       {/* Layouts fill it: a centered PageArea, plus the sidebar once logged in. */}
-      <main className="flex min-h-0 flex-1">
+      <main className="flex min-h-0 flex-1 print:block">
         <Outlet />
       </main>
     </div>
@@ -51,7 +51,7 @@ export function RootLayout() {
  */
 export function PageArea({ top, children }: { top?: boolean; children: ReactNode }) {
   return (
-    <div className="flex min-w-0 flex-1 overflow-y-auto p-6">
+    <div className="flex min-w-0 flex-1 overflow-y-auto p-6 print:block print:overflow-visible print:p-0">
       <div className={cn("flex w-full justify-center", top ? "mx-auto min-h-full self-start" : "m-auto")}>
         {children}
       </div>

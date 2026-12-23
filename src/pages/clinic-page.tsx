@@ -111,8 +111,15 @@ export function ClinicPage() {
           </CardDescription>
           {back && <CardAction>{back}</CardAction>}
         </CardHeader>
-        <CardContent>
+        <CardContent className="flex flex-col gap-4">
           <ClinicFacts clinic={clinic} maxDevices={data.maxDevicesPerClinic} />
+          <Link
+            to="/ai/usage"
+            search={{ clinic: uuidToString(clinic.id) }}
+            className="w-fit text-sm underline underline-offset-4"
+          >
+            {t("clinic.aiUsage")}
+          </Link>
         </CardContent>
       </Card>
 
