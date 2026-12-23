@@ -83,6 +83,8 @@ const REASONS: Record<string, ParseKeys> = {
   ai_statement_credit_carried: "errors.aiStatementCreditCarried",
   ai_amount_mismatch: "errors.aiAmountMismatch",
   ai_trial_credit_already_granted: "errors.aiTrialCreditGranted",
+  // CreateAiAdjustment: an earlier save of the same dialog was booked, with other values than now.
+  ai_adjustment_request_reused: "errors.aiAdjustmentRequestReused",
   // The server may not finalize before its database user is separate from the tables' owner.
   ai_database_role_required: "errors.aiDatabaseRoleRequired",
   ai_clock_difference: "errors.aiClockDifference",

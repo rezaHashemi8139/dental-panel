@@ -3809,7 +3809,8 @@ export const AdminService: GenService<{
   /**
    * Credit or debit on the owner's open statement, or the one-time trial credit grant
    * (by hand, any amount > 0, once per owner; applied to the owner's statements until
-   * used up, never below 0). Fails with ALREADY_EXISTS "ai_trial_credit_already_granted".
+   * used up, never below 0). Fails with ALREADY_EXISTS "ai_trial_credit_already_granted",
+   * or "ai_adjustment_request_reused": this request_id was booked with other values.
    *
    * @generated from rpc dental.v1.AdminService.CreateAiAdjustment
    */

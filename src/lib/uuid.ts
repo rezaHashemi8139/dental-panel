@@ -13,6 +13,14 @@ export function uuidFromString(text: string): Uint8Array | null {
   return Uint8Array.from({ length: 16 }, (_, i) => parseInt(hex.slice(i * 2, i * 2 + 2), 16));
 }
 
+/** A new random UUID (version 4) as raw bytes. crypto.randomUUID would not work on a page opened over plain HTTP. */
+export function newUuid(): Uint8Array {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  return bytes;
+}
+
 /** Bytes as lowercase hex, e.g. to show part of a hash. */
 export function toHex(bytes: Uint8Array): string {
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
