@@ -91,6 +91,7 @@ export type ModelProblem =
   | "noVision"
   | "noStructured"
   | "noPrice"
+  | "tokenPrice"
   | "noAudioFormat";
 
 /**
@@ -107,7 +108,15 @@ export function modelProblem(model: AiModel, task: TaskName, providers: AiProvid
   if (task === "vision" && !can("vision")) return "noVision";
   if (task === "structured" && !can("structuredOutput")) return "noStructured";
   if (task === "transcription") {
-    if (!model.price?.audioUsdPerMinuteDec) return "noPrice";
+    const price = model.price;
+    if (!price?.audioUsdPerMinuteDec || Number(price.audioUsdPerMinuteDec) === 0) return "noPrice";
+    // Where tokens have a price too, or an unknown one, it is not certain what is billed.
+    const free = (value: string) => value !== "" && Number(value) === 0;
+    const tokensAreFree =
+      free(price.inputUsdPerMtokDec) &&
+      free(price.outputUsdPerMtokDec) &&
+      [price.cachedInputUsdPerMtokDec, price.audioInputUsdPerMtokDec].every((value) => value === "" || free(value));
+    if (!tokensAreFree) return "tokenPrice";
     return model.acceptedAudioFormats.length > 0 ? null : "noAudioFormat";
   }
   if (!model.price?.inputUsdPerMtokDec) return "noPrice";
