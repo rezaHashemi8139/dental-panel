@@ -26,6 +26,7 @@ import {
 } from "@/gen/dental/v1/admin_ai_pb";
 import { translateMessage, type Message } from "@/i18n/message";
 import { isUsable } from "@/lib/ai-models";
+import { topicFilterWorks } from "@/lib/ai-topic-filter";
 import { fromTask, type TaskName } from "@/lib/ai-usage";
 import { useFormat } from "@/lib/format";
 import { uuidToString } from "@/lib/uuid";
@@ -271,8 +272,8 @@ function RoutingCard({ routing, models, providers }: RoutingCardProps) {
 
   /** What the row says instead of a model that would answer now. */
   function nobody(task: TaskName) {
-    if (!anyUsable) return t("ai.routing.noProvider");
-    return t(task === "decision" ? "ai.routing.rulesOnly" : "ai.routing.nobody");
+    if (task === "decision") return t("ai.routing.rulesOnly");
+    return t(anyUsable ? "ai.routing.nobody" : "ai.routing.noProvider");
   }
 
   return (
@@ -298,7 +299,7 @@ function RoutingCard({ routing, models, providers }: RoutingCardProps) {
               if (!task) return null;
               const isDecision = task === "decision";
               const fixed = route.mode === AiRouteMode.FIXED;
-              const answers = route.effectiveModelId.length > 0 && (!isDecision || routing.decisionEngineEnabled);
+              const answers = isDecision ? topicFilterWorks(routing, route) : route.effectiveModelId.length > 0;
               return (
                 <TableRow key={task}>
                   <TableCell className="font-medium">{t(`ai.task.${task}`)}</TableCell>
@@ -312,7 +313,7 @@ function RoutingCard({ routing, models, providers }: RoutingCardProps) {
                       <span className="mt-1 flex items-center gap-1 text-xs text-destructive">
                         <TriangleAlertIcon className="size-3.5 shrink-0" aria-hidden />
                         {t(
-                          route.warning === "ai_model_not_listed"
+                          route.warning === "ai_model_not_listed" && !isDecision
                             ? "ai.routing.warning.notListed"
                             : "ai.routing.warning.notEligible",
                         )}

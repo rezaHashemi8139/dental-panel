@@ -105,6 +105,7 @@ pnpm dev                 # development server with hot reload
 pnpm build               # type-check, then production build into dist/
 pnpm preview             # serve dist/ locally (API calls forwarded like pnpm dev)
 pnpm typecheck           # type-check only
+pnpm test                # unit tests
 pnpm generate            # regenerate src/gen/ from ../dental-server/proto (after any .proto change)
 pnpm check-locales       # every language file has every key of fa.json, same placeholders
 ```

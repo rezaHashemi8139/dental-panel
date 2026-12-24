@@ -136,7 +136,7 @@ export interface RouteImpact {
   task: TaskName;
   /**
    * "fallback": the fallback model answers. "automatic": the server chooses another model.
-   * "rules": the decision engine only stops helping to choose. "noFallback": the model in
+   * "rules": the topic filter is no longer asked. "noFallback": the model in
    * use stays, but nothing is left to take over from it. "stops": no answer any more.
    */
   next: "fallback" | "automatic" | "rules" | "noFallback" | "stops";
