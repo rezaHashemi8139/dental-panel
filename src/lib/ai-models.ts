@@ -92,6 +92,7 @@ export type ModelProblem =
   | "noStructured"
   | "noPrice"
   | "tokenPrice"
+  | "imagePrice"
   | "noAudioFormat";
 
 /**
@@ -120,6 +121,12 @@ export function modelProblem(model: AiModel, task: TaskName, providers: AiProvid
     return model.acceptedAudioFormats.length > 0 ? null : "noAudioFormat";
   }
   if (!model.price?.inputUsdPerMtokDec) return "noPrice";
+  // A call's usage does not say how many of its tokens were of photos, so they must cost like text.
+  if (
+    task === "vision" &&
+    (Number(model.price.imageUsdDec) > 0 || Number(model.price.imageInputUsdPerMtokDec) > Number(model.price.inputUsdPerMtokDec))
+  )
+    return "imagePrice";
   // The decision model answers with one word and is priced by its input only.
   return task === "decision" || model.price.outputUsdPerMtokDec ? null : "noPrice";
 }
