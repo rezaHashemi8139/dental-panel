@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { PencilIcon, PlusIcon, PowerIcon, TriangleAlertIcon, UnlockIcon } from "lucide-react";
+import { PencilIcon, PlusIcon, PowerIcon, WalletIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { findAiOwnerPricing } from "@/api/ai";
 import { adminClient } from "@/api/client";
@@ -15,16 +15,14 @@ import type {
 import { scheduledVersion } from "@/lib/ai-pricing";
 import { useFormat } from "@/lib/format";
 import { uuidToString } from "@/lib/uuid";
-import { AiActionDialog } from "@/components/ai-action-dialog";
 import { AiAdjustmentDialog } from "@/components/ai-adjustment-dialog";
 import { AmountSplit } from "@/components/ai-cost";
 import { AiNotAvailable } from "@/components/ai-not-available";
-import { AiOwnerBudgetDialog, AiOwnerSwitchDialog } from "@/components/ai-owner-dialogs";
+import { AiOwnerSwitchDialog } from "@/components/ai-owner-dialogs";
 import { AiPricingDialog } from "@/components/ai-pricing-dialog";
 import { useTermsText } from "@/components/ai-pricing-terms";
 import { StatementStatus } from "@/components/ai-statement-status";
 import { Detail } from "@/components/detail";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -60,9 +58,13 @@ export async function loadAiOwner(userId: Uint8Array, name: string): Promise<AiO
 }
 
 /** The dialog that is open, if any. */
-type Editing = "switch" | "budget" | "price" | "adjust" | "liftBlock" | null;
+type Editing = "switch" | "price" | "adjust" | "topUp" | null;
 
-/** AI for one clinic owner: the switch, the budget, this month's use, the price, and the latest statements. */
+/**
+ * AI for one clinic owner: the switch, the prepaid balance and its top-ups, this month's use,
+ * the price, and the latest statements. AI works only while the balance is above 0; budgets and
+ * overdue statements no longer stop it.
+ */
 export function AiOwnerCard({ data }: { data: AiOwnerData | null }) {
   const { t } = useTranslation();
   const [editing, setEditing] = useState<Editing>(null);
@@ -83,7 +85,7 @@ export function AiOwnerCard({ data }: { data: AiOwnerData | null }) {
 
   const { owner, general, scheduled, statements } = data;
   const neverUsed =
-    !owner.aiEnabled &&
+    owner.balanceRials === 0n &&
     owner.monthChargeRials === 0n &&
     owner.trialCreditGrantedRials === 0n &&
     !statements?.length &&
@@ -108,28 +110,14 @@ export function AiOwnerCard({ data }: { data: AiOwnerData | null }) {
           </Button>
         </CardAction>
       </CardHeader>
-      {!neverUsed && (
-        <CardContent className="flex flex-col gap-6">
-          {owner.paymentBlocked && (
-            <Alert variant="destructive">
-              <TriangleAlertIcon />
-              <AlertDescription>
-                <p>{t("ai.account.blocked")}</p>
-                <Button size="sm" variant="outline" className="mt-2 text-foreground" onClick={() => setEditing("liftBlock")}>
-                  <UnlockIcon data-icon="inline-start" />
-                  {t("ai.account.lift.button")}
-                </Button>
-              </AlertDescription>
-            </Alert>
-          )}
-          <Facts data={data} onEdit={setEditing} />
-          <OptIns clinics={owner.clinics} />
-          <LatestStatements statements={statements} ownerName={owner.fullName} onAdjust={() => setEditing("adjust")} />
-        </CardContent>
-      )}
+      {/* Shown even before the first use: a top-up is how an owner starts. */}
+      <CardContent className="flex flex-col gap-6">
+        <Facts data={data} onEdit={setEditing} />
+        <OptIns clinics={owner.clinics} />
+        <LatestStatements statements={statements} ownerName={owner.fullName} onAdjust={() => setEditing("adjust")} />
+      </CardContent>
 
       {editing === "switch" && <AiOwnerSwitchDialog owner={owner} onOpenChange={close} />}
-      {editing === "budget" && <AiOwnerBudgetDialog owner={owner} onOpenChange={close} />}
       {editing === "price" && (
         <AiPricingDialog
           target={{ kind: "owner", owner: { id: owner.userId, name: owner.fullName } }}
@@ -138,20 +126,12 @@ export function AiOwnerCard({ data }: { data: AiOwnerData | null }) {
           onOpenChange={close}
         />
       )}
-      {editing === "adjust" && (
+      {(editing === "adjust" || editing === "topUp") && (
         <AiAdjustmentDialog
           ownerId={owner.userId}
           ownerName={owner.fullName}
           canGrantTrial={owner.trialCreditGrantedRials === 0n}
-          onOpenChange={close}
-        />
-      )}
-      {editing === "liftBlock" && (
-        <AiActionDialog
-          title={t("ai.account.lift.title")}
-          description={t("ai.account.lift.description")}
-          submitLabel={t("ai.account.lift.button")}
-          onSubmit={(reason) => adminClient.liftAiPaymentBlock({ ownerId: owner.userId, reason })}
+          topUp={editing === "topUp"}
           onOpenChange={close}
         />
       )}
@@ -181,14 +161,15 @@ function Facts({ data, onEdit }: { data: AiOwnerData; onEdit: (editing: Editing)
           </Link>
         </span>
       </Detail>
-      <Detail label={t("ai.account.budget")}>
-        {format.rials(owner.effectiveBudgetRials)}
+      <Detail label={t("ai.account.balance")}>
+        <span className={owner.balanceRials > 0n ? undefined : "text-destructive"}>{format.rials(owner.balanceRials)}</span>
         <span className="block text-xs font-normal text-muted-foreground">
-          {t(owner.monthlyBudgetRials === undefined ? "ai.account.defaultBudget" : "ai.account.ownBudget", {
-            percent: format.percent(owner.budgetUsedPercent),
-          })}
+          {t(owner.balanceRials > 0n ? "ai.account.balanceHint" : "ai.account.balanceEmpty")}
         </span>
-        <EditButton onClick={() => onEdit("budget")} />
+        <Button variant="ghost" size="sm" className="-ms-2.5" onClick={() => onEdit("topUp")}>
+          <WalletIcon data-icon="inline-start" />
+          {t("ai.account.topUp")}
+        </Button>
       </Detail>
       <Detail label={t("ai.account.price")}>
         <span className="flex flex-wrap items-center gap-2">

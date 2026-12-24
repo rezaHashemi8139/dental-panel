@@ -13,7 +13,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file dental/v1/assistant.proto.
  */
 export const file_dental_v1_assistant: GenFile = /*@__PURE__*/
-  fileDesc("ChlkZW50YWwvdjEvYXNzaXN0YW50LnByb3RvEglkZW50YWwudjEiiQYKEFN0YXJ0VHVyblJlcXVlc3QSGAoHdHVybl9pZBgBIAEoDEIHukgEegJoEBIgCg9jb252ZXJzYXRpb25faWQYAiABKAxCB7pIBHoCaBASFgoEdGV4dBgDIAEoCUIIukgFcgMYoB8SPQoLYXR0YWNobWVudHMYBCADKAsyHi5kZW50YWwudjEuQXNzaXN0YW50QXR0YWNobWVudEIIukgFkgECEAUSPQoHY29udGV4dBgFIAMoCzIiLmRlbnRhbC52MS5Bc3Npc3RhbnRDb250ZXh0TWVzc2FnZUIIukgFkgECEBQSPQoNYWxsb3dlZF90b29scxgGIAMoCUImukgjkgEgEEAYASIachgyFl5bYS16XVthLXowLTlfXXswLDYzfSQSJQoUdG9vbF9jYXRhbG9nX3ZlcnNpb24YByABKA1CB7pIBCoCKAESNgoEcm9sZRgIIAEoCzIgLmRlbnRhbC52MS5Bc3Npc3RhbnRSb2xlU25hcHNob3RCBrpIA8gBARJBCg5jbGllbnRfY29udGV4dBgJIAEoCzIhLmRlbnRhbC52MS5Bc3Npc3RhbnRDbGllbnRDb250ZXh0Qga6SAPIAQE6wQK6SL0CGmsKEnRleHRfb3JfYXR0YWNobWVudBIiYSB0dXJuIG5lZWRzIHRleHQgb3IgYW4gYXR0YWNobWVudBoxc2l6ZSh0aGlzLnRleHQpID4gMCB8fCBzaXplKHRoaXMuYXR0YWNobWVudHMpID4gMBrNAQoRYXR0YWNobWVudF9jb3VudHMSIWF0IG1vc3QgNCBpbWFnZXMgYW5kIDEgYXVkaW8gZmlsZRqUAXRoaXMuYXR0YWNobWVudHMuZmlsdGVyKGEsIGEubWltZV90eXBlLnN0YXJ0c1dpdGgoJ2ltYWdlLycpKS5zaXplKCkgPD0gNCAmJiB0aGlzLmF0dGFjaG1lbnRzLmZpbHRlcihhLCBhLm1pbWVfdHlwZS5zdGFydHNXaXRoKCdhdWRpby8nKSkuc2l6ZSgpIDw9IDEiOwoRU3RhcnRUdXJuUmVzcG9uc2USJgoEdHVybhgBIAEoCzIYLmRlbnRhbC52MS5Bc3Npc3RhbnRUdXJuIpEBChNBc3Npc3RhbnRBdHRhY2htZW50El4KCW1pbWVfdHlwZRgBIAEoCUJLukhIckZSCmltYWdlL2pwZWdSCWltYWdlL3BuZ1IKaW1hZ2Uvd2VicFIKYXVkaW8vd2VibVIKYXVkaW8vbXBlZ1IJYXVkaW8vd2F2EhoKBGRhdGEYAiABKAxCDLpICXoHEAEYgICABSJuChdBc3Npc3RhbnRDb250ZXh0TWVzc2FnZRI5CgRyb2xlGAEgASgOMh8uZGVudGFsLnYxLkFzc2lzdGFudENvbnRleHRSb2xlQgq6SAeCAQQQASAAEhgKBHRleHQYAiABKAlCCrpIB3IFEAEYoB8iawoVQXNzaXN0YW50Um9sZVNuYXBzaG90EjYKB3JvbGVfaWQYASABKAlCJbpIInIgMh5eKG1hbmFnZXJ8c3RhZmZ8WzAtOWEtZl17MzJ9KSQSGgoJcm9sZV9uYW1lGAIgASgJQge6SARyAhg8Ip8DChZBc3Npc3RhbnRDbGllbnRDb250ZXh0Ek4KD2xvY2FsX2RhdGVfdGltZRgBIAEoCUI1ukgycjAyLl5bMC05XXs0fS1bMC05XXsyfS1bMC05XXsyfVRbMC05XXsyfTpbMC05XXsyfSQSLwoSdXRjX29mZnNldF9taW51dGVzGAIgASgFQhO6SBAaDhjIBii4+f////////8BEjEKCXRpbWVfem9uZRgDIAEoCUIeukgbchkyF15bQS1aYS16MC05XysvLV17MCw2NH0kEh4KC2lzb193ZWVrZGF5GAQgASgNQgm6SAYqBBgHKAESOgoIY2FsZW5kYXIYBSABKA4yHC5kZW50YWwudjEuQXNzaXN0YW50Q2FsZW5kYXJCCrpIB4IBBBABIAASOgoNY2FsZW5kYXJfZGF0ZRgGIAEoCUIjukggch4yHF5bMC05XXs0fS1bMC05XXsyfS1bMC05XXsyfSQSOQoIbGFuZ3VhZ2UYByABKAlCJ7pIJHIiMiBeW2Etel17MiwzfSgtW0EtWmEtejAtOV17Miw4fSk/JCKlAgoNQXNzaXN0YW50VHVybhIPCgd0dXJuX2lkGAEgASgMEi4KBnN0YXR1cxgCIAEoDjIeLmRlbnRhbC52MS5Bc3Npc3RhbnRUdXJuU3RhdHVzEgwKBHN0ZXAYAyABKA0SGQoRYXNzaXN0YW50X21lc3NhZ2UYBCABKAkSMAoKdG9vbF9jYWxscxgFIAMoCzIcLmRlbnRhbC52MS5Bc3Npc3RhbnRUb29sQ2FsbBIWCg5mYWlsdXJlX3JlYXNvbhgGIAEoCRISCgp0cmFuc2NyaXB0GAcgASgJEi4KCmV4cGlyZXNfYXQYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhwKFHRvb2xfY2F0YWxvZ192ZXJzaW9uGAkgASgNIkoKEUFzc2lzdGFudFRvb2xDYWxsEg8KB2NhbGxfaWQYASABKAkSDAoEbmFtZRgCIAEoCRIWCg5hcmd1bWVudHNfanNvbhgDIAEoCSKIAQoYU3VibWl0VG9vbFJlc3VsdHNSZXF1ZXN0EhgKB3R1cm5faWQYASABKAxCB7pIBHoCaBASFQoEc3RlcBgCIAEoDUIHukgEKgIoARI7CgdyZXN1bHRzGAMgAygLMh4uZGVudGFsLnYxLkFzc2lzdGFudFRvb2xSZXN1bHRCCrpIB5IBBAgBEAUiQwoZU3VibWl0VG9vbFJlc3VsdHNSZXNwb25zZRImCgR0dXJuGAEgASgLMhguZGVudGFsLnYxLkFzc2lzdGFudFR1cm4izwIKE0Fzc2lzdGFudFRvb2xSZXN1bHQSGgoHY2FsbF9pZBgBIAEoCUIJukgGcgQQARhAEkAKBnN0YXR1cxgCIAEoDjIkLmRlbnRhbC52MS5Bc3Npc3RhbnRUb29sUmVzdWx0U3RhdHVzQgq6SAeCAQQQASAAEh4KC3Jlc3VsdF9qc29uGAMgASgJQgm6SAZyBBiAgAISMgoKZXJyb3JfY29kZRgEIAEoCUIeukgbchkyF15bQS1aYS16MC05Xy46LV17MCw2NH0kOne6SHQacgoWcmVzdWx0X29ubHlfb25fc3VjY2VzcxIscmVzdWx0X2pzb24gaXMgc2V0IG9ubHkgZm9yIGEgc3VjY2VlZGVkIGNhbGwaKnRoaXMuc3RhdHVzID09IDEgfHwgdGhpcy5yZXN1bHRfanNvbiA9PSAnJ0oECAUQBlIHbWVzc2FnZSItChFDYW5jZWxUdXJuUmVxdWVzdBIYCgd0dXJuX2lkGAEgASgMQge6SAR6AmgQIjwKEkNhbmNlbFR1cm5SZXNwb25zZRImCgR0dXJuGAEgASgLMhguZGVudGFsLnYxLkFzc2lzdGFudFR1cm4iWQoZR2V0QXNzaXN0YW50QWNjZXNzUmVxdWVzdBI8CghsYW5ndWFnZRgBIAEoCUIqukgnciUyI14oW2Etel17MiwzfSgtW0EtWmEtejAtOV17Miw4fSk/KT8kIpEDChpHZXRBc3Npc3RhbnRBY2Nlc3NSZXNwb25zZRIRCglhdmFpbGFibGUYASABKAgSDgoGcmVhc29uGAIgASgJEhYKDmNsaW5pY19lbmFibGVkGAMgASgIEhoKEmRpc2Nsb3N1cmVfdmVyc2lvbhgEIAEoDRIaChJtb250aF9jaGFyZ2VfcmlhbHMYBSABKAMSHAoUbW9udGhseV9idWRnZXRfcmlhbHMYBiABKAMSEgoKbWF4X2ltYWdlcxgHIAEoDRIXCg9tYXhfaW1hZ2VfYnl0ZXMYCCABKA0SFwoPbWF4X2F1ZGlvX2ZpbGVzGAkgASgNEhcKD21heF9hdWRpb19ieXRlcxgKIAEoDRIbChNidWRnZXRfdXNlZF9wZXJjZW50GAsgASgNEhUKDXZvaWNlX2VuYWJsZWQYDCABKAgSGQoRbWF4X2F1ZGlvX3NlY29uZHMYDSABKA0SFwoPZGlzY2xvc3VyZV90ZXh0GA4gASgJEhsKE2Rpc2Nsb3N1cmVfbGFuZ3VhZ2UYDyABKAkiuwMKGVNldENsaW5pY0FpRW5hYmxlZFJlcXVlc3QSDwoHZW5hYmxlZBgBIAEoCBIaChJkaXNjbG9zdXJlX3ZlcnNpb24YAiABKA0SGgoNdm9pY2VfZW5hYmxlZBgDIAEoCEgAiAEBEkcKE2Rpc2Nsb3N1cmVfbGFuZ3VhZ2UYBCABKAlCKrpIJ3IlMiNeKFthLXpdezIsM30oLVtBLVphLXowLTldezIsOH0pPyk/JDr5AbpI9QEadAoXZW5hYmxlX25lZWRzX2Rpc2Nsb3N1cmUSK2VuYWJsaW5nIG5lZWRzIHRoZSBkaXNjbG9zdXJlIHZlcnNpb24gc2hvd24aLCF0aGlzLmVuYWJsZWQgfHwgdGhpcy5kaXNjbG9zdXJlX3ZlcnNpb24gPiAwGn0KDnZvaWNlX25lZWRzX2FpEip2b2ljZSBjYW4gYmUgZW5hYmxlZCBvbmx5IHRvZ2V0aGVyIHdpdGggQUkaPyFoYXModGhpcy52b2ljZV9lbmFibGVkKSB8fCAhdGhpcy52b2ljZV9lbmFibGVkIHx8IHRoaXMuZW5hYmxlZEIQCg5fdm9pY2VfZW5hYmxlZCJEChpTZXRDbGluaWNBaUVuYWJsZWRSZXNwb25zZRIPCgdlbmFibGVkGAEgASgIEhUKDXZvaWNlX2VuYWJsZWQYAiABKAgqhQEKFEFzc2lzdGFudENvbnRleHRSb2xlEiYKIkFTU0lTVEFOVF9DT05URVhUX1JPTEVfVU5TUEVDSUZJRUQQABIfChtBU1NJU1RBTlRfQ09OVEVYVF9ST0xFX1VTRVIQARIkCiBBU1NJU1RBTlRfQ09OVEVYVF9ST0xFX0FTU0lTVEFOVBACKpkBChFBc3Npc3RhbnRDYWxlbmRhchIiCh5BU1NJU1RBTlRfQ0FMRU5EQVJfVU5TUEVDSUZJRUQQABIeChpBU1NJU1RBTlRfQ0FMRU5EQVJfUEVSU0lBThABEiAKHEFTU0lTVEFOVF9DQUxFTkRBUl9HUkVHT1JJQU4QAhIeChpBU1NJU1RBTlRfQ0FMRU5EQVJfSVNMQU1JQxADKtcBChNBc3Npc3RhbnRUdXJuU3RhdHVzEiUKIUFTU0lTVEFOVF9UVVJOX1NUQVRVU19VTlNQRUNJRklFRBAAEiMKH0FTU0lTVEFOVF9UVVJOX1NUQVRVU19DT01QTEVURUQQARItCilBU1NJU1RBTlRfVFVSTl9TVEFUVVNfVE9PTF9DQUxMU19SRVFVSVJFRBACEiAKHEFTU0lTVEFOVF9UVVJOX1NUQVRVU19GQUlMRUQQAxIjCh9BU1NJU1RBTlRfVFVSTl9TVEFUVVNfQ0FOQ0VMTEVEEAQqqwIKGUFzc2lzdGFudFRvb2xSZXN1bHRTdGF0dXMSLAooQVNTSVNUQU5UX1RPT0xfUkVTVUxUX1NUQVRVU19VTlNQRUNJRklFRBAAEioKJkFTU0lTVEFOVF9UT09MX1JFU1VMVF9TVEFUVVNfU1VDQ0VFREVEEAESJwojQVNTSVNUQU5UX1RPT0xfUkVTVUxUX1NUQVRVU19ERU5JRUQQAhI2CjJBU1NJU1RBTlRfVE9PTF9SRVNVTFRfU1RBVFVTX0NPTkZJUk1BVElPTl9SRVFVSVJFRBADEioKJkFTU0lTVEFOVF9UT09MX1JFU1VMVF9TVEFUVVNfQ0FOQ0VMTEVEEAQSJwojQVNTSVNUQU5UX1RPT0xfUkVTVUxUX1NUQVRVU19GQUlMRUQQBTLVAwoQQXNzaXN0YW50U2VydmljZRJICglTdGFydFR1cm4SGy5kZW50YWwudjEuU3RhcnRUdXJuUmVxdWVzdBocLmRlbnRhbC52MS5TdGFydFR1cm5SZXNwb25zZSIAEmAKEVN1Ym1pdFRvb2xSZXN1bHRzEiMuZGVudGFsLnYxLlN1Ym1pdFRvb2xSZXN1bHRzUmVxdWVzdBokLmRlbnRhbC52MS5TdWJtaXRUb29sUmVzdWx0c1Jlc3BvbnNlIgASSwoKQ2FuY2VsVHVybhIcLmRlbnRhbC52MS5DYW5jZWxUdXJuUmVxdWVzdBodLmRlbnRhbC52MS5DYW5jZWxUdXJuUmVzcG9uc2UiABJjChJHZXRBc3Npc3RhbnRBY2Nlc3MSJC5kZW50YWwudjEuR2V0QXNzaXN0YW50QWNjZXNzUmVxdWVzdBolLmRlbnRhbC52MS5HZXRBc3Npc3RhbnRBY2Nlc3NSZXNwb25zZSIAEmMKElNldENsaW5pY0FpRW5hYmxlZBIkLmRlbnRhbC52MS5TZXRDbGluaWNBaUVuYWJsZWRSZXF1ZXN0GiUuZGVudGFsLnYxLlNldENsaW5pY0FpRW5hYmxlZFJlc3BvbnNlIgBiBnByb3RvMw", [file_buf_validate_validate, file_google_protobuf_timestamp]);
+  fileDesc("ChlkZW50YWwvdjEvYXNzaXN0YW50LnByb3RvEglkZW50YWwudjEizAYKEFN0YXJ0VHVyblJlcXVlc3QSGAoHdHVybl9pZBgBIAEoDEIHukgEegJoEBIgCg9jb252ZXJzYXRpb25faWQYAiABKAxCB7pIBHoCaBASFgoEdGV4dBgDIAEoCUIIukgFcgMYoB8SPQoLYXR0YWNobWVudHMYBCADKAsyHi5kZW50YWwudjEuQXNzaXN0YW50QXR0YWNobWVudEIIukgFkgECEAUSPQoHY29udGV4dBgFIAMoCzIiLmRlbnRhbC52MS5Bc3Npc3RhbnRDb250ZXh0TWVzc2FnZUIIukgFkgECEBQSPQoNYWxsb3dlZF90b29scxgGIAMoCUImukgjkgEgEEAYASIachgyFl5bYS16XVthLXowLTlfXXswLDYzfSQSJQoUdG9vbF9jYXRhbG9nX3ZlcnNpb24YByABKA1CB7pIBCoCKAESNgoEcm9sZRgIIAEoCzIgLmRlbnRhbC52MS5Bc3Npc3RhbnRSb2xlU25hcHNob3RCBrpIA8gBARJBCg5jbGllbnRfY29udGV4dBgJIAEoCzIhLmRlbnRhbC52MS5Bc3Npc3RhbnRDbGllbnRDb250ZXh0Qga6SAPIAQESQQoRdW5hdmFpbGFibGVfdG9vbHMYCiADKAlCJrpII5IBIBBAGAEiGnIYMhZeW2Etel1bYS16MC05X117MCw2M30kOsECuki9AhprChJ0ZXh0X29yX2F0dGFjaG1lbnQSImEgdHVybiBuZWVkcyB0ZXh0IG9yIGFuIGF0dGFjaG1lbnQaMXNpemUodGhpcy50ZXh0KSA+IDAgfHwgc2l6ZSh0aGlzLmF0dGFjaG1lbnRzKSA+IDAazQEKEWF0dGFjaG1lbnRfY291bnRzEiFhdCBtb3N0IDQgaW1hZ2VzIGFuZCAxIGF1ZGlvIGZpbGUalAF0aGlzLmF0dGFjaG1lbnRzLmZpbHRlcihhLCBhLm1pbWVfdHlwZS5zdGFydHNXaXRoKCdpbWFnZS8nKSkuc2l6ZSgpIDw9IDQgJiYgdGhpcy5hdHRhY2htZW50cy5maWx0ZXIoYSwgYS5taW1lX3R5cGUuc3RhcnRzV2l0aCgnYXVkaW8vJykpLnNpemUoKSA8PSAxIjsKEVN0YXJ0VHVyblJlc3BvbnNlEiYKBHR1cm4YASABKAsyGC5kZW50YWwudjEuQXNzaXN0YW50VHVybiKRAQoTQXNzaXN0YW50QXR0YWNobWVudBJeCgltaW1lX3R5cGUYASABKAlCS7pISHJGUgppbWFnZS9qcGVnUglpbWFnZS9wbmdSCmltYWdlL3dlYnBSCmF1ZGlvL3dlYm1SCmF1ZGlvL21wZWdSCWF1ZGlvL3dhdhIaCgRkYXRhGAIgASgMQgy6SAl6BxABGICAgAUibgoXQXNzaXN0YW50Q29udGV4dE1lc3NhZ2USOQoEcm9sZRgBIAEoDjIfLmRlbnRhbC52MS5Bc3Npc3RhbnRDb250ZXh0Um9sZUIKukgHggEEEAEgABIYCgR0ZXh0GAIgASgJQgq6SAdyBRABGKAfImsKFUFzc2lzdGFudFJvbGVTbmFwc2hvdBI2Cgdyb2xlX2lkGAEgASgJQiW6SCJyIDIeXihtYW5hZ2VyfHN0YWZmfFswLTlhLWZdezMyfSkkEhoKCXJvbGVfbmFtZRgCIAEoCUIHukgEcgIYPCKfAwoWQXNzaXN0YW50Q2xpZW50Q29udGV4dBJOCg9sb2NhbF9kYXRlX3RpbWUYASABKAlCNbpIMnIwMi5eWzAtOV17NH0tWzAtOV17Mn0tWzAtOV17Mn1UWzAtOV17Mn06WzAtOV17Mn0kEi8KEnV0Y19vZmZzZXRfbWludXRlcxgCIAEoBUITukgQGg4YyAYouPn/////////ARIxCgl0aW1lX3pvbmUYAyABKAlCHrpIG3IZMhdeW0EtWmEtejAtOV8rLy1dezAsNjR9JBIeCgtpc29fd2Vla2RheRgEIAEoDUIJukgGKgQYBygBEjoKCGNhbGVuZGFyGAUgASgOMhwuZGVudGFsLnYxLkFzc2lzdGFudENhbGVuZGFyQgq6SAeCAQQQASAAEjoKDWNhbGVuZGFyX2RhdGUYBiABKAlCI7pIIHIeMhxeWzAtOV17NH0tWzAtOV17Mn0tWzAtOV17Mn0kEjkKCGxhbmd1YWdlGAcgASgJQie6SCRyIjIgXlthLXpdezIsM30oLVtBLVphLXowLTldezIsOH0pPyQipQIKDUFzc2lzdGFudFR1cm4SDwoHdHVybl9pZBgBIAEoDBIuCgZzdGF0dXMYAiABKA4yHi5kZW50YWwudjEuQXNzaXN0YW50VHVyblN0YXR1cxIMCgRzdGVwGAMgASgNEhkKEWFzc2lzdGFudF9tZXNzYWdlGAQgASgJEjAKCnRvb2xfY2FsbHMYBSADKAsyHC5kZW50YWwudjEuQXNzaXN0YW50VG9vbENhbGwSFgoOZmFpbHVyZV9yZWFzb24YBiABKAkSEgoKdHJhbnNjcmlwdBgHIAEoCRIuCgpleHBpcmVzX2F0GAggASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIcChR0b29sX2NhdGFsb2dfdmVyc2lvbhgJIAEoDSJKChFBc3Npc3RhbnRUb29sQ2FsbBIPCgdjYWxsX2lkGAEgASgJEgwKBG5hbWUYAiABKAkSFgoOYXJndW1lbnRzX2pzb24YAyABKAkiiAEKGFN1Ym1pdFRvb2xSZXN1bHRzUmVxdWVzdBIYCgd0dXJuX2lkGAEgASgMQge6SAR6AmgQEhUKBHN0ZXAYAiABKA1CB7pIBCoCKAESOwoHcmVzdWx0cxgDIAMoCzIeLmRlbnRhbC52MS5Bc3Npc3RhbnRUb29sUmVzdWx0Qgq6SAeSAQQIARAFIkMKGVN1Ym1pdFRvb2xSZXN1bHRzUmVzcG9uc2USJgoEdHVybhgBIAEoCzIYLmRlbnRhbC52MS5Bc3Npc3RhbnRUdXJuIs8CChNBc3Npc3RhbnRUb29sUmVzdWx0EhoKB2NhbGxfaWQYASABKAlCCbpIBnIEEAEYQBJACgZzdGF0dXMYAiABKA4yJC5kZW50YWwudjEuQXNzaXN0YW50VG9vbFJlc3VsdFN0YXR1c0IKukgHggEEEAEgABIeCgtyZXN1bHRfanNvbhgDIAEoCUIJukgGcgQYgIACEjIKCmVycm9yX2NvZGUYBCABKAlCHrpIG3IZMhdeW0EtWmEtejAtOV8uOi1dezAsNjR9JDp3ukh0GnIKFnJlc3VsdF9vbmx5X29uX3N1Y2Nlc3MSLHJlc3VsdF9qc29uIGlzIHNldCBvbmx5IGZvciBhIHN1Y2NlZWRlZCBjYWxsGip0aGlzLnN0YXR1cyA9PSAxIHx8IHRoaXMucmVzdWx0X2pzb24gPT0gJydKBAgFEAZSB21lc3NhZ2UiLQoRQ2FuY2VsVHVyblJlcXVlc3QSGAoHdHVybl9pZBgBIAEoDEIHukgEegJoECI8ChJDYW5jZWxUdXJuUmVzcG9uc2USJgoEdHVybhgBIAEoCzIYLmRlbnRhbC52MS5Bc3Npc3RhbnRUdXJuIlkKGUdldEFzc2lzdGFudEFjY2Vzc1JlcXVlc3QSPAoIbGFuZ3VhZ2UYASABKAlCKrpIJ3IlMiNeKFthLXpdezIsM30oLVtBLVphLXowLTldezIsOH0pPyk/JCKoAwoaR2V0QXNzaXN0YW50QWNjZXNzUmVzcG9uc2USEQoJYXZhaWxhYmxlGAEgASgIEg4KBnJlYXNvbhgCIAEoCRIWCg5jbGluaWNfZW5hYmxlZBgDIAEoCBIaChJkaXNjbG9zdXJlX3ZlcnNpb24YBCABKA0SGgoSbW9udGhfY2hhcmdlX3JpYWxzGAUgASgDEhwKFG1vbnRobHlfYnVkZ2V0X3JpYWxzGAYgASgDEhIKCm1heF9pbWFnZXMYByABKA0SFwoPbWF4X2ltYWdlX2J5dGVzGAggASgNEhcKD21heF9hdWRpb19maWxlcxgJIAEoDRIXCg9tYXhfYXVkaW9fYnl0ZXMYCiABKA0SGwoTYnVkZ2V0X3VzZWRfcGVyY2VudBgLIAEoDRIVCg12b2ljZV9lbmFibGVkGAwgASgIEhkKEW1heF9hdWRpb19zZWNvbmRzGA0gASgNEhcKD2Rpc2Nsb3N1cmVfdGV4dBgOIAEoCRIbChNkaXNjbG9zdXJlX2xhbmd1YWdlGA8gASgJEhUKDWJhbGFuY2VfcmlhbHMYECABKAMiuwMKGVNldENsaW5pY0FpRW5hYmxlZFJlcXVlc3QSDwoHZW5hYmxlZBgBIAEoCBIaChJkaXNjbG9zdXJlX3ZlcnNpb24YAiABKA0SGgoNdm9pY2VfZW5hYmxlZBgDIAEoCEgAiAEBEkcKE2Rpc2Nsb3N1cmVfbGFuZ3VhZ2UYBCABKAlCKrpIJ3IlMiNeKFthLXpdezIsM30oLVtBLVphLXowLTldezIsOH0pPyk/JDr5AbpI9QEadAoXZW5hYmxlX25lZWRzX2Rpc2Nsb3N1cmUSK2VuYWJsaW5nIG5lZWRzIHRoZSBkaXNjbG9zdXJlIHZlcnNpb24gc2hvd24aLCF0aGlzLmVuYWJsZWQgfHwgdGhpcy5kaXNjbG9zdXJlX3ZlcnNpb24gPiAwGn0KDnZvaWNlX25lZWRzX2FpEip2b2ljZSBjYW4gYmUgZW5hYmxlZCBvbmx5IHRvZ2V0aGVyIHdpdGggQUkaPyFoYXModGhpcy52b2ljZV9lbmFibGVkKSB8fCAhdGhpcy52b2ljZV9lbmFibGVkIHx8IHRoaXMuZW5hYmxlZEIQCg5fdm9pY2VfZW5hYmxlZCJEChpTZXRDbGluaWNBaUVuYWJsZWRSZXNwb25zZRIPCgdlbmFibGVkGAEgASgIEhUKDXZvaWNlX2VuYWJsZWQYAiABKAgqhQEKFEFzc2lzdGFudENvbnRleHRSb2xlEiYKIkFTU0lTVEFOVF9DT05URVhUX1JPTEVfVU5TUEVDSUZJRUQQABIfChtBU1NJU1RBTlRfQ09OVEVYVF9ST0xFX1VTRVIQARIkCiBBU1NJU1RBTlRfQ09OVEVYVF9ST0xFX0FTU0lTVEFOVBACKpkBChFBc3Npc3RhbnRDYWxlbmRhchIiCh5BU1NJU1RBTlRfQ0FMRU5EQVJfVU5TUEVDSUZJRUQQABIeChpBU1NJU1RBTlRfQ0FMRU5EQVJfUEVSU0lBThABEiAKHEFTU0lTVEFOVF9DQUxFTkRBUl9HUkVHT1JJQU4QAhIeChpBU1NJU1RBTlRfQ0FMRU5EQVJfSVNMQU1JQxADKtcBChNBc3Npc3RhbnRUdXJuU3RhdHVzEiUKIUFTU0lTVEFOVF9UVVJOX1NUQVRVU19VTlNQRUNJRklFRBAAEiMKH0FTU0lTVEFOVF9UVVJOX1NUQVRVU19DT01QTEVURUQQARItCilBU1NJU1RBTlRfVFVSTl9TVEFUVVNfVE9PTF9DQUxMU19SRVFVSVJFRBACEiAKHEFTU0lTVEFOVF9UVVJOX1NUQVRVU19GQUlMRUQQAxIjCh9BU1NJU1RBTlRfVFVSTl9TVEFUVVNfQ0FOQ0VMTEVEEAQqqwIKGUFzc2lzdGFudFRvb2xSZXN1bHRTdGF0dXMSLAooQVNTSVNUQU5UX1RPT0xfUkVTVUxUX1NUQVRVU19VTlNQRUNJRklFRBAAEioKJkFTU0lTVEFOVF9UT09MX1JFU1VMVF9TVEFUVVNfU1VDQ0VFREVEEAESJwojQVNTSVNUQU5UX1RPT0xfUkVTVUxUX1NUQVRVU19ERU5JRUQQAhI2CjJBU1NJU1RBTlRfVE9PTF9SRVNVTFRfU1RBVFVTX0NPTkZJUk1BVElPTl9SRVFVSVJFRBADEioKJkFTU0lTVEFOVF9UT09MX1JFU1VMVF9TVEFUVVNfQ0FOQ0VMTEVEEAQSJwojQVNTSVNUQU5UX1RPT0xfUkVTVUxUX1NUQVRVU19GQUlMRUQQBTLVAwoQQXNzaXN0YW50U2VydmljZRJICglTdGFydFR1cm4SGy5kZW50YWwudjEuU3RhcnRUdXJuUmVxdWVzdBocLmRlbnRhbC52MS5TdGFydFR1cm5SZXNwb25zZSIAEmAKEVN1Ym1pdFRvb2xSZXN1bHRzEiMuZGVudGFsLnYxLlN1Ym1pdFRvb2xSZXN1bHRzUmVxdWVzdBokLmRlbnRhbC52MS5TdWJtaXRUb29sUmVzdWx0c1Jlc3BvbnNlIgASSwoKQ2FuY2VsVHVybhIcLmRlbnRhbC52MS5DYW5jZWxUdXJuUmVxdWVzdBodLmRlbnRhbC52MS5DYW5jZWxUdXJuUmVzcG9uc2UiABJjChJHZXRBc3Npc3RhbnRBY2Nlc3MSJC5kZW50YWwudjEuR2V0QXNzaXN0YW50QWNjZXNzUmVxdWVzdBolLmRlbnRhbC52MS5HZXRBc3Npc3RhbnRBY2Nlc3NSZXNwb25zZSIAEmMKElNldENsaW5pY0FpRW5hYmxlZBIkLmRlbnRhbC52MS5TZXRDbGluaWNBaUVuYWJsZWRSZXF1ZXN0GiUuZGVudGFsLnYxLlNldENsaW5pY0FpRW5hYmxlZFJlc3BvbnNlIgBiBnByb3RvMw", [file_buf_validate_validate, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message dental.v1.StartTurnRequest
@@ -44,7 +44,8 @@ export type StartTurnRequest = Message<"dental.v1.StartTurnRequest"> & {
   text: string;
 
   /**
-   * At most 4 images and 1 audio file (an admin cap may allow fewer: "ai_too_many_attachments").
+   * At most 4 images, or 1 audio file alone. An admin cap may allow fewer; no image at all while
+   * the owner has not accepted a text that covers photos: "ai_too_many_attachments".
    *
    * @generated from field: repeated dental.v1.AssistantAttachment attachments = 4;
    */
@@ -88,6 +89,15 @@ export type StartTurnRequest = Message<"dental.v1.StartTurnRequest"> & {
    * @generated from field: dental.v1.AssistantClientContext client_context = 9;
    */
   clientContext?: AssistantClientContext | undefined;
+
+  /**
+   * Names of the tools of the catalog version that cannot be used here whatever the user's role is
+   * (on a phone, or with another currency in use), so that the model does not blame the role. A name that
+   * is also in allowed_tools, or not in the catalog version, fails with "ai_unknown_tool".
+   *
+   * @generated from field: repeated string unavailable_tools = 10;
+   */
+  unavailableTools: string[];
 };
 
 /**
@@ -133,7 +143,7 @@ export const StartTurnResponseSchema: GenMessage<StartTurnResponse> = /*@__PURE_
  * size and element count, and has a fuzz test.
  * Checked in Go before any model call: sniffed type on the list and equal to mime_type,
  * no video track ("ai_unsupported_media_type"); size and pixels
- * ("ai_attachment_too_large"). ReadMaxBytes (24 MiB) applies to the decompressed body.
+ * ("ai_attachment_too_large"). ReadMaxBytes (11 MiB) applies to the decompressed body.
  * Attachments go to the model as they are (a photo or a recording can show or say a name).
  * They are never stored beyond the turn state and never logged.
  *
@@ -543,7 +553,7 @@ export const GetAssistantAccessRequestSchema: GenMessage<GetAssistantAccessReque
  */
 export type GetAssistantAccessResponse = Message<"dental.v1.GetAssistantAccessResponse"> & {
   /**
-   * Usable now: global switch, owner switch, clinic opt-in, subscription and clinic cover all fine.
+   * Usable now: global switch, owner switch, clinic opt-in, subscription, clinic cover and balance all fine.
    *
    * @generated from field: bool available = 1;
    */
@@ -551,20 +561,23 @@ export type GetAssistantAccessResponse = Message<"dental.v1.GetAssistantAccessRe
 
   /**
    * When not available: the reason StartTurn would give ("ai_disabled", "ai_clinic_not_enabled", ...).
+   * For the owner "ai_disclosure_outdated" comes before all of them: he accepted an earlier text.
    *
    * @generated from field: string reason = 2;
    */
   reason: string;
 
   /**
-   * The clinic's opt-in.
+   * The clinic's opt-in: its present owner accepted the current text and did not disable AI
+   * since. Also true while AI cannot be used for another reason, so that he can disable it.
    *
    * @generated from field: bool clinic_enabled = 3;
    */
   clinicEnabled: boolean;
 
   /**
-   * Owner only (0 for staff): the current disclosure version to show before enabling.
+   * Owner only (0 for staff): the current disclosure version to show before enabling. 0 also
+   * while no text is approved.
    *
    * @generated from field: uint32 disclosure_version = 4;
    */
@@ -587,6 +600,9 @@ export type GetAssistantAccessResponse = Message<"dental.v1.GetAssistantAccessRe
   /**
    * Attachment caps in force now (admin setting under the contract ceilings), so the
    * composer refuses a 4th photo before sending instead of "ai_too_many_attachments".
+   * 0 audio files: voice cannot be used or switched on, because the current disclosure text does not
+   * cover it or an administrator allows no recordings. 0 images: no photo can be sent now, because
+   * the owner has not accepted a text that covers photos or an administrator allows none.
    *
    * @generated from field: uint32 max_images = 7;
    */
@@ -640,6 +656,14 @@ export type GetAssistantAccessResponse = Message<"dental.v1.GetAssistantAccessRe
    * @generated from field: string disclosure_language = 15;
    */
   disclosureLanguage: string;
+
+  /**
+   * Owner only (0 for staff): the prepaid balance in whole rials, rounded down; can be below 0.
+   * At 0 or less none of the owner's clinics can use AI ("ai_balance_empty") until it is topped up.
+   *
+   * @generated from field: int64 balance_rials = 16;
+   */
+  balanceRials: bigint;
 };
 
 /**
@@ -907,10 +931,11 @@ export const AssistantService: GenService<{
    *   "ai_unknown_tool";
    * - FAILED_PRECONDITION "ai_tool_catalog_outdated", "ai_disabled", "ai_clinic_not_enabled",
    *   "ai_voice_not_enabled" (audio only),
-   *   "ai_no_subscription", "ai_clinic_not_covered", "ai_payment_overdue",
+   *   "ai_no_subscription", "ai_clinic_not_covered",
    *   "ai_conversation_mismatch" (conversation_id bound to another user or installation),
    *   "ai_conversation_expired" (conversation idle over 60 minutes or older than 12 hours);
-   * - RESOURCE_EXHAUSTED "ai_rate_limited", "ai_budget_reached", "ai_daily_cap_reached".
+   * - RESOURCE_EXHAUSTED "ai_rate_limited", "ai_daily_cap_reached", "ai_balance_empty" (the
+   *   prepaid balance of the clinic's owner is used up, or does not cover the next call).
    * Once accepted, model-side problems come back as ASSISTANT_TURN_STATUS_FAILED with
    * failure_reason, and the calls made are recorded.
    *
@@ -956,7 +981,7 @@ export const AssistantService: GenService<{
   },
   /**
    * Whether this clinic can use the assistant now, and for the owner the disclosure
-   * version to show before enabling it. Never refused for AI reasons; staff see no costs.
+   * text to show before enabling it. Never refused for AI reasons; staff see no costs.
    *
    * @generated from rpc dental.v1.AssistantService.GetAssistantAccess
    */
@@ -970,8 +995,11 @@ export const AssistantService: GenService<{
    * check (ownerOf) in the handler; the clinic comes from the session only; one owner
    * audit record (actor owner) in the same transaction. Disabling needs no disclosure.
    * Voice has its own switch, default off, with the same disclosure rule.
+   * Every owner can do it for every clinic of theirs.
    * Fails with PERMISSION_DENIED "not_clinic_owner" or FAILED_PRECONDITION
-   * "ai_disclosure_outdated" (enabling with a version other than the current one).
+   * "ai_disclosure_outdated" (enabling with a version other than the current one, or while no
+   * text is approved) or "ai_voice_not_enabled" (enabling voice while the current text does not
+   * cover it: max_audio_files of GetAssistantAccess is 0 then).
    *
    * @generated from rpc dental.v1.AssistantService.SetClinicAiEnabled
    */

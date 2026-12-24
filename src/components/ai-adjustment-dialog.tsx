@@ -32,17 +32,26 @@ interface AiAdjustmentDialogProps {
   ownerName: string;
   /** The owner has not had the one-time trial credit yet. */
   canGrantTrial: boolean;
+  /** What the dialog is opened for: a top-up, or a correction (credit first). */
+  topUp?: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
 /**
- * Takes an amount off, or adds one to, the owner's oldest statement that is not finalized
- * yet; or gives the trial credit, once. The page reloads once saved.
+ * Records money the owner paid in advance (a top-up), takes an amount off, or adds one to,
+ * the owner's oldest statement that is not finalized yet; or gives the trial credit, once.
+ * Each of them changes the owner's prepaid balance at once. The page reloads once saved.
  *
  * A save may be booked although its answer was lost. So every save of this dialog carries the
  * same request ID, which the server books only once.
  */
-export function AiAdjustmentDialog({ ownerId, ownerName, canGrantTrial, onOpenChange }: AiAdjustmentDialogProps) {
+export function AiAdjustmentDialog({
+  ownerId,
+  ownerName,
+  canGrantTrial,
+  topUp = false,
+  onOpenChange,
+}: AiAdjustmentDialogProps) {
   const { t } = useTranslation();
   const format = useFormat();
   const router = useRouter();
@@ -57,9 +66,11 @@ export function AiAdjustmentDialog({ ownerId, ownerName, canGrantTrial, onOpenCh
     formState: { errors, isSubmitting },
   } = useForm<AiAdjustmentValues>({
     resolver: zodResolver(aiAdjustmentSchema),
-    defaultValues: { kind: "credit", amountRials: "", reason: "" },
+    defaultValues: { kind: topUp ? "topUp" : "credit", amountRials: "", reason: "" },
   });
-  const kinds = canGrantTrial ? (["credit", "debit", "trialCredit"] as const) : (["credit", "debit"] as const);
+  const kinds = canGrantTrial
+    ? (["topUp", "credit", "debit", "trialCredit"] as const)
+    : (["topUp", "credit", "debit"] as const);
   const { kind, amountRials } = watch();
   const amount = amountRials.trim();
 
@@ -92,7 +103,9 @@ export function AiAdjustmentDialog({ ownerId, ownerName, canGrantTrial, onOpenCh
       <DialogContent className="max-h-[calc(100svh-2rem)] overflow-y-auto sm:max-w-md">
         <form className="flex flex-col gap-4" onSubmit={handleSubmit(submit)} noValidate>
           <DialogHeader>
-            <DialogTitle>{t("ai.adjustment.dialog.title", { name: ownerName })}</DialogTitle>
+            <DialogTitle>
+              {t(topUp ? "ai.adjustment.dialog.topUpTitle" : "ai.adjustment.dialog.title", { name: ownerName })}
+            </DialogTitle>
             <DialogDescription>{t("ai.adjustment.dialog.description")}</DialogDescription>
           </DialogHeader>
 
@@ -142,7 +155,7 @@ export function AiAdjustmentDialog({ ownerId, ownerName, canGrantTrial, onOpenCh
           <ReasonField
             id="adjustment-reason"
             label={t("ai.reason.label")}
-            hint={t("ai.reason.hint")}
+            hint={t(kind === "topUp" ? "ai.adjustment.dialog.topUpReasonHint" : "ai.reason.hint")}
             error={fieldError(errors.reason)}
             {...register("reason")}
           />

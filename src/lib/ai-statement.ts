@@ -30,6 +30,7 @@ const KINDS = {
   trialCredit: AiAdjustmentKind.TRIAL_CREDIT,
   lateCorrection: AiAdjustmentKind.LATE_CORRECTION,
   carryOver: AiAdjustmentKind.CARRY_OVER,
+  topUp: AiAdjustmentKind.TOP_UP,
 } as const;
 export type AdjustmentKindName = keyof typeof KINDS;
 

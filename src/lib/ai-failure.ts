@@ -6,9 +6,11 @@ const FAILURES: Record<string, ParseKeys> = {
   ai_clinic_not_enabled: "ai.failure.clinicNotEnabled",
   ai_voice_not_enabled: "ai.failure.voiceNotEnabled",
   ai_no_subscription: "ai.failure.noSubscription",
+  // No longer sent since the prepaid balance; kept for turns that ended with them before.
   ai_payment_overdue: "ai.failure.paymentOverdue",
   ai_budget_reached: "ai.failure.budgetReached",
   ai_daily_cap_reached: "ai.failure.dailyCapReached",
+  ai_balance_empty: "ai.failure.balanceEmpty",
   ai_no_model: "ai.failure.noModel",
   ai_audio_format_unsupported: "ai.failure.audioFormat",
   ai_unavailable: "ai.failure.unavailable",
