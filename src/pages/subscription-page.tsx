@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { getRouteApi, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeftIcon, BanIcon, SearchXIcon, Trash2Icon } from "lucide-react";
+import { ArrowLeftIcon, BanIcon, SearchXIcon, Trash2Icon, WalletIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { adminClient } from "@/api/client";
 import { hasReason } from "@/api/errors";
@@ -10,6 +10,7 @@ import { fromPersonIdentity } from "@/lib/identity";
 import { paymentMethodKey } from "@/lib/payment";
 import { daysLeft, fromListedStatus } from "@/lib/subscription";
 import { uuidFromString, uuidToString } from "@/lib/uuid";
+import { AiAdjustmentDialog, balanceClinics } from "@/components/ai-adjustment-dialog";
 import { AiOwnerCard, loadAiOwner, type AiOwnerData } from "@/components/ai-owner-card";
 import { CancelSubscriptionDialog } from "@/components/cancel-subscription-dialog";
 import { ClinicFacts, DevicesTable } from "@/components/clinic-details";
@@ -94,6 +95,7 @@ function SubscriptionDetails({ data, ai, back }: SubscriptionDetailsProps) {
   const navigate = useNavigate();
   const [canceling, setCanceling] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [toppingUp, setToppingUp] = useState(false);
   const item = data.item!;
   const subscription = item.subscription!;
   const { purchase } = item;
@@ -123,6 +125,12 @@ function SubscriptionDetails({ data, ai, back }: SubscriptionDetailsProps) {
           </CardDescription>
           <CardAction className="flex flex-wrap gap-2">
             {back}
+            {item.user && (
+              <Button variant="outline" size="sm" onClick={() => setToppingUp(true)}>
+                <WalletIcon data-icon="inline-start" />
+                {t("ai.account.topUp")}
+              </Button>
+            )}
             {(status === "active" || status === "upcoming") && (
               <Button variant="destructive" size="sm" onClick={() => setCanceling(true)}>
                 <BanIcon data-icon="inline-start" />
@@ -204,6 +212,17 @@ function SubscriptionDetails({ data, ai, back }: SubscriptionDetailsProps) {
 
       {canceling && (
         <CancelSubscriptionDialog subscription={subscription} onOpenChange={(open) => !open && setCanceling(false)} />
+      )}
+      {toppingUp && item.user && (
+        // The shared balance of all the owner's clinics at first; one clinic can still be chosen.
+        <AiAdjustmentDialog
+          ownerId={item.user.id}
+          ownerName={item.user.fullName}
+          canGrantTrial={ai?.owner.trialCreditGrantedRials === 0n}
+          topUp
+          clinics={balanceClinics(ai?.owner)}
+          onOpenChange={(open) => !open && setToppingUp(false)}
+        />
       )}
       {deleting && (
         <DeleteSubscriptionDialog

@@ -5,6 +5,7 @@ import type { AiLimits } from "@/gen/dental/v1/admin_ai_pb";
 import {
   LIMIT_GROUPS,
   LIMITS,
+  isLimitOff,
   limitValue,
   parseLimit,
   setLimits,
@@ -27,7 +28,9 @@ export function AiLimitsDialog({ group, limits, onOpenChange }: AiLimitsDialogPr
   const format = useFormat();
   const names: readonly LimitName[] = LIMIT_GROUPS[group];
   const [texts, setTexts] = useState<Partial<Record<LimitName, string>>>(() =>
-    Object.fromEntries(names.map((name) => [name, limitValue(limits, name)?.toString() ?? ""])),
+    Object.fromEntries(
+      names.map((name) => [name, isLimitOff(limits, name) ? "" : (limitValue(limits, name)?.toString() ?? "")]),
+    ),
   );
   const values = names.map((name) => ({ name, value: parseLimit(name, texts[name] ?? "") }));
 
@@ -49,7 +52,8 @@ export function AiLimitsDialog({ group, limits, onOpenChange }: AiLimitsDialogPr
       onOpenChange={onOpenChange}
     >
       {values.map(({ name, value }) => {
-        const { unit, min, max }: { unit: string; min: number; max?: number } = LIMITS[name];
+        const { unit, min, max, optional }: { unit: string; min: number; max?: number; optional?: true } =
+          LIMITS[name];
         const range =
           max === undefined
             ? t("ai.limits.atLeast", { min: format.number(min) })
@@ -60,7 +64,13 @@ export function AiLimitsDialog({ group, limits, onOpenChange }: AiLimitsDialogPr
             id={`limit-${name}`}
             label={t(`ai.limits.fields.${name}`)}
             // With separators and in words, so that a zero too many shows.
-            hint={unit === "rials" && value !== null ? format.rials(value) : range}
+            hint={
+              optional && value === 0n
+                ? t("ai.limits.offWhenEmpty")
+                : unit === "rials" && value !== null
+                  ? format.rials(value)
+                  : range
+            }
             error={texts[name] && value === null ? range : null}
             inputMode="numeric"
             latin

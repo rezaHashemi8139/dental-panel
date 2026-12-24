@@ -14,7 +14,7 @@ import {
   type GetAiSpendCheckResponse,
   type ListAiExchangeRatesResponse,
 } from "@/gen/dental/v1/admin_ai_pb";
-import { LIMIT_GROUPS, LIMITS, limitValue, type LimitGroup, type LimitName } from "@/lib/ai-limits";
+import { isLimitOff, LIMIT_GROUPS, LIMITS, limitValue, type LimitGroup, type LimitName } from "@/lib/ai-limits";
 import { currentMonth, persianDate } from "@/lib/ai-month";
 import { isNonZero } from "@/lib/decimal";
 import { useFormat } from "@/lib/format";
@@ -110,7 +110,7 @@ export function AiLimitsPage() {
             onSet={() => setEditing("exchangeRate")}
             onEditBand={() => setEditing("rateBand")}
           />
-          {(["budget", "dailyCap", "spend", "statements", "rate", "turn"] as const).map((group) => (
+          {(["dailyCap", "spend", "statements", "rate", "turn"] as const).map((group) => (
             <Fragment key={group}>
               <LimitsCard group={group} limits={limits} onEdit={() => setEditing(group)} />
               {group === "spend" && <AiSpendCheckCard check={check} found={found} limits={limits} />}
@@ -264,6 +264,7 @@ function LimitsCard({ group, limits, onEdit }: { group: LimitGroup; limits: AiLi
   const names: readonly LimitName[] = LIMIT_GROUPS[group];
 
   function text(name: LimitName) {
+    if (isLimitOff(limits, name)) return t("ai.limits.off");
     const value = limitValue(limits, name);
     if (value === undefined) return <span className="text-destructive">{t("ai.limits.notSet")}</span>;
     if (name === "minStatementRials" && value === 0n) return t("ai.limits.noMinimum");

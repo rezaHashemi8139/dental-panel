@@ -104,14 +104,6 @@ export function AiOverviewPage() {
             empty={t("ai.overview.topOwners.empty")}
             owners={dashboard.topOwners}
           />
-          <OwnersCard
-            title={t("ai.overview.nearBudget.title")}
-            description={t("ai.overview.nearBudget.description", {
-              percent: format.percent(limits?.budgetWarningPercent ?? 80),
-            })}
-            empty={t("ai.overview.nearBudget.empty")}
-            owners={dashboard.ownersNearBudget}
-          />
         </>
       )}
     </ListPage>
@@ -194,7 +186,6 @@ function OwnersCard({
               <TableRow>
                 <TableHead>{t("ai.overview.owners.name")}</TableHead>
                 <TableHead>{t("ai.overview.owners.charge")}</TableHead>
-                <TableHead>{t("ai.overview.owners.budget")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -206,15 +197,6 @@ function OwnersCard({
                       <span>{format.rialsDecimal(owner.chargeRialsDec)}</span>
                       <AmountSplit split={owner.chargeSplit} />
                     </div>
-                  </TableCell>
-                  <TableCell>
-                    {owner.budgetUsedPercent >= 100 ? (
-                      <Badge variant="destructive">
-                        {t("ai.overview.owners.budgetReached", { percent: format.percent(owner.budgetUsedPercent) })}
-                      </Badge>
-                    ) : (
-                      format.percent(owner.budgetUsedPercent)
-                    )}
                   </TableCell>
                 </TableRow>
               ))}

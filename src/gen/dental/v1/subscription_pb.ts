@@ -13,7 +13,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file dental/v1/subscription.proto.
  */
 export const file_dental_v1_subscription: GenFile = /*@__PURE__*/
-  fileDesc("ChxkZW50YWwvdjEvc3Vic2NyaXB0aW9uLnByb3RvEglkZW50YWwudjEisgEKBFBsYW4SCgoCaWQYASABKAwSDAoEbmFtZRgCIAEoCRITCgttYXhfY2xpbmljcxgDIAEoDRIeChZtYXhfZGV2aWNlc19wZXJfY2xpbmljGAQgASgNEhUKDWR1cmF0aW9uX2RheXMYBSABKA0SEwoLcHJpY2VfcmlhbHMYBiABKAMSDgoGYWN0aXZlGAcgASgIEh8KF21heF9wdXJjaGFzZXNfcGVyX293bmVyGAggASgNIrQCCgxTdWJzY3JpcHRpb24SCgoCaWQYASABKAwSDwoHdXNlcl9pZBgCIAEoDBIPCgdwbGFuX2lkGAMgASgMEhEKCXBsYW5fbmFtZRgEIAEoCRITCgttYXhfY2xpbmljcxgFIAEoDRIeChZtYXhfZGV2aWNlc19wZXJfY2xpbmljGAYgASgNEhMKC3ByaWNlX3JpYWxzGAcgASgDEi0KCXN0YXJ0c19hdBgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASKwoHZW5kc19hdBgJIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLwoLY2FuY2VsZWRfYXQYCiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEgwKBG5vdGUYCyABKAkiiQEKDlBheW1lbnRBY2NvdW50EgoKAmlkGAEgASgMEhEKCWJhbmtfbmFtZRgCIAEoCRITCgtob2xkZXJfbmFtZRgDIAEoCRITCgtjYXJkX251bWJlchgEIAEoCRIMCgRpYmFuGAUgASgJEg4KBmFjdGl2ZRgGIAEoCBIQCghwb3NpdGlvbhgHIAEoBSKrAQoMUGF5bWVudFF1b3RlEhMKC3ByaWNlX3JpYWxzGAEgASgDEhQKDGNyZWRpdF9yaWFscxgCIAEoAxIUCgxhbW91bnRfcmlhbHMYAyABKAMSLQoJc3RhcnRzX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIrCgdlbmRzX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCLcAQoOTWFudWFsVHJhbnNmZXISIwoScGF5bWVudF9hY2NvdW50X2lkGAEgASgMQge6SAR6AmgQEi4KCXJlZmVyZW5jZRgCIAEoCUIbukgYchYyFF5bQS1aYS16MC05LV17NCw0MH0kEj8KB3BhaWRfYXQYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQhK6SA/IAQGyAQlKBQiAmp4BOAESLgoQcGF5ZXJfY2FyZF9sYXN0NBgEIAEoCUIUukgRcg8yDV4oWzAtOV17NH0pPyRKBAgFEAYioAQKB1BheW1lbnQSCgoCaWQYASABKAwSDwoHdXNlcl9pZBgCIAEoDBIPCgdwbGFuX2lkGAMgASgMEhEKCXBsYW5fbmFtZRgEIAEoCRITCgttYXhfY2xpbmljcxgFIAEoDRIeChZtYXhfZGV2aWNlc19wZXJfY2xpbmljGAYgASgNEhUKDWR1cmF0aW9uX2RheXMYByABKA0SJQoEbW9kZRgIIAEoDjIXLmRlbnRhbC52MS5QdXJjaGFzZU1vZGUSKAoGbWV0aG9kGAkgASgOMhguZGVudGFsLnYxLlBheW1lbnRNZXRob2QSKAoGc3RhdHVzGAogASgOMhguZGVudGFsLnYxLlBheW1lbnRTdGF0dXMSEwoLcHJpY2VfcmlhbHMYCyABKAMSFAoMY3JlZGl0X3JpYWxzGAwgASgDEhQKDGFtb3VudF9yaWFscxgNIAEoAxItCgh0cmFuc2ZlchgOIAEoCzIZLmRlbnRhbC52MS5NYW51YWxUcmFuc2ZlckgAEhgKEHJlamVjdGlvbl9yZWFzb24YDyABKAkSFwoPc3Vic2NyaXB0aW9uX2lkGBAgASgMEi4KCmNyZWF0ZWRfYXQYESABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi8KC3Jldmlld2VkX2F0GBIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIJCgdkZXRhaWxzKosBCg1QYXltZW50TWV0aG9kEh4KGlBBWU1FTlRfTUVUSE9EX1VOU1BFQ0lGSUVEEAASHwobUEFZTUVOVF9NRVRIT0RfQ0FSRF9UT19DQVJEEAESIAocUEFZTUVOVF9NRVRIT0RfQkFOS19UUkFOU0ZFUhACEhcKE1BBWU1FTlRfTUVUSE9EX0ZSRUUQAyqiAQoNUGF5bWVudFN0YXR1cxIeChpQQVlNRU5UX1NUQVRVU19VTlNQRUNJRklFRBAAEhoKFlBBWU1FTlRfU1RBVFVTX1BFTkRJTkcQARIbChdQQVlNRU5UX1NUQVRVU19BUFBST1ZFRBACEhsKF1BBWU1FTlRfU1RBVFVTX1JFSkVDVEVEEAMSGwoXUEFZTUVOVF9TVEFUVVNfQ0FOQ0VMRUQQBCpmCgxQdXJjaGFzZU1vZGUSHQoZUFVSQ0hBU0VfTU9ERV9VTlNQRUNJRklFRBAAEhgKFFBVUkNIQVNFX01PREVfRVhURU5EEAESHQoZUFVSQ0hBU0VfTU9ERV9VUEdSQURFX05PVxACYgZwcm90bzM", [file_buf_validate_validate, file_google_protobuf_timestamp]);
+  fileDesc("ChxkZW50YWwvdjEvc3Vic2NyaXB0aW9uLnByb3RvEglkZW50YWwudjEisgEKBFBsYW4SCgoCaWQYASABKAwSDAoEbmFtZRgCIAEoCRITCgttYXhfY2xpbmljcxgDIAEoDRIeChZtYXhfZGV2aWNlc19wZXJfY2xpbmljGAQgASgNEhUKDWR1cmF0aW9uX2RheXMYBSABKA0SEwoLcHJpY2VfcmlhbHMYBiABKAMSDgoGYWN0aXZlGAcgASgIEh8KF21heF9wdXJjaGFzZXNfcGVyX293bmVyGAggASgNIrQCCgxTdWJzY3JpcHRpb24SCgoCaWQYASABKAwSDwoHdXNlcl9pZBgCIAEoDBIPCgdwbGFuX2lkGAMgASgMEhEKCXBsYW5fbmFtZRgEIAEoCRITCgttYXhfY2xpbmljcxgFIAEoDRIeChZtYXhfZGV2aWNlc19wZXJfY2xpbmljGAYgASgNEhMKC3ByaWNlX3JpYWxzGAcgASgDEi0KCXN0YXJ0c19hdBgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASKwoHZW5kc19hdBgJIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLwoLY2FuY2VsZWRfYXQYCiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEgwKBG5vdGUYCyABKAkiiQEKDlBheW1lbnRBY2NvdW50EgoKAmlkGAEgASgMEhEKCWJhbmtfbmFtZRgCIAEoCRITCgtob2xkZXJfbmFtZRgDIAEoCRITCgtjYXJkX251bWJlchgEIAEoCRIMCgRpYmFuGAUgASgJEg4KBmFjdGl2ZRgGIAEoCBIQCghwb3NpdGlvbhgHIAEoBSKrAQoMUGF5bWVudFF1b3RlEhMKC3ByaWNlX3JpYWxzGAEgASgDEhQKDGNyZWRpdF9yaWFscxgCIAEoAxIUCgxhbW91bnRfcmlhbHMYAyABKAMSLQoJc3RhcnRzX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIrCgdlbmRzX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCLcAQoOTWFudWFsVHJhbnNmZXISIwoScGF5bWVudF9hY2NvdW50X2lkGAEgASgMQge6SAR6AmgQEi4KCXJlZmVyZW5jZRgCIAEoCUIbukgYchYyFF5bQS1aYS16MC05LV17NCw0MH0kEj8KB3BhaWRfYXQYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQhK6SA/IAQGyAQlKBQiAmp4BOAESLgoQcGF5ZXJfY2FyZF9sYXN0NBgEIAEoCUIUukgRcg8yDV4oWzAtOV17NH0pPyRKBAgFEAYixwQKB1BheW1lbnQSCgoCaWQYASABKAwSDwoHdXNlcl9pZBgCIAEoDBIPCgdwbGFuX2lkGAMgASgMEhEKCXBsYW5fbmFtZRgEIAEoCRITCgttYXhfY2xpbmljcxgFIAEoDRIeChZtYXhfZGV2aWNlc19wZXJfY2xpbmljGAYgASgNEhUKDWR1cmF0aW9uX2RheXMYByABKA0SJQoEbW9kZRgIIAEoDjIXLmRlbnRhbC52MS5QdXJjaGFzZU1vZGUSKAoGbWV0aG9kGAkgASgOMhguZGVudGFsLnYxLlBheW1lbnRNZXRob2QSKAoGc3RhdHVzGAogASgOMhguZGVudGFsLnYxLlBheW1lbnRTdGF0dXMSEwoLcHJpY2VfcmlhbHMYCyABKAMSFAoMY3JlZGl0X3JpYWxzGAwgASgDEhQKDGFtb3VudF9yaWFscxgNIAEoAxItCgh0cmFuc2ZlchgOIAEoCzIZLmRlbnRhbC52MS5NYW51YWxUcmFuc2ZlckgAEhgKEHJlamVjdGlvbl9yZWFzb24YDyABKAkSFwoPc3Vic2NyaXB0aW9uX2lkGBAgASgMEi4KCmNyZWF0ZWRfYXQYESABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi8KC3Jldmlld2VkX2F0GBIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIlCglhaV90b3BfdXAYEyABKAsyEi5kZW50YWwudjEuQWlUb3BVcEIJCgdkZXRhaWxzIjEKB0FpVG9wVXASEQoJY2xpbmljX2lkGAEgASgMEhMKC2NsaW5pY19uYW1lGAIgASgJKosBCg1QYXltZW50TWV0aG9kEh4KGlBBWU1FTlRfTUVUSE9EX1VOU1BFQ0lGSUVEEAASHwobUEFZTUVOVF9NRVRIT0RfQ0FSRF9UT19DQVJEEAESIAocUEFZTUVOVF9NRVRIT0RfQkFOS19UUkFOU0ZFUhACEhcKE1BBWU1FTlRfTUVUSE9EX0ZSRUUQAyqiAQoNUGF5bWVudFN0YXR1cxIeChpQQVlNRU5UX1NUQVRVU19VTlNQRUNJRklFRBAAEhoKFlBBWU1FTlRfU1RBVFVTX1BFTkRJTkcQARIbChdQQVlNRU5UX1NUQVRVU19BUFBST1ZFRBACEhsKF1BBWU1FTlRfU1RBVFVTX1JFSkVDVEVEEAMSGwoXUEFZTUVOVF9TVEFUVVNfQ0FOQ0VMRUQQBCpmCgxQdXJjaGFzZU1vZGUSHQoZUFVSQ0hBU0VfTU9ERV9VTlNQRUNJRklFRBAAEhgKFFBVUkNIQVNFX01PREVfRVhURU5EEAESHQoZUFVSQ0hBU0VfTU9ERV9VUEdSQURFX05PVxACYgZwcm90bzM", [file_buf_validate_validate, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message dental.v1.Plan
@@ -429,6 +429,14 @@ export type Payment = Message<"dental.v1.Payment"> & {
    * @generated from field: google.protobuf.Timestamp reviewed_at = 18;
    */
   reviewedAt?: Timestamp | undefined;
+
+  /**
+   * Set for a payment that tops up the AI balance (BillingService.CreateAiTopUp) instead of buying a
+   * subscription: then the plan, the limits, the duration, the mode and subscription_id are empty.
+   *
+   * @generated from field: dental.v1.AiTopUp ai_top_up = 19;
+   */
+  aiTopUp?: AiTopUp | undefined;
 };
 
 /**
@@ -437,6 +445,34 @@ export type Payment = Message<"dental.v1.Payment"> & {
  */
 export const PaymentSchema: GenMessage<Payment> = /*@__PURE__*/
   messageDesc(file_dental_v1_subscription, 5);
+
+/**
+ * Which AI balance a payment tops up.
+ *
+ * @generated from message dental.v1.AiTopUp
+ */
+export type AiTopUp = Message<"dental.v1.AiTopUp"> & {
+  /**
+   * 16 raw UUID bytes; empty: the owner's shared balance, for all clinics.
+   *
+   * @generated from field: bytes clinic_id = 1;
+   */
+  clinicId: Uint8Array;
+
+  /**
+   * As it was when the payment was reported.
+   *
+   * @generated from field: string clinic_name = 2;
+   */
+  clinicName: string;
+};
+
+/**
+ * Describes the message dental.v1.AiTopUp.
+ * Use `create(AiTopUpSchema)` to create a new message.
+ */
+export const AiTopUpSchema: GenMessage<AiTopUp> = /*@__PURE__*/
+  messageDesc(file_dental_v1_subscription, 6);
 
 /**
  * @generated from enum dental.v1.PaymentMethod
@@ -486,14 +522,14 @@ export enum PaymentStatus {
   UNSPECIFIED = 0,
 
   /**
-   * Waiting for an administrator. An owner has at most one.
+   * Waiting for an administrator. An owner has at most one for a subscription and one for the AI balance.
    *
    * @generated from enum value: PAYMENT_STATUS_PENDING = 1;
    */
   PENDING = 1,
 
   /**
-   * The subscription was added (Payment.subscription_id).
+   * The subscription was added (Payment.subscription_id), or the AI balance topped up.
    *
    * @generated from enum value: PAYMENT_STATUS_APPROVED = 2;
    */

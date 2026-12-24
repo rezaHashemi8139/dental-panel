@@ -31,7 +31,10 @@ interface ApprovePaymentDialogProps {
   review: PaymentReview;
 }
 
-/** Approves a payment, which adds the subscription it pays for. The page reloads once it is approved. */
+/**
+ * Approves a payment, which adds the subscription it pays for, or for a top-up adds its amount to
+ * that AI balance (no subscription, so no note). The page reloads once it is approved.
+ */
 export function ApprovePaymentDialog({ onOpenChange, review }: ApprovePaymentDialogProps) {
   const { t } = useTranslation();
   const router = useRouter();
@@ -45,12 +48,13 @@ export function ApprovePaymentDialog({ onOpenChange, review }: ApprovePaymentDia
     defaultValues: { note: "" },
   });
   const payment = review.payment;
+  const topUp = !!payment?.aiTopUp;
 
   async function submit(values: ApprovePaymentValues) {
     if (!payment) return;
     setError(null);
     try {
-      await adminClient.approvePayment({ id: payment.id, note: values.note });
+      await adminClient.approvePayment({ id: payment.id, note: topUp ? "" : values.note });
       await router.invalidate({ sync: true });
       onOpenChange(false);
     } catch (e) {
@@ -64,7 +68,9 @@ export function ApprovePaymentDialog({ onOpenChange, review }: ApprovePaymentDia
         <form className="flex flex-col gap-4" onSubmit={handleSubmit(submit)} noValidate>
           <DialogHeader>
             <DialogTitle>{t("payments.approve.title")}</DialogTitle>
-            <DialogDescription>{t("payments.approve.description")}</DialogDescription>
+            <DialogDescription>
+              {t(topUp ? "payments.approve.topUpDescription" : "payments.approve.description")}
+            </DialogDescription>
           </DialogHeader>
 
           {error && (
@@ -78,28 +84,36 @@ export function ApprovePaymentDialog({ onOpenChange, review }: ApprovePaymentDia
           <Alert variant="info">
             <InfoIcon />
             <AlertDescription>
-              {t(payment?.mode === PurchaseMode.UPGRADE_NOW ? "payments.approve.upgradeNow" : "payments.approve.extend")}
+              {t(
+                topUp
+                  ? "payments.approve.topUp"
+                  : payment?.mode === PurchaseMode.UPGRADE_NOW
+                    ? "payments.approve.upgradeNow"
+                    : "payments.approve.extend",
+              )}
             </AlertDescription>
           </Alert>
 
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="approve-note" className="mb-1">
-              {t("payments.approve.note")}
-            </Label>
-            <Textarea
-              id="approve-note"
-              rows={2}
-              aria-invalid={!!errors.note}
-              aria-describedby="approve-note-hint"
-              {...register("note")}
-            />
-            <p
-              id="approve-note-hint"
-              className={errors.note ? "text-xs text-destructive" : "text-xs text-muted-foreground"}
-            >
-              {fieldError(errors.note) ?? t("payments.approve.noteHint")}
-            </p>
-          </div>
+          {!topUp && (
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="approve-note" className="mb-1">
+                {t("payments.approve.note")}
+              </Label>
+              <Textarea
+                id="approve-note"
+                rows={2}
+                aria-invalid={!!errors.note}
+                aria-describedby="approve-note-hint"
+                {...register("note")}
+              />
+              <p
+                id="approve-note-hint"
+                className={errors.note ? "text-xs text-destructive" : "text-xs text-muted-foreground"}
+              >
+                {fieldError(errors.note) ?? t("payments.approve.noteHint")}
+              </p>
+            </div>
+          )}
 
           <DialogFooter>
             <Button type="button" variant="outline" disabled={isSubmitting} onClick={() => onOpenChange(false)}>
@@ -107,7 +121,9 @@ export function ApprovePaymentDialog({ onOpenChange, review }: ApprovePaymentDia
             </Button>
             <Button type="submit" disabled={isSubmitting}>
               {isSubmitting && <LoaderCircleIcon className="animate-spin" />}
-              {isSubmitting ? t("payments.approve.working") : t("payments.approve.submit")}
+              {isSubmitting
+                ? t("payments.approve.working")
+                : t(topUp ? "payments.approve.topUpSubmit" : "payments.approve.submit")}
             </Button>
           </DialogFooter>
         </form>

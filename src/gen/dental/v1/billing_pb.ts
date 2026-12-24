@@ -5,7 +5,7 @@
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_buf_validate_validate } from "../../buf/validate/validate_pb";
-import type { AiAdjustmentKind, AiMonth, AiStatementStatus } from "./ai_pb";
+import type { AiAdjustmentKind, AiBalances, AiMonth, AiStatementStatus } from "./ai_pb";
 import { file_dental_v1_ai } from "./ai_pb";
 import type { ManualTransfer, Payment, PaymentAccount, PaymentMethod, PaymentQuote, Plan, PurchaseMode, Subscription } from "./subscription_pb";
 import { file_dental_v1_subscription } from "./subscription_pb";
@@ -17,7 +17,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file dental/v1/billing.proto.
  */
 export const file_dental_v1_billing: GenFile = /*@__PURE__*/
-  fileDesc("ChdkZW50YWwvdjEvYmlsbGluZy5wcm90bxIJZGVudGFsLnYxIiAKHkJpbGxpbmdTZXJ2aWNlTGlzdFBsYW5zUmVxdWVzdCJuCh9CaWxsaW5nU2VydmljZUxpc3RQbGFuc1Jlc3BvbnNlEh4KBXBsYW5zGAEgAygLMg8uZGVudGFsLnYxLlBsYW4SKwoJcHVyY2hhc2VzGAIgAygLMhguZGVudGFsLnYxLlBsYW5QdXJjaGFzZXMiLwoNUGxhblB1cmNoYXNlcxIPCgdwbGFuX2lkGAEgASgMEg0KBWNvdW50GAIgASgNIhkKF0dldEJpbGxpbmdTdGF0dXNSZXF1ZXN0IqACChhHZXRCaWxsaW5nU3RhdHVzUmVzcG9uc2USKAoHY3VycmVudBgBIAEoCzIXLmRlbnRhbC52MS5TdWJzY3JpcHRpb24SKQoIdXBjb21pbmcYAiADKAsyFy5kZW50YWwudjEuU3Vic2NyaXB0aW9uEi4KCnBhaWRfdW50aWwYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEicKB2NsaW5pY3MYBCADKAsyFi5kZW50YWwudjEuQ2xpbmljVXNhZ2USKQoGcGF5X3RvGAUgAygLMhkuZGVudGFsLnYxLlBheW1lbnRBY2NvdW50EisKD3BlbmRpbmdfcGF5bWVudBgGIAEoCzISLmRlbnRhbC52MS5QYXltZW50InoKC0NsaW5pY1VzYWdlEgoKAmlkGAEgASgMEgwKBG5hbWUYAiABKAkSFgoObGljZW5zZV9udW1iZXIYAyABKAkSDAoEY2l0eRgEIAEoCRIaChJpbnN0YWxsYXRpb25fY291bnQYBSABKA0SDwoHY292ZXJlZBgGIAEoCCJiChNRdW90ZVBheW1lbnRSZXF1ZXN0EhgKB3BsYW5faWQYASABKAxCB7pIBHoCaBASMQoEbW9kZRgCIAEoDjIXLmRlbnRhbC52MS5QdXJjaGFzZU1vZGVCCrpIB4IBBBABIAAiPgoUUXVvdGVQYXltZW50UmVzcG9uc2USJgoFcXVvdGUYASABKAsyFy5kZW50YWwudjEuUGF5bWVudFF1b3RlIqQEChRDcmVhdGVQYXltZW50UmVxdWVzdBIYCgdwbGFuX2lkGAEgASgMQge6SAR6AmgQEjEKBG1vZGUYAiABKA4yFy5kZW50YWwudjEuUHVyY2hhc2VNb2RlQgq6SAeCAQQQASAAEjQKBm1ldGhvZBgDIAEoDjIYLmRlbnRhbC52MS5QYXltZW50TWV0aG9kQgq6SAeCAQQQASAAEi0KCHRyYW5zZmVyGAQgASgLMhkuZGVudGFsLnYxLk1hbnVhbFRyYW5zZmVySAA6zgK6SMoCGqsBChNjYXJkX2xhc3Q0X3JlcXVpcmVkEkJhIGNhcmQgdG8gY2FyZCBwYXltZW50IG5lZWRzIHRoZSBsYXN0IDQgZGlnaXRzIG9mIHRoZSBwYXllcidzIGNhcmQaUHRoaXMubWV0aG9kICE9IDEgfHwgKGhhcyh0aGlzLnRyYW5zZmVyKSAmJiB0aGlzLnRyYW5zZmVyLnBheWVyX2NhcmRfbGFzdDQgIT0gJycpGpkBChd0cmFuc2Zlcl9tYXRjaGVzX21ldGhvZBJTYSB0cmFuc2ZlciBpcyByZXF1aXJlZCBmb3IgY2FyZCB0byBjYXJkIGFuZCBiYW5rIHRyYW5zZmVyLCBhbmQgbm90IGFsbG93ZWQgZm9yIGZyZWUaKSh0aGlzLm1ldGhvZCA9PSAzKSA9PSAhaGFzKHRoaXMudHJhbnNmZXIpQgkKB2RldGFpbHMiPAoVQ3JlYXRlUGF5bWVudFJlc3BvbnNlEiMKB3BheW1lbnQYASABKAsyEi5kZW50YWwudjEuUGF5bWVudCIXChVMaXN0TXlQYXltZW50c1JlcXVlc3QiPgoWTGlzdE15UGF5bWVudHNSZXNwb25zZRIkCghwYXltZW50cxgBIAMoCzISLmRlbnRhbC52MS5QYXltZW50IisKFENhbmNlbFBheW1lbnRSZXF1ZXN0EhMKAmlkGAEgASgMQge6SAR6AmgQIjwKFUNhbmNlbFBheW1lbnRSZXNwb25zZRIjCgdwYXltZW50GAEgASgLMhIuZGVudGFsLnYxLlBheW1lbnQiOAoTR2V0TXlBaVVzYWdlUmVxdWVzdBIhCgVtb250aBgBIAEoCzISLmRlbnRhbC52MS5BaU1vbnRoIpsCChRHZXRNeUFpVXNhZ2VSZXNwb25zZRIhCgVtb250aBgBIAEoCzISLmRlbnRhbC52MS5BaU1vbnRoEhQKDGNoYXJnZV9yaWFscxgCIAEoAxIUCgxidWRnZXRfcmlhbHMYAyABKAMSGwoTYnVkZ2V0X3VzZWRfcGVyY2VudBgEIAEoDRIvCglieV9jbGluaWMYBiADKAsyHC5kZW50YWwudjEuQWlPd25lclVzYWdlR3JvdXASLQoHYnlfdXNlchgHIAMoCzIcLmRlbnRhbC52MS5BaU93bmVyVXNhZ2VHcm91cBITCgtwcm92aXNpb25hbBgIIAEoCBIVCg1iYWxhbmNlX3JpYWxzGAkgASgDSgQIBRAGUgVjYWxscyJtChFBaU93bmVyVXNhZ2VHcm91cBIKCgJpZBgBIAEoDBINCgVsYWJlbBgCIAEoCRIUCgxjaGFyZ2VfcmlhbHMYBSABKANKBAgDEARKBAgEEAVSBWNhbGxzUhRidWRnZXRfc2hhcmVfcGVyY2VudCJQChlMaXN0TXlBaVN0YXRlbWVudHNSZXF1ZXN0EhcKBHBhZ2UYASABKA1CCbpIBioEGKCNBhIaCglwYWdlX3NpemUYAiABKA1CB7pIBCoCGGQiZAoaTGlzdE15QWlTdGF0ZW1lbnRzUmVzcG9uc2USMQoFaXRlbXMYASADKAsyIi5kZW50YWwudjEuQWlPd25lclN0YXRlbWVudFN1bW1hcnkSEwoLdG90YWxfY291bnQYAiABKA0iLgoXR2V0TXlBaVN0YXRlbWVudFJlcXVlc3QSEwoCaWQYASABKAxCB7pIBHoCaBAiSgoYR2V0TXlBaVN0YXRlbWVudFJlc3BvbnNlEi4KCXN0YXRlbWVudBgBIAEoCzIbLmRlbnRhbC52MS5BaU93bmVyU3RhdGVtZW50IpICChdBaU93bmVyU3RhdGVtZW50U3VtbWFyeRIKCgJpZBgBIAEoDBIOCgZudW1iZXIYAiABKAkSEgoKb3duZXJfbmFtZRgDIAEoCRIhCgVtb250aBgEIAEoCzISLmRlbnRhbC52MS5BaU1vbnRoEiwKBnN0YXR1cxgFIAEoDjIcLmRlbnRhbC52MS5BaVN0YXRlbWVudFN0YXR1cxIXCg90b3RhbF9kdWVfcmlhbHMYBiABKAMSMAoMZmluYWxpemVkX2F0GAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIrCgdwYWlkX2F0GAggASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCLLAgoQQWlPd25lclN0YXRlbWVudBIzCgdzdW1tYXJ5GAEgASgLMiIuZGVudGFsLnYxLkFpT3duZXJTdGF0ZW1lbnRTdW1tYXJ5EjEKB2J5X3Rhc2sYAiADKAsyIC5kZW50YWwudjEuQWlPd25lclN0YXRlbWVudEdyb3VwEjMKCWJ5X2NsaW5pYxgDIAMoCzIgLmRlbnRhbC52MS5BaU93bmVyU3RhdGVtZW50R3JvdXASMQoHYnlfdXNlchgEIAMoCzIgLmRlbnRhbC52MS5BaU93bmVyU3RhdGVtZW50R3JvdXASFQoNY2hhcmdlc19yaWFscxgFIAEoAxIxCgthZGp1c3RtZW50cxgGIAMoCzIcLmRlbnRhbC52MS5BaU93bmVyQWRqdXN0bWVudBIdChVjYXJyaWVkX3RvX25leHRfcmlhbHMYByABKAMiVQoVQWlPd25lclN0YXRlbWVudEdyb3VwEgoKAmlkGAEgASgMEg0KBWxhYmVsGAIgASgJEhQKDGNoYXJnZV9yaWFscxgDIAEoA0oECAQQBVIFY2FsbHMifAoRQWlPd25lckFkanVzdG1lbnQSKQoEa2luZBgBIAEoDjIbLmRlbnRhbC52MS5BaUFkanVzdG1lbnRLaW5kEhQKDGFtb3VudF9yaWFscxgCIAEoAxImCgpmcm9tX21vbnRoGAMgASgLMhIuZGVudGFsLnYxLkFpTW9udGgyxAYKDkJpbGxpbmdTZXJ2aWNlEmQKCUxpc3RQbGFucxIpLmRlbnRhbC52MS5CaWxsaW5nU2VydmljZUxpc3RQbGFuc1JlcXVlc3QaKi5kZW50YWwudjEuQmlsbGluZ1NlcnZpY2VMaXN0UGxhbnNSZXNwb25zZSIAEl0KEEdldEJpbGxpbmdTdGF0dXMSIi5kZW50YWwudjEuR2V0QmlsbGluZ1N0YXR1c1JlcXVlc3QaIy5kZW50YWwudjEuR2V0QmlsbGluZ1N0YXR1c1Jlc3BvbnNlIgASUQoMUXVvdGVQYXltZW50Eh4uZGVudGFsLnYxLlF1b3RlUGF5bWVudFJlcXVlc3QaHy5kZW50YWwudjEuUXVvdGVQYXltZW50UmVzcG9uc2UiABJUCg1DcmVhdGVQYXltZW50Eh8uZGVudGFsLnYxLkNyZWF0ZVBheW1lbnRSZXF1ZXN0GiAuZGVudGFsLnYxLkNyZWF0ZVBheW1lbnRSZXNwb25zZSIAElcKDkxpc3RNeVBheW1lbnRzEiAuZGVudGFsLnYxLkxpc3RNeVBheW1lbnRzUmVxdWVzdBohLmRlbnRhbC52MS5MaXN0TXlQYXltZW50c1Jlc3BvbnNlIgASVAoNQ2FuY2VsUGF5bWVudBIfLmRlbnRhbC52MS5DYW5jZWxQYXltZW50UmVxdWVzdBogLmRlbnRhbC52MS5DYW5jZWxQYXltZW50UmVzcG9uc2UiABJRCgxHZXRNeUFpVXNhZ2USHi5kZW50YWwudjEuR2V0TXlBaVVzYWdlUmVxdWVzdBofLmRlbnRhbC52MS5HZXRNeUFpVXNhZ2VSZXNwb25zZSIAEmMKEkxpc3RNeUFpU3RhdGVtZW50cxIkLmRlbnRhbC52MS5MaXN0TXlBaVN0YXRlbWVudHNSZXF1ZXN0GiUuZGVudGFsLnYxLkxpc3RNeUFpU3RhdGVtZW50c1Jlc3BvbnNlIgASXQoQR2V0TXlBaVN0YXRlbWVudBIiLmRlbnRhbC52MS5HZXRNeUFpU3RhdGVtZW50UmVxdWVzdBojLmRlbnRhbC52MS5HZXRNeUFpU3RhdGVtZW50UmVzcG9uc2UiAGIGcHJvdG8z", [file_buf_validate_validate, file_dental_v1_ai, file_dental_v1_subscription, file_google_protobuf_timestamp]);
+  fileDesc("ChdkZW50YWwvdjEvYmlsbGluZy5wcm90bxIJZGVudGFsLnYxIiAKHkJpbGxpbmdTZXJ2aWNlTGlzdFBsYW5zUmVxdWVzdCJuCh9CaWxsaW5nU2VydmljZUxpc3RQbGFuc1Jlc3BvbnNlEh4KBXBsYW5zGAEgAygLMg8uZGVudGFsLnYxLlBsYW4SKwoJcHVyY2hhc2VzGAIgAygLMhguZGVudGFsLnYxLlBsYW5QdXJjaGFzZXMiLwoNUGxhblB1cmNoYXNlcxIPCgdwbGFuX2lkGAEgASgMEg0KBWNvdW50GAIgASgNIhkKF0dldEJpbGxpbmdTdGF0dXNSZXF1ZXN0Is8CChhHZXRCaWxsaW5nU3RhdHVzUmVzcG9uc2USKAoHY3VycmVudBgBIAEoCzIXLmRlbnRhbC52MS5TdWJzY3JpcHRpb24SKQoIdXBjb21pbmcYAiADKAsyFy5kZW50YWwudjEuU3Vic2NyaXB0aW9uEi4KCnBhaWRfdW50aWwYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEicKB2NsaW5pY3MYBCADKAsyFi5kZW50YWwudjEuQ2xpbmljVXNhZ2USKQoGcGF5X3RvGAUgAygLMhkuZGVudGFsLnYxLlBheW1lbnRBY2NvdW50EisKD3BlbmRpbmdfcGF5bWVudBgGIAEoCzISLmRlbnRhbC52MS5QYXltZW50Ei0KEXBlbmRpbmdfYWlfdG9wX3VwGAcgASgLMhIuZGVudGFsLnYxLlBheW1lbnQiegoLQ2xpbmljVXNhZ2USCgoCaWQYASABKAwSDAoEbmFtZRgCIAEoCRIWCg5saWNlbnNlX251bWJlchgDIAEoCRIMCgRjaXR5GAQgASgJEhoKEmluc3RhbGxhdGlvbl9jb3VudBgFIAEoDRIPCgdjb3ZlcmVkGAYgASgIImIKE1F1b3RlUGF5bWVudFJlcXVlc3QSGAoHcGxhbl9pZBgBIAEoDEIHukgEegJoEBIxCgRtb2RlGAIgASgOMhcuZGVudGFsLnYxLlB1cmNoYXNlTW9kZUIKukgHggEEEAEgACI+ChRRdW90ZVBheW1lbnRSZXNwb25zZRImCgVxdW90ZRgBIAEoCzIXLmRlbnRhbC52MS5QYXltZW50UXVvdGUipAQKFENyZWF0ZVBheW1lbnRSZXF1ZXN0EhgKB3BsYW5faWQYASABKAxCB7pIBHoCaBASMQoEbW9kZRgCIAEoDjIXLmRlbnRhbC52MS5QdXJjaGFzZU1vZGVCCrpIB4IBBBABIAASNAoGbWV0aG9kGAMgASgOMhguZGVudGFsLnYxLlBheW1lbnRNZXRob2RCCrpIB4IBBBABIAASLQoIdHJhbnNmZXIYBCABKAsyGS5kZW50YWwudjEuTWFudWFsVHJhbnNmZXJIADrOArpIygIaqwEKE2NhcmRfbGFzdDRfcmVxdWlyZWQSQmEgY2FyZCB0byBjYXJkIHBheW1lbnQgbmVlZHMgdGhlIGxhc3QgNCBkaWdpdHMgb2YgdGhlIHBheWVyJ3MgY2FyZBpQdGhpcy5tZXRob2QgIT0gMSB8fCAoaGFzKHRoaXMudHJhbnNmZXIpICYmIHRoaXMudHJhbnNmZXIucGF5ZXJfY2FyZF9sYXN0NCAhPSAnJykamQEKF3RyYW5zZmVyX21hdGNoZXNfbWV0aG9kElNhIHRyYW5zZmVyIGlzIHJlcXVpcmVkIGZvciBjYXJkIHRvIGNhcmQgYW5kIGJhbmsgdHJhbnNmZXIsIGFuZCBub3QgYWxsb3dlZCBmb3IgZnJlZRopKHRoaXMubWV0aG9kID09IDMpID09ICFoYXModGhpcy50cmFuc2ZlcilCCQoHZGV0YWlscyI8ChVDcmVhdGVQYXltZW50UmVzcG9uc2USIwoHcGF5bWVudBgBIAEoCzISLmRlbnRhbC52MS5QYXltZW50IsQDChRDcmVhdGVBaVRvcFVwUmVxdWVzdBJmCgljbGluaWNfaWQYASABKAxCU7pIULoBTQoLb3B0aW9uYWxfaWQSGW11c3QgYmUgZW1wdHkgb3IgMTYgYnl0ZXMaI3NpemUodGhpcykgPT0gMCB8fCBzaXplKHRoaXMpID09IDE2EiQKDGFtb3VudF9yaWFscxgCIAEoA0IOukgLIgkYgKCUpY0dIAASNAoGbWV0aG9kGAMgASgOMhguZGVudGFsLnYxLlBheW1lbnRNZXRob2RCCrpIB4IBBBgBGAISMwoIdHJhbnNmZXIYBCABKAsyGS5kZW50YWwudjEuTWFudWFsVHJhbnNmZXJCBrpIA8gBATqyAbpIrgEaqwEKE2NhcmRfbGFzdDRfcmVxdWlyZWQSQmEgY2FyZCB0byBjYXJkIHBheW1lbnQgbmVlZHMgdGhlIGxhc3QgNCBkaWdpdHMgb2YgdGhlIHBheWVyJ3MgY2FyZBpQdGhpcy5tZXRob2QgIT0gMSB8fCAoaGFzKHRoaXMudHJhbnNmZXIpICYmIHRoaXMudHJhbnNmZXIucGF5ZXJfY2FyZF9sYXN0NCAhPSAnJykiPAoVQ3JlYXRlQWlUb3BVcFJlc3BvbnNlEiMKB3BheW1lbnQYASABKAsyEi5kZW50YWwudjEuUGF5bWVudCIXChVMaXN0TXlQYXltZW50c1JlcXVlc3QiPgoWTGlzdE15UGF5bWVudHNSZXNwb25zZRIkCghwYXltZW50cxgBIAMoCzISLmRlbnRhbC52MS5QYXltZW50IisKFENhbmNlbFBheW1lbnRSZXF1ZXN0EhMKAmlkGAEgASgMQge6SAR6AmgQIjwKFUNhbmNlbFBheW1lbnRSZXNwb25zZRIjCgdwYXltZW50GAEgASgLMhIuZGVudGFsLnYxLlBheW1lbnQiOAoTR2V0TXlBaVVzYWdlUmVxdWVzdBIhCgVtb250aBgBIAEoCzISLmRlbnRhbC52MS5BaU1vbnRoIsQCChRHZXRNeUFpVXNhZ2VSZXNwb25zZRIhCgVtb250aBgBIAEoCzISLmRlbnRhbC52MS5BaU1vbnRoEhQKDGNoYXJnZV9yaWFscxgCIAEoAxIUCgxidWRnZXRfcmlhbHMYAyABKAMSGwoTYnVkZ2V0X3VzZWRfcGVyY2VudBgEIAEoDRIvCglieV9jbGluaWMYBiADKAsyHC5kZW50YWwudjEuQWlPd25lclVzYWdlR3JvdXASLQoHYnlfdXNlchgHIAMoCzIcLmRlbnRhbC52MS5BaU93bmVyVXNhZ2VHcm91cBITCgtwcm92aXNpb25hbBgIIAEoCBIVCg1iYWxhbmNlX3JpYWxzGAkgASgDEicKCGJhbGFuY2VzGAogASgLMhUuZGVudGFsLnYxLkFpQmFsYW5jZXNKBAgFEAZSBWNhbGxzIm0KEUFpT3duZXJVc2FnZUdyb3VwEgoKAmlkGAEgASgMEg0KBWxhYmVsGAIgASgJEhQKDGNoYXJnZV9yaWFscxgFIAEoA0oECAMQBEoECAQQBVIFY2FsbHNSFGJ1ZGdldF9zaGFyZV9wZXJjZW50IlAKGUxpc3RNeUFpU3RhdGVtZW50c1JlcXVlc3QSFwoEcGFnZRgBIAEoDUIJukgGKgQYoI0GEhoKCXBhZ2Vfc2l6ZRgCIAEoDUIHukgEKgIYZCJkChpMaXN0TXlBaVN0YXRlbWVudHNSZXNwb25zZRIxCgVpdGVtcxgBIAMoCzIiLmRlbnRhbC52MS5BaU93bmVyU3RhdGVtZW50U3VtbWFyeRITCgt0b3RhbF9jb3VudBgCIAEoDSIuChdHZXRNeUFpU3RhdGVtZW50UmVxdWVzdBITCgJpZBgBIAEoDEIHukgEegJoECJKChhHZXRNeUFpU3RhdGVtZW50UmVzcG9uc2USLgoJc3RhdGVtZW50GAEgASgLMhsuZGVudGFsLnYxLkFpT3duZXJTdGF0ZW1lbnQikgIKF0FpT3duZXJTdGF0ZW1lbnRTdW1tYXJ5EgoKAmlkGAEgASgMEg4KBm51bWJlchgCIAEoCRISCgpvd25lcl9uYW1lGAMgASgJEiEKBW1vbnRoGAQgASgLMhIuZGVudGFsLnYxLkFpTW9udGgSLAoGc3RhdHVzGAUgASgOMhwuZGVudGFsLnYxLkFpU3RhdGVtZW50U3RhdHVzEhcKD3RvdGFsX2R1ZV9yaWFscxgGIAEoAxIwCgxmaW5hbGl6ZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEisKB3BhaWRfYXQYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIssCChBBaU93bmVyU3RhdGVtZW50EjMKB3N1bW1hcnkYASABKAsyIi5kZW50YWwudjEuQWlPd25lclN0YXRlbWVudFN1bW1hcnkSMQoHYnlfdGFzaxgCIAMoCzIgLmRlbnRhbC52MS5BaU93bmVyU3RhdGVtZW50R3JvdXASMwoJYnlfY2xpbmljGAMgAygLMiAuZGVudGFsLnYxLkFpT3duZXJTdGF0ZW1lbnRHcm91cBIxCgdieV91c2VyGAQgAygLMiAuZGVudGFsLnYxLkFpT3duZXJTdGF0ZW1lbnRHcm91cBIVCg1jaGFyZ2VzX3JpYWxzGAUgASgDEjEKC2FkanVzdG1lbnRzGAYgAygLMhwuZGVudGFsLnYxLkFpT3duZXJBZGp1c3RtZW50Eh0KFWNhcnJpZWRfdG9fbmV4dF9yaWFscxgHIAEoAyJVChVBaU93bmVyU3RhdGVtZW50R3JvdXASCgoCaWQYASABKAwSDQoFbGFiZWwYAiABKAkSFAoMY2hhcmdlX3JpYWxzGAMgASgDSgQIBBAFUgVjYWxscyJ8ChFBaU93bmVyQWRqdXN0bWVudBIpCgRraW5kGAEgASgOMhsuZGVudGFsLnYxLkFpQWRqdXN0bWVudEtpbmQSFAoMYW1vdW50X3JpYWxzGAIgASgDEiYKCmZyb21fbW9udGgYAyABKAsyEi5kZW50YWwudjEuQWlNb250aDKaBwoOQmlsbGluZ1NlcnZpY2USZAoJTGlzdFBsYW5zEikuZGVudGFsLnYxLkJpbGxpbmdTZXJ2aWNlTGlzdFBsYW5zUmVxdWVzdBoqLmRlbnRhbC52MS5CaWxsaW5nU2VydmljZUxpc3RQbGFuc1Jlc3BvbnNlIgASXQoQR2V0QmlsbGluZ1N0YXR1cxIiLmRlbnRhbC52MS5HZXRCaWxsaW5nU3RhdHVzUmVxdWVzdBojLmRlbnRhbC52MS5HZXRCaWxsaW5nU3RhdHVzUmVzcG9uc2UiABJRCgxRdW90ZVBheW1lbnQSHi5kZW50YWwudjEuUXVvdGVQYXltZW50UmVxdWVzdBofLmRlbnRhbC52MS5RdW90ZVBheW1lbnRSZXNwb25zZSIAElQKDUNyZWF0ZVBheW1lbnQSHy5kZW50YWwudjEuQ3JlYXRlUGF5bWVudFJlcXVlc3QaIC5kZW50YWwudjEuQ3JlYXRlUGF5bWVudFJlc3BvbnNlIgASVwoOTGlzdE15UGF5bWVudHMSIC5kZW50YWwudjEuTGlzdE15UGF5bWVudHNSZXF1ZXN0GiEuZGVudGFsLnYxLkxpc3RNeVBheW1lbnRzUmVzcG9uc2UiABJUCg1DYW5jZWxQYXltZW50Eh8uZGVudGFsLnYxLkNhbmNlbFBheW1lbnRSZXF1ZXN0GiAuZGVudGFsLnYxLkNhbmNlbFBheW1lbnRSZXNwb25zZSIAElQKDUNyZWF0ZUFpVG9wVXASHy5kZW50YWwudjEuQ3JlYXRlQWlUb3BVcFJlcXVlc3QaIC5kZW50YWwudjEuQ3JlYXRlQWlUb3BVcFJlc3BvbnNlIgASUQoMR2V0TXlBaVVzYWdlEh4uZGVudGFsLnYxLkdldE15QWlVc2FnZVJlcXVlc3QaHy5kZW50YWwudjEuR2V0TXlBaVVzYWdlUmVzcG9uc2UiABJjChJMaXN0TXlBaVN0YXRlbWVudHMSJC5kZW50YWwudjEuTGlzdE15QWlTdGF0ZW1lbnRzUmVxdWVzdBolLmRlbnRhbC52MS5MaXN0TXlBaVN0YXRlbWVudHNSZXNwb25zZSIAEl0KEEdldE15QWlTdGF0ZW1lbnQSIi5kZW50YWwudjEuR2V0TXlBaVN0YXRlbWVudFJlcXVlc3QaIy5kZW50YWwudjEuR2V0TXlBaVN0YXRlbWVudFJlc3BvbnNlIgBiBnByb3RvMw", [file_buf_validate_validate, file_dental_v1_ai, file_dental_v1_subscription, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message dental.v1.BillingServiceListPlansRequest
@@ -138,11 +138,18 @@ export type GetBillingStatusResponse = Message<"dental.v1.GetBillingStatusRespon
   payTo: PaymentAccount[];
 
   /**
-   * The payment waiting for review, if any.
+   * The payment for a subscription waiting for review, if any.
    *
    * @generated from field: dental.v1.Payment pending_payment = 6;
    */
   pendingPayment?: Payment | undefined;
+
+  /**
+   * The payment for the AI balance waiting for review, if any.
+   *
+   * @generated from field: dental.v1.Payment pending_ai_top_up = 7;
+   */
+  pendingAiTopUp?: Payment | undefined;
 };
 
 /**
@@ -304,6 +311,59 @@ export const CreatePaymentResponseSchema: GenMessage<CreatePaymentResponse> = /*
   messageDesc(file_dental_v1_billing, 9);
 
 /**
+ * @generated from message dental.v1.CreateAiTopUpRequest
+ */
+export type CreateAiTopUpRequest = Message<"dental.v1.CreateAiTopUpRequest"> & {
+  /**
+   * 16 raw UUID bytes: the clinic to top up; empty: the shared balance.
+   *
+   * @generated from field: bytes clinic_id = 1;
+   */
+  clinicId: Uint8Array;
+
+  /**
+   * @generated from field: int64 amount_rials = 2;
+   */
+  amountRials: bigint;
+
+  /**
+   * PAYMENT_METHOD_CARD_TO_CARD or PAYMENT_METHOD_BANK_TRANSFER.
+   *
+   * @generated from field: dental.v1.PaymentMethod method = 3;
+   */
+  method: PaymentMethod;
+
+  /**
+   * @generated from field: dental.v1.ManualTransfer transfer = 4;
+   */
+  transfer?: ManualTransfer | undefined;
+};
+
+/**
+ * Describes the message dental.v1.CreateAiTopUpRequest.
+ * Use `create(CreateAiTopUpRequestSchema)` to create a new message.
+ */
+export const CreateAiTopUpRequestSchema: GenMessage<CreateAiTopUpRequest> = /*@__PURE__*/
+  messageDesc(file_dental_v1_billing, 10);
+
+/**
+ * @generated from message dental.v1.CreateAiTopUpResponse
+ */
+export type CreateAiTopUpResponse = Message<"dental.v1.CreateAiTopUpResponse"> & {
+  /**
+   * @generated from field: dental.v1.Payment payment = 1;
+   */
+  payment?: Payment | undefined;
+};
+
+/**
+ * Describes the message dental.v1.CreateAiTopUpResponse.
+ * Use `create(CreateAiTopUpResponseSchema)` to create a new message.
+ */
+export const CreateAiTopUpResponseSchema: GenMessage<CreateAiTopUpResponse> = /*@__PURE__*/
+  messageDesc(file_dental_v1_billing, 11);
+
+/**
  * @generated from message dental.v1.ListMyPaymentsRequest
  */
 export type ListMyPaymentsRequest = Message<"dental.v1.ListMyPaymentsRequest"> & {
@@ -314,7 +374,7 @@ export type ListMyPaymentsRequest = Message<"dental.v1.ListMyPaymentsRequest"> &
  * Use `create(ListMyPaymentsRequestSchema)` to create a new message.
  */
 export const ListMyPaymentsRequestSchema: GenMessage<ListMyPaymentsRequest> = /*@__PURE__*/
-  messageDesc(file_dental_v1_billing, 10);
+  messageDesc(file_dental_v1_billing, 12);
 
 /**
  * @generated from message dental.v1.ListMyPaymentsResponse
@@ -331,7 +391,7 @@ export type ListMyPaymentsResponse = Message<"dental.v1.ListMyPaymentsResponse">
  * Use `create(ListMyPaymentsResponseSchema)` to create a new message.
  */
 export const ListMyPaymentsResponseSchema: GenMessage<ListMyPaymentsResponse> = /*@__PURE__*/
-  messageDesc(file_dental_v1_billing, 11);
+  messageDesc(file_dental_v1_billing, 13);
 
 /**
  * @generated from message dental.v1.CancelPaymentRequest
@@ -350,7 +410,7 @@ export type CancelPaymentRequest = Message<"dental.v1.CancelPaymentRequest"> & {
  * Use `create(CancelPaymentRequestSchema)` to create a new message.
  */
 export const CancelPaymentRequestSchema: GenMessage<CancelPaymentRequest> = /*@__PURE__*/
-  messageDesc(file_dental_v1_billing, 12);
+  messageDesc(file_dental_v1_billing, 14);
 
 /**
  * @generated from message dental.v1.CancelPaymentResponse
@@ -367,7 +427,7 @@ export type CancelPaymentResponse = Message<"dental.v1.CancelPaymentResponse"> &
  * Use `create(CancelPaymentResponseSchema)` to create a new message.
  */
 export const CancelPaymentResponseSchema: GenMessage<CancelPaymentResponse> = /*@__PURE__*/
-  messageDesc(file_dental_v1_billing, 13);
+  messageDesc(file_dental_v1_billing, 15);
 
 /**
  * @generated from message dental.v1.GetMyAiUsageRequest
@@ -386,7 +446,7 @@ export type GetMyAiUsageRequest = Message<"dental.v1.GetMyAiUsageRequest"> & {
  * Use `create(GetMyAiUsageRequestSchema)` to create a new message.
  */
 export const GetMyAiUsageRequestSchema: GenMessage<GetMyAiUsageRequest> = /*@__PURE__*/
-  messageDesc(file_dental_v1_billing, 14);
+  messageDesc(file_dental_v1_billing, 16);
 
 /**
  * @generated from message dental.v1.GetMyAiUsageResponse
@@ -434,12 +494,16 @@ export type GetMyAiUsageResponse = Message<"dental.v1.GetMyAiUsageResponse"> & {
   provisional: boolean;
 
   /**
-   * What the owner can still use now, whichever month is asked for: his prepaid balance in whole rials,
-   * rounded down; can be below 0.
+   * The sum of all balances now, whichever month is asked for.
    *
    * @generated from field: int64 balance_rials = 9;
    */
   balanceRials: bigint;
+
+  /**
+   * @generated from field: dental.v1.AiBalances balances = 10;
+   */
+  balances?: AiBalances | undefined;
 };
 
 /**
@@ -447,7 +511,7 @@ export type GetMyAiUsageResponse = Message<"dental.v1.GetMyAiUsageResponse"> & {
  * Use `create(GetMyAiUsageResponseSchema)` to create a new message.
  */
 export const GetMyAiUsageResponseSchema: GenMessage<GetMyAiUsageResponse> = /*@__PURE__*/
-  messageDesc(file_dental_v1_billing, 15);
+  messageDesc(file_dental_v1_billing, 17);
 
 /**
  * The owner's own clinics and staff only. Groups sum to charge_rials (largest remainder).
@@ -476,7 +540,7 @@ export type AiOwnerUsageGroup = Message<"dental.v1.AiOwnerUsageGroup"> & {
  * Use `create(AiOwnerUsageGroupSchema)` to create a new message.
  */
 export const AiOwnerUsageGroupSchema: GenMessage<AiOwnerUsageGroup> = /*@__PURE__*/
-  messageDesc(file_dental_v1_billing, 16);
+  messageDesc(file_dental_v1_billing, 18);
 
 /**
  * @generated from message dental.v1.ListMyAiStatementsRequest
@@ -498,7 +562,7 @@ export type ListMyAiStatementsRequest = Message<"dental.v1.ListMyAiStatementsReq
  * Use `create(ListMyAiStatementsRequestSchema)` to create a new message.
  */
 export const ListMyAiStatementsRequestSchema: GenMessage<ListMyAiStatementsRequest> = /*@__PURE__*/
-  messageDesc(file_dental_v1_billing, 17);
+  messageDesc(file_dental_v1_billing, 19);
 
 /**
  * @generated from message dental.v1.ListMyAiStatementsResponse
@@ -520,7 +584,7 @@ export type ListMyAiStatementsResponse = Message<"dental.v1.ListMyAiStatementsRe
  * Use `create(ListMyAiStatementsResponseSchema)` to create a new message.
  */
 export const ListMyAiStatementsResponseSchema: GenMessage<ListMyAiStatementsResponse> = /*@__PURE__*/
-  messageDesc(file_dental_v1_billing, 18);
+  messageDesc(file_dental_v1_billing, 20);
 
 /**
  * @generated from message dental.v1.GetMyAiStatementRequest
@@ -537,7 +601,7 @@ export type GetMyAiStatementRequest = Message<"dental.v1.GetMyAiStatementRequest
  * Use `create(GetMyAiStatementRequestSchema)` to create a new message.
  */
 export const GetMyAiStatementRequestSchema: GenMessage<GetMyAiStatementRequest> = /*@__PURE__*/
-  messageDesc(file_dental_v1_billing, 19);
+  messageDesc(file_dental_v1_billing, 21);
 
 /**
  * @generated from message dental.v1.GetMyAiStatementResponse
@@ -554,7 +618,7 @@ export type GetMyAiStatementResponse = Message<"dental.v1.GetMyAiStatementRespon
  * Use `create(GetMyAiStatementResponseSchema)` to create a new message.
  */
 export const GetMyAiStatementResponseSchema: GenMessage<GetMyAiStatementResponse> = /*@__PURE__*/
-  messageDesc(file_dental_v1_billing, 20);
+  messageDesc(file_dental_v1_billing, 22);
 
 /**
  * The owner's view of a statement: owner, number, month, status, charges by clinic, user and kind
@@ -611,7 +675,7 @@ export type AiOwnerStatementSummary = Message<"dental.v1.AiOwnerStatementSummary
  * Use `create(AiOwnerStatementSummarySchema)` to create a new message.
  */
 export const AiOwnerStatementSummarySchema: GenMessage<AiOwnerStatementSummary> = /*@__PURE__*/
-  messageDesc(file_dental_v1_billing, 21);
+  messageDesc(file_dental_v1_billing, 23);
 
 /**
  * @generated from message dental.v1.AiOwnerStatement
@@ -666,7 +730,7 @@ export type AiOwnerStatement = Message<"dental.v1.AiOwnerStatement"> & {
  * Use `create(AiOwnerStatementSchema)` to create a new message.
  */
 export const AiOwnerStatementSchema: GenMessage<AiOwnerStatement> = /*@__PURE__*/
-  messageDesc(file_dental_v1_billing, 22);
+  messageDesc(file_dental_v1_billing, 24);
 
 /**
  * Groups of one breakdown are rounded by largest remainder, so they sum to charges_rials.
@@ -695,7 +759,7 @@ export type AiOwnerStatementGroup = Message<"dental.v1.AiOwnerStatementGroup"> &
  * Use `create(AiOwnerStatementGroupSchema)` to create a new message.
  */
 export const AiOwnerStatementGroupSchema: GenMessage<AiOwnerStatementGroup> = /*@__PURE__*/
-  messageDesc(file_dental_v1_billing, 23);
+  messageDesc(file_dental_v1_billing, 25);
 
 /**
  * Kind and signed amount only (above 0 = the owner owes more); the admin's reason never reaches the owner. One line
@@ -725,7 +789,7 @@ export type AiOwnerAdjustment = Message<"dental.v1.AiOwnerAdjustment"> & {
  * Use `create(AiOwnerAdjustmentSchema)` to create a new message.
  */
 export const AiOwnerAdjustmentSchema: GenMessage<AiOwnerAdjustment> = /*@__PURE__*/
-  messageDesc(file_dental_v1_billing, 24);
+  messageDesc(file_dental_v1_billing, 26);
 
 /**
  * Buying subscriptions in the desktop app: plans for sale, the owner's subscriptions
@@ -821,7 +885,22 @@ export const BillingService: GenService<{
     output: typeof CancelPaymentResponseSchema;
   },
   /**
-   * This month's AI charges against the budget, by clinic and by user.
+   * Reports a transfer that tops up the AI balance: one clinic's, or the shared one of all the owner's
+   * clinics. It waits for an administrator (PAYMENT_STATUS_PENDING); the money can be used once it is
+   * approved. CancelPayment withdraws it, ListMyPayments lists it.
+   *
+   * Fails with NOT_FOUND "clinic_not_found" (not one of the owner's clinics), NOT_FOUND
+   * "payment_account_not_found", or FAILED_PRECONDITION "payment_pending": another top-up is waiting.
+   *
+   * @generated from rpc dental.v1.BillingService.CreateAiTopUp
+   */
+  createAiTopUp: {
+    methodKind: "unary";
+    input: typeof CreateAiTopUpRequestSchema;
+    output: typeof CreateAiTopUpResponseSchema;
+  },
+  /**
+   * The AI balances, and this month's AI charges by clinic and by user.
    *
    * @generated from rpc dental.v1.BillingService.GetMyAiUsage
    */

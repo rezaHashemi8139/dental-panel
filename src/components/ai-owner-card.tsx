@@ -15,7 +15,7 @@ import type {
 import { scheduledVersion } from "@/lib/ai-pricing";
 import { useFormat } from "@/lib/format";
 import { uuidToString } from "@/lib/uuid";
-import { AiAdjustmentDialog } from "@/components/ai-adjustment-dialog";
+import { AiAdjustmentDialog, balanceClinics } from "@/components/ai-adjustment-dialog";
 import { AmountSplit } from "@/components/ai-cost";
 import { AiNotAvailable } from "@/components/ai-not-available";
 import { AiOwnerSwitchDialog } from "@/components/ai-owner-dialogs";
@@ -58,12 +58,17 @@ export async function loadAiOwner(userId: Uint8Array, name: string): Promise<AiO
 }
 
 /** The dialog that is open, if any. */
-type Editing = "switch" | "price" | "adjust" | "topUp" | null;
+type Editing = "switch" | "price" | "adjust" | TopUp | null;
+
+/** A top-up of one clinic's own balance, or (no clinic) of the shared one. */
+interface TopUp {
+  clinicId?: Uint8Array;
+}
 
 /**
- * AI for one clinic owner: the switch, the prepaid balance and its top-ups, this month's use,
- * the price, and the latest statements. AI works only while the balance is above 0; budgets and
- * overdue statements no longer stop it.
+ * AI for one clinic owner: the switch, the prepaid balances and their top-ups, this month's use,
+ * the price, and the latest statements. A clinic can use AI while its own balance or the shared
+ * one is above 0; budgets and overdue statements no longer stop it.
  */
 export function AiOwnerCard({ data }: { data: AiOwnerData | null }) {
   const { t } = useTranslation();
@@ -113,7 +118,7 @@ export function AiOwnerCard({ data }: { data: AiOwnerData | null }) {
       {/* Shown even before the first use: a top-up is how an owner starts. */}
       <CardContent className="flex flex-col gap-6">
         <Facts data={data} onEdit={setEditing} />
-        <OptIns clinics={owner.clinics} />
+        <Clinics owner={owner} onTopUp={(clinicId) => setEditing({ clinicId })} />
         <LatestStatements statements={statements} ownerName={owner.fullName} onAdjust={() => setEditing("adjust")} />
       </CardContent>
 
@@ -126,12 +131,14 @@ export function AiOwnerCard({ data }: { data: AiOwnerData | null }) {
           onOpenChange={close}
         />
       )}
-      {(editing === "adjust" || editing === "topUp") && (
+      {editing && editing !== "switch" && editing !== "price" && (
         <AiAdjustmentDialog
           ownerId={owner.userId}
           ownerName={owner.fullName}
           canGrantTrial={owner.trialCreditGrantedRials === 0n}
-          topUp={editing === "topUp"}
+          clinics={balanceClinics(owner)}
+          topUp={editing !== "adjust"}
+          clinicId={editing === "adjust" ? undefined : editing.clinicId}
           onOpenChange={close}
         />
       )}
@@ -145,6 +152,7 @@ function Facts({ data, onEdit }: { data: AiOwnerData; onEdit: (editing: Editing)
   const termsText = useTermsText();
   const { owner, general } = data;
   const own = owner.pricingOverride?.terms;
+  const usable = anyBalance(owner);
 
   return (
     <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -162,11 +170,16 @@ function Facts({ data, onEdit }: { data: AiOwnerData; onEdit: (editing: Editing)
         </span>
       </Detail>
       <Detail label={t("ai.account.balance")}>
-        <span className={owner.balanceRials > 0n ? undefined : "text-destructive"}>{format.rials(owner.balanceRials)}</span>
+        <span className={usable ? undefined : "text-destructive"}>{format.rials(owner.balanceRials)}</span>
+        {owner.balances && (
+          <span className="block text-xs font-normal">
+            {t("ai.account.sharedBalance", { amount: format.rials(owner.balances.sharedRials) })}
+          </span>
+        )}
         <span className="block text-xs font-normal text-muted-foreground">
-          {t(owner.balanceRials > 0n ? "ai.account.balanceHint" : "ai.account.balanceEmpty")}
+          {t(usable ? "ai.account.balanceHint" : "ai.account.balanceEmpty")}
         </span>
-        <Button variant="ghost" size="sm" className="-ms-2.5" onClick={() => onEdit("topUp")}>
+        <Button variant="ghost" size="sm" className="-ms-2.5" onClick={() => onEdit({})}>
           <WalletIcon data-icon="inline-start" />
           {t("ai.account.topUp")}
         </Button>
@@ -200,11 +213,30 @@ function EditButton({ onClick }: { onClick: () => void }) {
   );
 }
 
-/** What the owner agreed to for each clinic. Only the owner changes it, in the desktop app. */
-function OptIns({ clinics }: { clinics: AiClinicOptIn[] }) {
+/** Some clinic of the owner can use AI: the shared balance or a clinic's own one is above 0. */
+function anyBalance(owner: AiOwner): boolean {
+  // Without balances (an older server) only the sum is known.
+  if (!owner.balances) return owner.balanceRials > 0n;
+  return owner.balances.sharedRials > 0n || owner.balances.clinics.some((clinic) => clinic.balanceRials > 0n);
+}
+
+interface ClinicsProps {
+  owner: AiOwner;
+  onTopUp: (clinicId: Uint8Array) => void;
+}
+
+/**
+ * Each clinic: what the owner agreed to (only the owner changes it, in the desktop app) and the
+ * clinic's own balance, which its calls use before the shared one.
+ */
+function Clinics({ owner, onTopUp }: ClinicsProps) {
   const { t } = useTranslation();
   const format = useFormat();
+  const { clinics, balances } = owner;
   if (clinics.length === 0) return null;
+  const shared = balances?.sharedRials ?? 0n;
+  const ownBalance = (clinicId: Uint8Array) =>
+    balances?.clinics.find((clinic) => uuidToString(clinic.clinicId) === uuidToString(clinicId))?.balanceRials ?? 0n;
   const who = (on: boolean, name: string, at: AiClinicOptIn["changedAt"], version: number) => (
     <>
       {t(on ? "ai.on" : "ai.off")}
@@ -229,6 +261,7 @@ function OptIns({ clinics }: { clinics: AiClinicOptIn[] }) {
             <TableHead>{t("ai.dimension.clinic")}</TableHead>
             <TableHead>{t("ai.account.title")}</TableHead>
             <TableHead>{t("ai.account.optIn.voice")}</TableHead>
+            {balances && <TableHead>{t("ai.account.clinicBalance")}</TableHead>}
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -254,6 +287,20 @@ function OptIns({ clinics }: { clinics: AiClinicOptIn[] }) {
                   clinic.voiceDisclosureVersion,
                 )}
               </TableCell>
+              {balances && (
+                <TableCell>
+                  <div className="flex w-fit flex-col items-start">
+                    {/* Red when the clinic cannot use AI: neither its own balance nor the shared one is left. */}
+                    <span className={ownBalance(clinic.clinicId) > 0n || shared > 0n ? undefined : "text-destructive"}>
+                      {format.rials(ownBalance(clinic.clinicId))}
+                    </span>
+                    <Button variant="ghost" size="sm" className="-ms-2.5" onClick={() => onTopUp(clinic.clinicId)}>
+                      <WalletIcon data-icon="inline-start" />
+                      {t("ai.account.topUp")}
+                    </Button>
+                  </div>
+                </TableCell>
+              )}
             </TableRow>
           ))}
         </TableBody>

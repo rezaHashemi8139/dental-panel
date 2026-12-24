@@ -31,7 +31,7 @@ import { fromTask } from "@/lib/ai-usage";
 import { useFormat } from "@/lib/format";
 import { uuidFromString, uuidToString } from "@/lib/uuid";
 import { AiActionDialog } from "@/components/ai-action-dialog";
-import { AiAdjustmentDialog } from "@/components/ai-adjustment-dialog";
+import { AiAdjustmentDialog, balanceClinics } from "@/components/ai-adjustment-dialog";
 import { AiAmounts } from "@/components/ai-amounts";
 import { AiNotAvailable } from "@/components/ai-not-available";
 import { useTermsText } from "@/components/ai-pricing-terms";
@@ -368,6 +368,7 @@ function Statement({ statement, summary, canFinalize, limits, owner, prices, bac
           ownerId={summary.ownerId}
           ownerName={summary.ownerName}
           canGrantTrial={owner?.trialCreditGrantedRials === 0n}
+          clinics={balanceClinics(owner)}
           onOpenChange={close}
         />
       )}
@@ -506,6 +507,7 @@ function Adjustments({ statement }: { statement: AiStatement }) {
             <TableHeader>
               <TableRow>
                 <TableHead>{t("ai.adjustment.dialog.kind")}</TableHead>
+                <TableHead>{t("ai.adjustment.dialog.balance")}</TableHead>
                 <TableHead>{t("ai.adjustment.amount")}</TableHead>
                 <TableHead>{t("ai.adjustment.createdAt")}</TableHead>
                 <TableHead>{t("ai.reason.label")}</TableHead>
@@ -516,6 +518,10 @@ function Adjustments({ statement }: { statement: AiStatement }) {
                 // Corrections and the trial credit are sums of several entries and have no ID.
                 <TableRow key={adjustment.id.length > 0 ? uuidToString(adjustment.id) : index}>
                   <TableCell className="font-medium">{labelOf(adjustment)}</TableCell>
+                  <TableCell>
+                    {/* Empty: the balance shared by all the owner's clinics. */}
+                    {adjustment.clinicId.length > 0 ? adjustment.clinicName || t("common.empty") : t("ai.balance.shared")}
+                  </TableCell>
                   <TableCell>{format.rials(adjustment.amountRials)}</TableCell>
                   <TableCell>{format.date(adjustment.createdAt)}</TableCell>
                   <TableCell className="max-w-80 truncate" title={adjustment.reason}>

@@ -11,7 +11,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file dental/v1/ai.proto.
  */
 export const file_dental_v1_ai: GenFile = /*@__PURE__*/
-  fileDesc("ChJkZW50YWwvdjEvYWkucHJvdG8SCWRlbnRhbC52MSI+CgdBaU1vbnRoEhkKBHllYXIYASABKA1CC7pICCoGGNwLKPgKEhgKBW1vbnRoGAIgASgNQgm6SAYqBBgMKAEq5QEKCkFpVGFza1R5cGUSHAoYQUlfVEFTS19UWVBFX1VOU1BFQ0lGSUVEEAASHwobQUlfVEFTS19UWVBFX0FTU0lTVEFOVF9URVhUEAESIAocQUlfVEFTS19UWVBFX0FTU0lTVEFOVF9UT09MUxACEhcKE0FJX1RBU0tfVFlQRV9WSVNJT04QAxIeChpBSV9UQVNLX1RZUEVfVFJBTlNDUklQVElPThAEEiIKHkFJX1RBU0tfVFlQRV9TVFJVQ1RVUkVEX09VVFBVVBAFEhkKFUFJX1RBU0tfVFlQRV9ERUNJU0lPThAGKrYBCgxBaUNvc3RTdGF0dXMSHgoaQUlfQ09TVF9TVEFUVVNfVU5TUEVDSUZJRUQQABIaChZBSV9DT1NUX1NUQVRVU19QRU5ESU5HEAESGAoUQUlfQ09TVF9TVEFUVVNfRVhBQ1QQAhIcChhBSV9DT1NUX1NUQVRVU19FU1RJTUFURUQQAxIZChVBSV9DT1NUX1NUQVRVU19GQUlMRUQQBBIXChNBSV9DT1NUX1NUQVRVU19IRUxEEAUqgQIKEUFpU3RhdGVtZW50U3RhdHVzEiMKH0FJX1NUQVRFTUVOVF9TVEFUVVNfVU5TUEVDSUZJRUQQABIdChlBSV9TVEFURU1FTlRfU1RBVFVTX0RSQUZUEAESIwofQUlfU1RBVEVNRU5UX1NUQVRVU19QUk9WSVNJT05BTBACEiEKHUFJX1NUQVRFTUVOVF9TVEFUVVNfRklOQUxJWkVEEAMSHAoYQUlfU1RBVEVNRU5UX1NUQVRVU19QQUlEEAQSHAoYQUlfU1RBVEVNRU5UX1NUQVRVU19WT0lEEAUSJAogQUlfU1RBVEVNRU5UX1NUQVRVU19DQVJSSUVEX09WRVIQBiqCAgoQQWlBZGp1c3RtZW50S2luZBIiCh5BSV9BREpVU1RNRU5UX0tJTkRfVU5TUEVDSUZJRUQQABIdChlBSV9BREpVU1RNRU5UX0tJTkRfQ1JFRElUEAESHAoYQUlfQURKVVNUTUVOVF9LSU5EX0RFQklUEAISIwofQUlfQURKVVNUTUVOVF9LSU5EX1RSSUFMX0NSRURJVBADEiYKIkFJX0FESlVTVE1FTlRfS0lORF9MQVRFX0NPUlJFQ1RJT04QBBIhCh1BSV9BREpVU1RNRU5UX0tJTkRfQ0FSUllfT1ZFUhAFEh0KGUFJX0FESlVTVE1FTlRfS0lORF9UT1BfVVAQBmIGcHJvdG8z", [file_buf_validate_validate]);
+  fileDesc("ChJkZW50YWwvdjEvYWkucHJvdG8SCWRlbnRhbC52MSI+CgdBaU1vbnRoEhkKBHllYXIYASABKA1CC7pICCoGGNwLKPgKEhgKBW1vbnRoGAIgASgNQgm6SAYqBBgMKAEiTwoKQWlCYWxhbmNlcxIUCgxzaGFyZWRfcmlhbHMYASABKAMSKwoHY2xpbmljcxgCIAMoCzIaLmRlbnRhbC52MS5BaUNsaW5pY0JhbGFuY2UiUAoPQWlDbGluaWNCYWxhbmNlEhEKCWNsaW5pY19pZBgBIAEoDBITCgtjbGluaWNfbmFtZRgCIAEoCRIVCg1iYWxhbmNlX3JpYWxzGAMgASgDKuUBCgpBaVRhc2tUeXBlEhwKGEFJX1RBU0tfVFlQRV9VTlNQRUNJRklFRBAAEh8KG0FJX1RBU0tfVFlQRV9BU1NJU1RBTlRfVEVYVBABEiAKHEFJX1RBU0tfVFlQRV9BU1NJU1RBTlRfVE9PTFMQAhIXChNBSV9UQVNLX1RZUEVfVklTSU9OEAMSHgoaQUlfVEFTS19UWVBFX1RSQU5TQ1JJUFRJT04QBBIiCh5BSV9UQVNLX1RZUEVfU1RSVUNUVVJFRF9PVVRQVVQQBRIZChVBSV9UQVNLX1RZUEVfREVDSVNJT04QBiq2AQoMQWlDb3N0U3RhdHVzEh4KGkFJX0NPU1RfU1RBVFVTX1VOU1BFQ0lGSUVEEAASGgoWQUlfQ09TVF9TVEFUVVNfUEVORElORxABEhgKFEFJX0NPU1RfU1RBVFVTX0VYQUNUEAISHAoYQUlfQ09TVF9TVEFUVVNfRVNUSU1BVEVEEAMSGQoVQUlfQ09TVF9TVEFUVVNfRkFJTEVEEAQSFwoTQUlfQ09TVF9TVEFUVVNfSEVMRBAFKoECChFBaVN0YXRlbWVudFN0YXR1cxIjCh9BSV9TVEFURU1FTlRfU1RBVFVTX1VOU1BFQ0lGSUVEEAASHQoZQUlfU1RBVEVNRU5UX1NUQVRVU19EUkFGVBABEiMKH0FJX1NUQVRFTUVOVF9TVEFUVVNfUFJPVklTSU9OQUwQAhIhCh1BSV9TVEFURU1FTlRfU1RBVFVTX0ZJTkFMSVpFRBADEhwKGEFJX1NUQVRFTUVOVF9TVEFUVVNfUEFJRBAEEhwKGEFJX1NUQVRFTUVOVF9TVEFUVVNfVk9JRBAFEiQKIEFJX1NUQVRFTUVOVF9TVEFUVVNfQ0FSUklFRF9PVkVSEAYqggIKEEFpQWRqdXN0bWVudEtpbmQSIgoeQUlfQURKVVNUTUVOVF9LSU5EX1VOU1BFQ0lGSUVEEAASHQoZQUlfQURKVVNUTUVOVF9LSU5EX0NSRURJVBABEhwKGEFJX0FESlVTVE1FTlRfS0lORF9ERUJJVBACEiMKH0FJX0FESlVTVE1FTlRfS0lORF9UUklBTF9DUkVESVQQAxImCiJBSV9BREpVU1RNRU5UX0tJTkRfTEFURV9DT1JSRUNUSU9OEAQSIQodQUlfQURKVVNUTUVOVF9LSU5EX0NBUlJZX09WRVIQBRIdChlBSV9BREpVU1RNRU5UX0tJTkRfVE9QX1VQEAZiBnByb3RvMw", [file_buf_validate_validate]);
 
 /**
  * A Persian (Solar Hijri) month, Tehran time.
@@ -36,6 +36,65 @@ export type AiMonth = Message<"dental.v1.AiMonth"> & {
  */
 export const AiMonthSchema: GenMessage<AiMonth> = /*@__PURE__*/
   messageDesc(file_dental_v1_ai, 0);
+
+/**
+ * What an owner has paid in advance and can still use, in whole rials rounded down; can be below 0.
+ *
+ * An owner has one shared balance for all clinics, and one more for each clinic that was topped up on its own.
+ * Every call is paid from one of them: the clinic's own while it covers the call, then the shared one. A clinic
+ * can use AI while either is above 0.
+ *
+ * @generated from message dental.v1.AiBalances
+ */
+export type AiBalances = Message<"dental.v1.AiBalances"> & {
+  /**
+   * @generated from field: int64 shared_rials = 1;
+   */
+  sharedRials: bigint;
+
+  /**
+   * every clinic of the owner, the oldest first, also with 0
+   *
+   * @generated from field: repeated dental.v1.AiClinicBalance clinics = 2;
+   */
+  clinics: AiClinicBalance[];
+};
+
+/**
+ * Describes the message dental.v1.AiBalances.
+ * Use `create(AiBalancesSchema)` to create a new message.
+ */
+export const AiBalancesSchema: GenMessage<AiBalances> = /*@__PURE__*/
+  messageDesc(file_dental_v1_ai, 1);
+
+/**
+ * @generated from message dental.v1.AiClinicBalance
+ */
+export type AiClinicBalance = Message<"dental.v1.AiClinicBalance"> & {
+  /**
+   * @generated from field: bytes clinic_id = 1;
+   */
+  clinicId: Uint8Array;
+
+  /**
+   * @generated from field: string clinic_name = 2;
+   */
+  clinicName: string;
+
+  /**
+   * the clinic's own balance, without the shared one
+   *
+   * @generated from field: int64 balance_rials = 3;
+   */
+  balanceRials: bigint;
+};
+
+/**
+ * Describes the message dental.v1.AiClinicBalance.
+ * Use `create(AiClinicBalanceSchema)` to create a new message.
+ */
+export const AiClinicBalanceSchema: GenMessage<AiClinicBalance> = /*@__PURE__*/
+  messageDesc(file_dental_v1_ai, 2);
 
 /**
  * @generated from enum dental.v1.AiTaskType

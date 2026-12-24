@@ -37,10 +37,11 @@ export function useAiAlertText() {
     t(ALERTS[kind]?.text ?? "ai.alerts.other", { calls: format.number(count) });
 }
 
-/** What each missing setting is called and where it is set. */
+/**
+ * What each missing setting is called and where it is set. The default budget and the daily cap
+ * are no longer asked for: AI needs neither since the prepaid balance.
+ */
 const SETUP_ITEMS: Partial<Record<AiSetupItem, { text: ParseKeys; to: "/ai/limits" | "/ai/pricing" }>> = {
-  [AiSetupItem.DEFAULT_BUDGET]: { text: "ai.setup.defaultBudget", to: "/ai/limits" },
-  [AiSetupItem.DAILY_CAP]: { text: "ai.setup.dailyCap", to: "/ai/limits" },
   [AiSetupItem.EXCHANGE_RATE]: { text: "ai.setup.exchangeRate", to: "/ai/limits" },
   [AiSetupItem.PRICING_POLICY]: { text: "ai.setup.pricingPolicy", to: "/ai/pricing" },
   [AiSetupItem.SPEND_THRESHOLDS]: { text: "ai.setup.spendThresholds", to: "/ai/limits" },

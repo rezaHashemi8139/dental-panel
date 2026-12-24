@@ -9,6 +9,7 @@ import { fromPersonIdentity } from "@/lib/identity";
 import { manualTransfer, paymentStatusName, purchaseModeKey, type PaymentStatusName } from "@/lib/payment";
 import { uuidToString } from "@/lib/uuid";
 import { ApprovePaymentDialog } from "@/components/approve-payment-dialog";
+import { TopUpBalance } from "@/components/payment-details";
 import { RejectPaymentDialog } from "@/components/reject-payment-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -81,8 +82,19 @@ export function PaymentsTable({ reviews, showOwner }: PaymentsTableProps) {
                   </TableCell>
                 )}
                 <TableCell>
-                  <span className="font-medium">{payment.planName}</span>
-                  <span className="block text-xs text-muted-foreground">{t(purchaseModeKey(payment.mode))}</span>
+                  {payment.aiTopUp ? (
+                    <>
+                      <span className="font-medium">{t("payments.topUp")}</span>
+                      <span className="block text-xs text-muted-foreground">
+                        <TopUpBalance topUp={payment.aiTopUp} />
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="font-medium">{payment.planName}</span>
+                      <span className="block text-xs text-muted-foreground">{t(purchaseModeKey(payment.mode))}</span>
+                    </>
+                  )}
                 </TableCell>
                 <TableCell className="font-medium">{format.rials(payment.amountRials)}</TableCell>
                 <TableCell>

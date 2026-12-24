@@ -293,6 +293,8 @@ export type AiPaymentValues = z.infer<typeof aiPaymentSchema>;
 
 export const aiAdjustmentSchema = z.object({
   kind: z.enum(["topUp", "credit", "debit", "trialCredit"]),
+  /** "shared" for the balance of all the owner's clinics, or one clinic's ID. */
+  balance: z.string(),
   // Up to 18 digits always fits the server's int64.
   amountRials: z.string().trim().regex(/^(?!0+$)[0-9]{1,18}$/, message("ai.validation.amount")),
   reason: aiReason,

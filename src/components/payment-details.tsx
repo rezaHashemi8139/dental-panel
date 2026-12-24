@@ -1,9 +1,15 @@
 import { useTranslation } from "react-i18next";
-import { PaymentMethod } from "@/gen/dental/v1/subscription_pb";
+import { PaymentMethod, type AiTopUp } from "@/gen/dental/v1/subscription_pb";
 import type { PaymentReview } from "@/gen/dental/v1/admin_pb";
 import { useFormat } from "@/lib/format";
 import { formatCardNumber, formatIban, manualTransfer, paymentMethodKey, purchaseModeKey } from "@/lib/payment";
 import { Detail } from "@/components/detail";
+
+/** Which AI balance a payment tops up: one clinic's own, or (no clinic) the owner's shared one. */
+export function TopUpBalance({ topUp }: { topUp: AiTopUp }) {
+  const { t } = useTranslation();
+  return topUp.clinicId.length > 0 ? topUp.clinicName || t("common.empty") : t("ai.balance.shared");
+}
 
 /**
  * What an administrator checks a payment against the bank statement with: the
@@ -30,13 +36,22 @@ export function PaymentDetails({ review }: { review: PaymentReview }) {
   return (
     <dl className="grid gap-4 rounded-lg border p-3 sm:grid-cols-2">
       {review.user && <Detail label={t("payments.details.owner")}>{review.user.fullName}</Detail>}
-      <Detail label={t("payments.details.plan")}>
-        {payment.planName}
-        <span className="block text-xs font-normal text-muted-foreground">
-          {format.days(payment.durationDays)} · {format.limits(payment.maxClinics, payment.maxDevicesPerClinic)}
-        </span>
-      </Detail>
-      <Detail label={t("payments.details.mode")}>{t(purchaseModeKey(payment.mode))}</Detail>
+      {payment.aiTopUp ? (
+        // A top-up has no plan, limits, duration or mode.
+        <Detail label={t("payments.details.topUp")}>
+          <TopUpBalance topUp={payment.aiTopUp} />
+        </Detail>
+      ) : (
+        <>
+          <Detail label={t("payments.details.plan")}>
+            {payment.planName}
+            <span className="block text-xs font-normal text-muted-foreground">
+              {format.days(payment.durationDays)} · {format.limits(payment.maxClinics, payment.maxDevicesPerClinic)}
+            </span>
+          </Detail>
+          <Detail label={t("payments.details.mode")}>{t(purchaseModeKey(payment.mode))}</Detail>
+        </>
+      )}
 
       <Detail label={t(free ? "payments.columns.amount" : "payments.details.amount")}>
         <span className="text-base">{format.rials(payment.amountRials)}</span>

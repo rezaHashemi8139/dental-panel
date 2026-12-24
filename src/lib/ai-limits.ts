@@ -11,12 +11,16 @@ interface LimitRange {
   min: number;
   /** None: as large as an amount can be. */
   max?: number;
+  /** Off while unset or 0; an empty field turns it off (sent as 0). */
+  optional?: true;
 }
 
+/*
+ * The budget fields (default_monthly_budget_rials, budget_warning_percent) are no longer limits
+ * since the prepaid balance, so they are not offered: a save sends back the stored ones.
+ */
 export const LIMITS = {
-  defaultMonthlyBudgetRials: { unit: "rials", min: 0 },
-  budgetWarningPercent: { unit: "percent", min: 1, max: 100 },
-  dailyCostCapRials: { unit: "rials", min: 1 },
+  dailyCostCapRials: { unit: "rials", min: 0, optional: true },
   spendAlarmMarginRials: { unit: "rials", min: 0 },
   balanceFloorRials: { unit: "rials", min: 0 },
   unexplainedSpendTripRials: { unit: "rials", min: 1 },
@@ -38,7 +42,6 @@ export type LimitName = keyof typeof LIMITS;
 
 /** The limits that are changed together, one card each. */
 export const LIMIT_GROUPS = {
-  budget: ["defaultMonthlyBudgetRials", "budgetWarningPercent"],
   dailyCap: ["dailyCostCapRials"],
   spend: ["spendAlarmMarginRials", "balanceFloorRials", "unexplainedSpendTripRials", "spendCheckIntervalMinutes"],
   statements: ["minStatementRials", "overdueDays"],
@@ -56,6 +59,13 @@ export const LIMIT_GROUPS = {
 
 export type LimitGroup = keyof typeof LIMIT_GROUPS;
 
+/** An optional limit that is off: never set, or 0. */
+export function isLimitOff(limits: AiLimits, name: LimitName): boolean {
+  const range: LimitRange = LIMITS[name];
+  const value = limitValue(limits, name);
+  return !!range.optional && (value === undefined || value === 0n);
+}
+
 /** The value as a whole number; undefined for an amount that was never set. */
 export function limitValue(limits: AiLimits, name: LimitName): bigint | undefined {
   if (name === "turnTimeLimit") return limits.turnTimeLimit?.seconds ?? 0n;
@@ -65,7 +75,8 @@ export function limitValue(limits: AiLimits, name: LimitName): bigint | undefine
 
 /** A typed value within its range; null when it is not one. */
 export function parseLimit(name: LimitName, text: string): bigint | null {
-  const { min, max }: LimitRange = LIMITS[name];
+  const { min, max, optional }: LimitRange = LIMITS[name];
+  if (optional && !text.trim()) return 0n;
   // Up to 18 digits always fits the server's int64.
   if (!/^[0-9]{1,18}$/.test(text.trim())) return null;
   const value = BigInt(text.trim());

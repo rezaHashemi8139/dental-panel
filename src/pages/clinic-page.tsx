@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { getRouteApi, Link, useCanGoBack, useRouter } from "@tanstack/react-router";
-import { AlertTriangleIcon, ArrowLeftIcon, SearchXIcon } from "lucide-react";
+import { AlertTriangleIcon, ArrowLeftIcon, SearchXIcon, WalletIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { adminClient } from "@/api/client";
 import { hasReason } from "@/api/errors";
@@ -8,6 +9,7 @@ import type { EmploymentEvent } from "@/gen/dental/v1/member_pb";
 import { useFormat } from "@/lib/format";
 import { fromPersonIdentity } from "@/lib/identity";
 import { uuidFromString, uuidToString } from "@/lib/uuid";
+import { AiAdjustmentDialog } from "@/components/ai-adjustment-dialog";
 import { ClinicFacts, DevicesTable, MembersTable } from "@/components/clinic-details";
 import { Detail } from "@/components/detail";
 import { EmploymentHistoryDialog } from "@/components/employment-history-dialog";
@@ -74,6 +76,7 @@ export function ClinicPage() {
   const router = useRouter();
   const navigate = clinicRoute.useNavigate();
   const canGoBack = useCanGoBack();
+  const [toppingUp, setToppingUp] = useState(false);
 
   const back = canGoBack && (
     <Button variant="ghost" size="sm" onClick={() => router.history.back()}>
@@ -113,15 +116,35 @@ export function ClinicPage() {
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <ClinicFacts clinic={clinic} maxDevices={data.maxDevicesPerClinic} />
-          <Link
-            to="/ai/usage"
-            search={{ clinic: uuidToString(clinic.id) }}
-            className="w-fit text-sm underline underline-offset-4"
-          >
-            {t("clinic.aiUsage")}
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              to="/ai/usage"
+              search={{ clinic: uuidToString(clinic.id) }}
+              className="w-fit text-sm underline underline-offset-4"
+            >
+              {t("clinic.aiUsage")}
+            </Link>
+            {data.owner && (
+              <Button variant="outline" size="sm" onClick={() => setToppingUp(true)}>
+                <WalletIcon data-icon="inline-start" />
+                {t("ai.account.topUp")}
+              </Button>
+            )}
+          </div>
         </CardContent>
       </Card>
+      {toppingUp && data.owner && (
+        // This clinic's own balance at first; the owner's shared one can still be chosen.
+        <AiAdjustmentDialog
+          ownerId={data.owner.id}
+          ownerName={data.owner.fullName}
+          canGrantTrial={false}
+          topUp
+          clinics={[{ id: clinic.id, name: clinic.name }]}
+          clinicId={clinic.id}
+          onOpenChange={(open) => !open && setToppingUp(false)}
+        />
+      )}
 
       <OwnerCard data={data} />
 

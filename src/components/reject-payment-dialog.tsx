@@ -63,7 +63,9 @@ export function RejectPaymentDialog({ onOpenChange, review }: RejectPaymentDialo
         <form className="flex flex-col gap-4" onSubmit={handleSubmit(submit)} noValidate>
           <DialogHeader>
             <DialogTitle>{t("payments.reject.title")}</DialogTitle>
-            <DialogDescription>{t("payments.reject.description")}</DialogDescription>
+            <DialogDescription>
+              {t(review.payment?.aiTopUp ? "payments.reject.topUpDescription" : "payments.reject.description")}
+            </DialogDescription>
           </DialogHeader>
 
           {error && (

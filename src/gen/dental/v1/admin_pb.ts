@@ -1976,7 +1976,7 @@ export type ApprovePaymentRequest = Message<"dental.v1.ApprovePaymentRequest"> &
   id: Uint8Array;
 
   /**
-   * Saved as the subscription's note. At most 500 characters.
+   * Saved as the subscription's note; not used for a top-up. At most 500 characters.
    *
    * @generated from field: string note = 2;
    */
@@ -2000,7 +2000,7 @@ export type ApprovePaymentResponse = Message<"dental.v1.ApprovePaymentResponse">
   payment?: Payment | undefined;
 
   /**
-   * The subscription added.
+   * The subscription added; unset for a top-up.
    *
    * @generated from field: dental.v1.Subscription subscription = 2;
    */
@@ -3137,6 +3137,7 @@ export const AdminService: GenService<{
    * - PURCHASE_MODE_EXTEND: like SellSubscription, from when the paid time ends;
    * - PURCHASE_MODE_UPGRADE_NOW: from now; the subscription in force ends now.
    * The limits, duration and price are the ones fixed when the payment was reported.
+   * A payment with ai_top_up adds its amount to that AI balance instead.
    *
    * Fails with NOT_FOUND "payment_not_found", FAILED_PRECONDITION "payment_not_pending"
    * or, for an upgrade, FAILED_PRECONDITION "renewal_queued": a subscription was sold
@@ -3810,7 +3811,8 @@ export const AdminService: GenService<{
    * Top-up, credit or debit on the owner's open statement, or the one-time trial credit grant
    * (by hand, any amount > 0, once per owner; applied to the owner's statements until
    * used up, never below 0). All of them change the owner's balance at once. Fails with ALREADY_EXISTS "ai_trial_credit_already_granted",
-   * or "ai_adjustment_request_reused": this request_id was booked with other values.
+   * or "ai_adjustment_request_reused": this request_id was booked with other values, or with
+   * NOT_FOUND "clinic_not_found": not a clinic of this owner.
    *
    * @generated from rpc dental.v1.AdminService.CreateAiAdjustment
    */
