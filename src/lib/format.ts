@@ -6,6 +6,7 @@ import { isNonZero, roundDecimal } from "@/lib/decimal";
 
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
+const MEGABYTE = 1024 * 1024;
 
 type DateLike = Timestamp | Date | number;
 
@@ -63,6 +64,8 @@ export function useFormat() {
         const day = dayOfMonth(value);
         return day ? `${monthName.format(day)} ${monthYear.format(value.year)}` : empty;
       },
+      /** The size of a file in bytes, in whole megabytes. */
+      megabytes: (bytes: bigint) => t("common.megabytes", { amount: number.format(Math.round(Number(bytes) / MEGABYTE)) }),
       days: (count: number) => t("common.days", { count, days: number.format(count) }),
       /** A length of time: whole days, or else hours (to one decimal), e.g. "2 days", "36 hours". */
       duration: (value: Duration | undefined) => {

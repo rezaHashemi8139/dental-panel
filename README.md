@@ -23,6 +23,8 @@ Web panel for the system administrators of the dental server (`../dental-server`
   are never shown. Each patient's treatments (`/patients/$id/treatments`) and appointments
   (`/patients/$id/appointments`, cancelled ones included: when, which clinic and computer, which doctor,
   who booked it and who changed it last) are on their own pages, and the server logs every view of them.
+- **Settings** (`/settings`): how long the desktop app works offline and how long its sessions last, and the upload
+  of a new version of the speech model (Persian speech to text), which every desktop app is then offered.
 - **AI overview** (`/ai/overview`): one Persian month of the AI gateway: what AvalAI cost, what clinics are
   charged, the profit in rials and percent, how much of it is still an estimate, and what needs attention.
 - **AI usage** (`/ai/usage`): every use of AvalAI by month or range of days, filtered and split by owner, clinic,

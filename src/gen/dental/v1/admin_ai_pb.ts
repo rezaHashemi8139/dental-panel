@@ -3291,7 +3291,7 @@ export type PreviewAiPricingResponse = Message<"dental.v1.PreviewAiPricingRespon
   belowCost: boolean;
 
   /**
-   * Owners whose price would change at effective_at. Global: owners with AI switched on and no override in
+   * Owners whose price would change at effective_at. Global: owners whose AI is not stopped and with no override in
    * force then. One owner's override: 1.
    *
    * @generated from field: uint32 affected_owners = 5;

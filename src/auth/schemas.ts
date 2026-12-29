@@ -4,6 +4,7 @@ import { parsePersianDate, parsePersianDateTime } from "@/lib/ai-month";
 import { CUSTOM_RATES, PRICING_MODES } from "@/lib/ai-pricing";
 import { DURATION_UNITS, durationSeconds, MAX_DURATION_SECONDS, MIN_DURATION_SECONDS } from "@/lib/duration";
 import { CARD_NUMBER_PATTERN, IBAN_PATTERN, normalizeCardNumber, normalizeIban } from "@/lib/payment";
+import { isNewerVersion } from "@/lib/speech-model";
 
 /**
  * Form rules. Error messages are translation keys, translated while rendering
@@ -125,6 +126,23 @@ export const durationSchema = z
     }
   });
 export type DurationValues = z.infer<typeof durationSchema>;
+
+// --- Speech model (src/components/speech-model-dialog.tsx) -------------------
+
+/** Same rule as the server (PublishSpeechModelRequest in admin.proto). */
+const VERSION_PATTERN = /^[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4}$/;
+
+/** Checked before the upload, which is long: the version has to be newer than `current`. */
+export const speechModelSchema = (current: string | undefined) =>
+  z.object({
+    files: z.instanceof(FileList).refine((files) => files.length === 1, message("settings.speechModel.validation.file")),
+    version: z
+      .string()
+      .trim()
+      .regex(VERSION_PATTERN, { error: message("settings.speechModel.validation.version"), abort: true })
+      .refine((v) => isNewerVersion(v, current), message("errors.speechModelNotNewer")),
+  });
+export type SpeechModelValues = z.infer<ReturnType<typeof speechModelSchema>>;
 
 // --- Subscriptions (src/pages/subscriptions-page.tsx) -------------------------
 

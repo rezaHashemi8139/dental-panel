@@ -66,7 +66,7 @@ import { loadSettings, SettingsPage } from "@/pages/settings-page";
  *   …/treatments     │ that patient's treatments from every clinic (each load is logged by the server)
  *   …/appointments   │ that patient's appointments from every clinic (each load is logged by the server)
  * /treatment-types   │ the treatment types every clinic chooses from (never deleted, only deactivated)
- * /settings          │ settings of the whole server (offline access, desktop session length)
+ * /settings          │ settings of the whole server (offline access, desktop session length, speech model)
  * /ai/overview       │ one billing month of AI: use, cost, charges, profit and what needs attention
  *                    │   ?month=1405-09 (a Persian month; none: this month)
  * /ai/usage          │ every use of AvalAI, its totals and the CSV export (internal: with cost and profit)

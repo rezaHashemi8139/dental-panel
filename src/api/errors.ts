@@ -45,6 +45,10 @@ const REASONS: Record<string, ParseKeys> = {
   // RESOURCE_EXHAUSTED from Login and ChangePassword: too many wrong passwords for the
   // account or from this address in the last 15 minutes. Not a session problem.
   too_many_attempts: "errors.tooManyAttempts",
+  // The upload of a speech model (UploadSpeechModelPart, PublishSpeechModel).
+  speech_model_upload_broken: "errors.speechModelUploadBroken",
+  speech_model_invalid: "errors.speechModelInvalid",
+  speech_model_not_newer: "errors.speechModelNotNewer",
   // --- AI gateway (dental-server/proto/dental/v1/admin.proto) ---
   // A price at which the company would lose money, saved without confirming it.
   ai_price_below_cost: "errors.aiPriceBelowCost",
