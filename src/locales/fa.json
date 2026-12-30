@@ -22,8 +22,12 @@
     "treatmentTypes": "انواع درمان",
     "appReleases": "آپدیت برنامه‌ها",
     "settings": "تنظیمات",
+    "groups": {
+      "finance": "امور مالی",
+      "ai": "هوش مصنوعی",
+      "system": "سیستم"
+    },
     "ai": {
-      "title": "هوش مصنوعی",
       "overview": "نمای کلی",
       "pricing": "قیمت‌گذاری و سود",
       "usage": "مصرف",
