@@ -49,6 +49,14 @@ const REASONS: Record<string, ParseKeys> = {
   speech_model_upload_broken: "errors.speechModelUploadBroken",
   speech_model_invalid: "errors.speechModelInvalid",
   speech_model_not_newer: "errors.speechModelNotNewer",
+  // The systems that apps are published for.
+  app_platform_not_found: "errors.appPlatformNotFound",
+  app_platform_key_taken: "errors.appPlatformKeyTaken",
+  app_platform_invalid: "errors.appPlatformInvalid",
+  // The release on offer was changed or deleted meanwhile (UpdateAppRelease, DeleteAppRelease).
+  app_release_not_found: "errors.appReleaseNotFound",
+  app_release_changed: "errors.appReleaseChanged",
+  app_release_minimum_invalid: "errors.appReleaseMinimumInvalid",
   // The upload of a new app version (UploadAppReleasePart, PublishAppRelease).
   app_release_upload_broken: "errors.appReleaseUploadBroken",
   app_release_invalid: "errors.appReleaseInvalid",

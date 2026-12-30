@@ -1,8 +1,9 @@
 import { z } from "zod";
 import type { ParseKeys } from "i18next";
+import type { AppPlatform } from "@/gen/dental/v1/admin_pb";
 import { parsePersianDate, parsePersianDateTime } from "@/lib/ai-month";
 import { CUSTOM_RATES, PRICING_MODES } from "@/lib/ai-pricing";
-import { APP_INSTALLERS, APP_SYSTEMS, type AppSystem } from "@/lib/app-release";
+import { APK_EXTENSION, APP_KINDS, appKind, MAX_INSTALLER_MEGABYTES } from "@/lib/app-release";
 import { DURATION_UNITS, durationSeconds, MAX_DURATION_SECONDS, MIN_DURATION_SECONDS } from "@/lib/duration";
 import { CARD_NUMBER_PATTERN, IBAN_PATTERN, normalizeCardNumber, normalizeIban } from "@/lib/payment";
 import type { ReleaseDescription } from "@/lib/release-description";
@@ -146,39 +147,78 @@ export const speechModelSchema = (current: string | undefined) =>
   });
 export type SpeechModelValues = z.infer<ReturnType<typeof speechModelSchema>>;
 
-// --- App releases (src/components/app-release-dialog.tsx) --------------------
+// --- App releases (src/pages/app-releases-page.tsx) ---------------------------
+
+/** Same rules as the server (CreateAppPlatformRequest and AppPlatform in admin.proto). */
+const PLATFORM_KEY_PATTERN = /^[a-z0-9][a-z0-9_-]{0,39}$/;
+const DESKTOP_KEY_PATTERN = /^(?!phone-)[a-z0-9][a-z0-9_]*-[a-z0-9_]+$/;
+const EXTENSION_PATTERN = /^(\.[A-Za-z0-9]{1,10}){1,3}$/;
+/** What the apps that exist ask with; the server fixes their kind. */
+const FIXED_KINDS: Partial<Record<string, (typeof APP_KINDS)[number]>> = { "windows-x86_64": "desktop", android: "phoneApk" };
+
+/** `taken`: the keys that a new system cannot have. */
+export const appPlatformSchema = (taken: string[]) =>
+  z
+    .object({
+      name: z
+        .string()
+        .trim()
+        .refine((v) => v !== "" && [...v].length <= 60, message("appReleases.validation.name")),
+      key: z
+        .string()
+        .trim()
+        .regex(PLATFORM_KEY_PATTERN, message("appReleases.validation.key"))
+        .refine((v) => !taken.includes(v), message("errors.appPlatformKeyTaken")),
+      kind: z.enum(APP_KINDS),
+      fileExtension: z.string().trim().regex(EXTENSION_PATTERN, message("appReleases.validation.fileExtension")),
+    })
+    .superRefine(({ key, kind, fileExtension }, ctx) => {
+      const refuse = (path: string, text: ParseKeys) => ctx.addIssue({ code: "custom", path: [path], message: message(text) });
+      if (kind === "desktop" && !DESKTOP_KEY_PATTERN.test(key)) refuse("key", "appReleases.validation.desktopKey");
+      if ((FIXED_KINDS[key] ?? kind) !== kind) refuse("key", "appReleases.validation.fixedKind");
+      if (kind === "phoneApk" && fileExtension !== APK_EXTENSION) refuse("fileExtension", "appReleases.validation.fileExtension");
+    });
+export type AppPlatformValues = z.infer<ReturnType<typeof appPlatformSchema>>;
 
 /** Same rules as the server (PublishAppReleaseRequest in admin.proto). */
 const APP_VERSION_PATTERN = /^(0|[1-9][0-9]{0,3})(\.(0|[1-9][0-9]{0,3})){2}$/;
-const MAX_NOTES = 2000;
+const appReleaseNotes = z
+  .string()
+  .trim()
+  .refine((v) => [...v].length <= 2000, message("appReleases.validation.notes"));
 
-/** Checked before the upload, which is long. `currentVersion` is the one on offer for a system. */
-export const appReleaseSchema = (currentVersion: (system: AppSystem) => string | undefined) =>
+/** Checked before the upload, which is long. */
+export const appReleaseSchema = (platform: AppPlatform) =>
   z
     .object({
-      system: z.enum(APP_SYSTEMS),
+      platformKey: z.string(),
       installer: z.instanceof(File, { error: message("appReleases.validation.installer") }),
-      /** For Windows only: the build's release.json, with the installer's signature. */
+      /** For the kind "desktop" only: the build's release.json, with the installer's signature. */
       description: z.custom<ReleaseDescription>().optional(),
       version: z.string().trim().regex(APP_VERSION_PATTERN, message("appReleases.validation.version")),
       forced: z.boolean(),
-      notes: z
-        .string()
-        .trim()
-        .refine((v) => [...v].length <= MAX_NOTES, message("appReleases.validation.notes")),
+      notes: appReleaseNotes,
     })
-    .superRefine(({ system, installer, description, version }, ctx) => {
+    .superRefine(({ installer, description, version }, ctx) => {
       const refuse = (path: string, key: ParseKeys) => ctx.addIssue({ code: "custom", path: [path], message: message(key) });
-      const { extension, maxBytes } = APP_INSTALLERS[system];
-      if (!installer.name.toLowerCase().endsWith(extension)) refuse("installer", `appReleases.validation.extension.${system}`);
-      else if (installer.size > maxBytes) refuse("installer", `appReleases.validation.size.${system}`);
-      if (!isNewerVersion(version, currentVersion(system))) refuse("version", "errors.appReleaseNotNewer");
-      if (system !== "windows") return;
+      const kind = appKind(platform);
+      if (!installer.name.toLowerCase().endsWith(platform.fileExtension.toLowerCase()))
+        refuse("installer", "appReleases.validation.extension");
+      else if (installer.size > MAX_INSTALLER_MEGABYTES[kind] * 1024 * 1024) refuse("installer", "appReleases.validation.size");
+      if (!isNewerVersion(version, platform.release?.version)) refuse("version", "errors.appReleaseNotNewer");
+      if (kind !== "desktop") return;
       if (!description) return refuse("description", "appReleases.validation.description");
       if (installer.name !== description.file) refuse("installer", "appReleases.validation.otherFile");
       if (version !== description.version) refuse("version", "appReleases.validation.otherVersion");
     });
 export type AppReleaseValues = z.infer<ReturnType<typeof appReleaseSchema>>;
+
+export const appReleaseEditSchema = z.object({
+  notes: appReleaseNotes,
+  /** Older apps have to update; empty: none has to. */
+  minimumVersion: z.string(),
+});
+export type AppReleaseEditValues = z.infer<typeof appReleaseEditSchema>;
 
 // --- Subscriptions (src/pages/subscriptions-page.tsx) -------------------------
 

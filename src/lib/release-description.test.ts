@@ -9,7 +9,8 @@ const release = {
   pubDate: "2026-12-31T10:00:00Z",
   platforms: { "windows-x86_64": { file: "setup.exe", signature: "abc\n" } },
 };
-const parse = (changes: object) => parseReleaseDescription(JSON.stringify({ ...release, ...changes }));
+const parse = (changes: object, key = "windows-x86_64") =>
+  parseReleaseDescription(JSON.stringify({ ...release, ...changes }), key);
 
 test("reads what the desktop's build writes", () => {
   assert.deepEqual(parse({}), {
@@ -27,8 +28,8 @@ test("a build whose minimum is its own version is forced", () => {
 });
 
 test("anything else is refused", () => {
-  for (const content of ["", "MZ", "null", "[]", "1", "{}"]) assert.equal(parseReleaseDescription(content), null);
+  for (const content of ["", "MZ", "null", "[]", "1", "{}"]) assert.equal(parseReleaseDescription(content, "windows-x86_64"), null);
   assert.equal(parse({ platforms: {} }), null);
   assert.equal(parse({ platforms: { "windows-x86_64": { file: "setup.exe", signature: "" } } }), null);
-  assert.equal(parse({ platforms: { "darwin-aarch64": { file: "app.tar.gz", signature: "abc" } } }), null);
+  assert.equal(parse({}, "linux-x86_64"), null);
 });

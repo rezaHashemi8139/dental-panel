@@ -10,19 +10,17 @@ export interface ReleaseDescription {
   signature: string;
 }
 
-const WINDOWS = "windows-x86_64";
-
 const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
 
-/** Reads a release.json; null if it is not one, or not of a Windows installer. */
-export function parseReleaseDescription(content: string): ReleaseDescription | null {
+/** Reads a release.json; null if it is not one, or has no installer for the system with this key. */
+export function parseReleaseDescription(content: string, platformKey: string): ReleaseDescription | null {
   let json;
   try {
     json = JSON.parse(content);
   } catch {
     return null;
   }
-  const installer = json?.platforms?.[WINDOWS];
+  const installer = json?.platforms?.[platformKey];
   const version = text(json?.version);
   const file = text(installer?.file);
   const signature = text(installer?.signature);
