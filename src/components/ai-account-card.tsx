@@ -7,6 +7,7 @@ import { adminClient } from "@/api/client";
 import { isUnsupported, toMessage } from "@/api/errors";
 import type { GetAiProviderAccountResponse } from "@/gen/dental/v1/admin_ai_pb";
 import { translateMessage, type Message } from "@/i18n/message";
+import { isNonZero } from "@/lib/decimal";
 import { useFormat } from "@/lib/format";
 import { AiNotAvailable } from "@/components/ai-not-available";
 import { Detail } from "@/components/detail";
@@ -123,7 +124,8 @@ function Account({ account }: { account: GetAiProviderAccountResponse }) {
       <dl className="grid gap-4 sm:grid-cols-3">
         <Detail label={t("ai.providerAccount.balance")}>
           <span className="text-xl font-semibold">{format.rialsDecimal(account.balanceRialsDec)}</span>
-          {account.balanceUsdDec && (
+          {/* AvalAI states 0 dollars for an account that is kept in toman. */}
+          {isNonZero(account.balanceUsdDec) && (
             <span className="block text-xs font-normal text-muted-foreground">
               {format.usdDecimal(account.balanceUsdDec, 2)}
             </span>
