@@ -193,7 +193,7 @@ export const appReleaseSchema = (platform: AppPlatform) =>
     .object({
       platformKey: z.string(),
       installer: z.instanceof(File, { error: message("appReleases.validation.installer") }),
-      /** For the kind "desktop" only: the build's release.json, with the installer's signature. */
+      /** For the kind "desktop" only: what its build wrote at the end of the installer, with the signature. */
       description: z.custom<ReleaseDescription>().optional(),
       version: z.string().trim().regex(APP_VERSION_PATTERN, message("appReleases.validation.version")),
       forced: z.boolean(),
@@ -204,12 +204,10 @@ export const appReleaseSchema = (platform: AppPlatform) =>
       const kind = appKind(platform);
       if (!installer.name.toLowerCase().endsWith(platform.fileExtension.toLowerCase()))
         refuse("installer", "appReleases.validation.extension");
-      else if (installer.size > MAX_INSTALLER_MEGABYTES[kind] * 1024 * 1024) refuse("installer", "appReleases.validation.size");
+      else if ((description?.installerSize ?? installer.size) > MAX_INSTALLER_MEGABYTES[kind] * 1024 * 1024) refuse("installer", "appReleases.validation.size");
+      else if (kind === "desktop" && !description) refuse("installer", "appReleases.validation.unsigned");
       if (!isNewerVersion(version, platform.release?.version)) refuse("version", "errors.appReleaseNotNewer");
-      if (kind !== "desktop") return;
-      if (!description) return refuse("description", "appReleases.validation.description");
-      if (installer.name !== description.file) refuse("installer", "appReleases.validation.otherFile");
-      if (version !== description.version) refuse("version", "appReleases.validation.otherVersion");
+      if (description && version !== description.version) refuse("version", "appReleases.validation.otherVersion");
     });
 export type AppReleaseValues = z.infer<ReturnType<typeof appReleaseSchema>>;
 

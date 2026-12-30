@@ -26,8 +26,8 @@ Web panel for the system administrators of the dental server (`../dental-server`
 - **App updates** (`/app-releases`): the systems there is an app for, and the version users are offered on each. Add,
   rename and delete systems; a new one alone updates nothing until there is an app that asks with its key. Upload a new
   version with its notes, forced or not: after a forced one, older apps stop until they are updated. For a desktop app
-  choose the installer and `release.json`, both from the desktop's `build/update`; for Android the APK. The notes and
-  the forced minimum of a published version can be changed, and the version can be withdrawn.
+  choose the installer from the desktop's `build/upload`, which has its signature at the end; for Android the APK. The
+  notes and the forced minimum of a published version can be changed, and the version can be withdrawn.
 - **Settings** (`/settings`): how long the desktop app works offline and how long its sessions last, and the upload
   of a new version of the speech model (Persian speech to text), which every desktop app is then offered.
 - **AI overview** (`/ai/overview`): one Persian month of the AI gateway: what AvalAI cost, what clinics are

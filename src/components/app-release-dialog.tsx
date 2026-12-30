@@ -11,7 +11,7 @@ import { translateMessage, type Message } from "@/i18n/message";
 import { appKind, MAX_INSTALLER_MEGABYTES, publishAppRelease } from "@/lib/app-release";
 import { fieldError } from "@/lib/form";
 import { useFormat } from "@/lib/format";
-import { parseReleaseDescription } from "@/lib/release-description";
+import { readReleaseDescription } from "@/lib/release-description";
 import { AppForcedConfirmation } from "@/components/app-forced-confirmation";
 import { FormField } from "@/components/form-field";
 import { ReasonField } from "@/components/reason-field";
@@ -53,6 +53,7 @@ export function AppReleaseDialog({ platform, onOpenChange }: AppReleaseDialogPro
     control,
     handleSubmit,
     setValue,
+    getValues,
     watch,
     formState: { errors, isSubmitting },
   } = useForm<AppReleaseValues>({
@@ -66,10 +67,17 @@ export function AppReleaseDialog({ platform, onOpenChange }: AppReleaseDialogPro
     setConfirmed(false);
   }
 
-  /** The build already knows most of the form; everything can still be changed. */
-  async function readDescription(file: File | undefined) {
-    const description = file && (parseReleaseDescription(await file.text(), platform.key) ?? undefined);
-    setValue("description", description, { shouldValidate: true });
+  /** The build of a desktop app already knows the rest of the form; everything can still be changed. */
+  async function chooseInstaller(file: File | undefined) {
+    setValue("description", undefined);
+    // The type has no "none chosen"; the schema refuses it.
+    setValue("installer", file as File, { shouldValidate: kind !== "desktop" });
+    if (!file || kind !== "desktop") return;
+    const description = await readReleaseDescription(file, platform.key);
+    // Another file was chosen meanwhile.
+    if (getValues("installer") !== file) return;
+    setValue("description", description ?? undefined);
+    setValue("installer", file, { shouldValidate: true });
     if (!description) return;
     setValue("version", description.version, { shouldValidate: true });
     setValue("notes", description.notes);
@@ -125,22 +133,10 @@ export function AppReleaseDialog({ platform, onOpenChange }: AppReleaseDialogPro
                 accept={platform.fileExtension.slice(platform.fileExtension.lastIndexOf("."))}
                 disabled={isSubmitting}
                 ref={field.ref}
-                onChange={(e) => field.onChange(e.target.files?.[0])}
+                onChange={(e) => void chooseInstaller(e.target.files?.[0])}
               />
             )}
           />
-          {kind === "desktop" && (
-            <FormField
-              id="app-release-description"
-              label={t("appReleases.fields.description")}
-              hint={t("appReleases.fields.descriptionHint")}
-              error={errors.description ? t("appReleases.validation.description") : null}
-              type="file"
-              accept=".json"
-              disabled={isSubmitting}
-              onChange={(e) => void readDescription(e.target.files?.[0])}
-            />
-          )}
           <FormField
             id="app-release-version"
             label={t("appReleases.fields.version")}

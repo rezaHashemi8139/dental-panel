@@ -5,7 +5,7 @@ export const PUBLISH_TIMEOUT_MS = 5 * 60_000;
 
 /** Sends a file in parts, one after the other; `onProgress` gets whole percents. */
 export async function uploadInParts(
-  file: File,
+  file: Blob,
   send: (part: { offset: bigint; data: Uint8Array<ArrayBuffer> }) => Promise<unknown>,
   onProgress: (percent: number) => void,
 ) {

@@ -31,7 +31,8 @@ export async function saveAppPlatform({ key, name, kind, fileExtension }: AppPla
 /** Uploads an installer and offers it to every older app of its system; `onProgress` gets whole percents. */
 export async function publishAppRelease(values: AppReleaseValues, onProgress: (percent: number) => void) {
   const { platformKey, installer, description, version, forced, notes } = values;
-  await uploadInParts(installer, (part) => adminClient.uploadAppReleasePart(part), onProgress);
+  const file = description ? installer.slice(0, description.installerSize) : installer;
+  await uploadInParts(file, (part) => adminClient.uploadAppReleasePart(part), onProgress);
   await adminClient.publishAppRelease(
     { platformKey, version, forced, notes, signature: description?.signature },
     { timeoutMs: PUBLISH_TIMEOUT_MS },
