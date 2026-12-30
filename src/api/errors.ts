@@ -49,6 +49,11 @@ const REASONS: Record<string, ParseKeys> = {
   speech_model_upload_broken: "errors.speechModelUploadBroken",
   speech_model_invalid: "errors.speechModelInvalid",
   speech_model_not_newer: "errors.speechModelNotNewer",
+  // The upload of a new app version (UploadAppReleasePart, PublishAppRelease).
+  app_release_upload_broken: "errors.appReleaseUploadBroken",
+  app_release_invalid: "errors.appReleaseInvalid",
+  app_release_other_version: "errors.appReleaseOtherVersion",
+  app_release_not_newer: "errors.appReleaseNotNewer",
   // --- AI gateway (dental-server/proto/dental/v1/admin.proto) ---
   // A price at which the company would lose money, saved without confirming it.
   ai_price_below_cost: "errors.aiPriceBelowCost",

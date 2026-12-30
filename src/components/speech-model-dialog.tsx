@@ -9,7 +9,8 @@ import { speechModelSchema, type SpeechModelValues } from "@/auth/schemas";
 import { translateMessage, type Message } from "@/i18n/message";
 import { fieldError } from "@/lib/form";
 import { useFormat } from "@/lib/format";
-import { nextVersion, publishSpeechModel } from "@/lib/speech-model";
+import { publishSpeechModel } from "@/lib/speech-model";
+import { nextVersion } from "@/lib/version";
 import { FormField } from "@/components/form-field";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -21,6 +22,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+
+const FIRST_VERSION = "1.0.0";
 
 interface SpeechModelDialogProps {
   /** The version on offer; none if there is no model yet. */
@@ -44,7 +47,7 @@ export function SpeechModelDialog({ currentVersion, onOpenChange }: SpeechModelD
     formState: { errors, isSubmitting },
   } = useForm<SpeechModelValues>({
     resolver: zodResolver(speechModelSchema(currentVersion)),
-    defaultValues: { version: nextVersion(currentVersion) },
+    defaultValues: { version: nextVersion(currentVersion, FIRST_VERSION) },
   });
 
   async function submit({ files, version }: SpeechModelValues) {

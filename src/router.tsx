@@ -20,6 +20,7 @@ import { AiUsagePage, loadAiUsage } from "@/pages/ai-usage-page";
 import { parseAiModelsSearch, type AiModelsSearch } from "@/lib/ai-models";
 import { parseAiStatementsSearch, type AiStatementsSearch } from "@/lib/ai-statement";
 import { parseAiUsageSearch, type AiUsageSearch } from "@/lib/ai-usage";
+import { AppReleasesPage, loadAppReleases } from "@/pages/app-releases-page";
 import { HomePage } from "@/pages/home-page";
 import { LoginPage } from "@/pages/login-page";
 import { loadPlans, PlansPage } from "@/pages/plans-page";
@@ -66,6 +67,7 @@ import { loadSettings, SettingsPage } from "@/pages/settings-page";
  *   …/treatments     │ that patient's treatments from every clinic (each load is logged by the server)
  *   …/appointments   │ that patient's appointments from every clinic (each load is logged by the server)
  * /treatment-types   │ the treatment types every clinic chooses from (never deleted, only deactivated)
+ * /app-releases      │ the version of each app (Windows, Android) users are offered, and the upload of a new one
  * /settings          │ settings of the whole server (offline access, desktop session length, speech model)
  * /ai/overview       │ one billing month of AI: use, cost, charges, profit and what needs attention
  *                    │   ?month=1405-09 (a Persian month; none: this month)
@@ -224,6 +226,13 @@ const treatmentTypesRoute = createRoute({
   component: TreatmentTypesPage,
 });
 
+const appReleasesRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "app-releases",
+  loader: loadAppReleases,
+  component: AppReleasesPage,
+});
+
 const settingsRoute = createRoute({
   getParentRoute: () => appRoute,
   path: "settings",
@@ -324,6 +333,7 @@ const routeTree = rootRoute.addChildren([
     patientTreatmentsRoute,
     patientAppointmentsRoute,
     treatmentTypesRoute,
+    appReleasesRoute,
     settingsRoute,
     aiOverviewRoute,
     aiUsageRoute,

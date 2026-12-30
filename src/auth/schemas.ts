@@ -2,9 +2,11 @@ import { z } from "zod";
 import type { ParseKeys } from "i18next";
 import { parsePersianDate, parsePersianDateTime } from "@/lib/ai-month";
 import { CUSTOM_RATES, PRICING_MODES } from "@/lib/ai-pricing";
+import { APP_INSTALLERS, APP_SYSTEMS, type AppSystem } from "@/lib/app-release";
 import { DURATION_UNITS, durationSeconds, MAX_DURATION_SECONDS, MIN_DURATION_SECONDS } from "@/lib/duration";
 import { CARD_NUMBER_PATTERN, IBAN_PATTERN, normalizeCardNumber, normalizeIban } from "@/lib/payment";
-import { isNewerVersion } from "@/lib/speech-model";
+import type { ReleaseDescription } from "@/lib/release-description";
+import { isNewerVersion } from "@/lib/version";
 
 /**
  * Form rules. Error messages are translation keys, translated while rendering
@@ -143,6 +145,40 @@ export const speechModelSchema = (current: string | undefined) =>
       .refine((v) => isNewerVersion(v, current), message("errors.speechModelNotNewer")),
   });
 export type SpeechModelValues = z.infer<ReturnType<typeof speechModelSchema>>;
+
+// --- App releases (src/components/app-release-dialog.tsx) --------------------
+
+/** Same rules as the server (PublishAppReleaseRequest in admin.proto). */
+const APP_VERSION_PATTERN = /^(0|[1-9][0-9]{0,3})(\.(0|[1-9][0-9]{0,3})){2}$/;
+const MAX_NOTES = 2000;
+
+/** Checked before the upload, which is long. `currentVersion` is the one on offer for a system. */
+export const appReleaseSchema = (currentVersion: (system: AppSystem) => string | undefined) =>
+  z
+    .object({
+      system: z.enum(APP_SYSTEMS),
+      installer: z.instanceof(File, { error: message("appReleases.validation.installer") }),
+      /** For Windows only: the build's release.json, with the installer's signature. */
+      description: z.custom<ReleaseDescription>().optional(),
+      version: z.string().trim().regex(APP_VERSION_PATTERN, message("appReleases.validation.version")),
+      forced: z.boolean(),
+      notes: z
+        .string()
+        .trim()
+        .refine((v) => [...v].length <= MAX_NOTES, message("appReleases.validation.notes")),
+    })
+    .superRefine(({ system, installer, description, version }, ctx) => {
+      const refuse = (path: string, key: ParseKeys) => ctx.addIssue({ code: "custom", path: [path], message: message(key) });
+      const { extension, maxBytes } = APP_INSTALLERS[system];
+      if (!installer.name.toLowerCase().endsWith(extension)) refuse("installer", `appReleases.validation.extension.${system}`);
+      else if (installer.size > maxBytes) refuse("installer", `appReleases.validation.size.${system}`);
+      if (!isNewerVersion(version, currentVersion(system))) refuse("version", "errors.appReleaseNotNewer");
+      if (system !== "windows") return;
+      if (!description) return refuse("description", "appReleases.validation.description");
+      if (installer.name !== description.file) refuse("installer", "appReleases.validation.otherFile");
+      if (version !== description.version) refuse("version", "appReleases.validation.otherVersion");
+    });
+export type AppReleaseValues = z.infer<ReturnType<typeof appReleaseSchema>>;
 
 // --- Subscriptions (src/pages/subscriptions-page.tsx) -------------------------
 

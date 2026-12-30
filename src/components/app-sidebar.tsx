@@ -8,6 +8,7 @@ import {
   HouseIcon,
   LandmarkIcon,
   ListIcon,
+  MonitorSmartphoneIcon,
   PackageIcon,
   PercentIcon,
   ReceiptIcon,
@@ -38,6 +39,7 @@ export function AppSidebar() {
         <SidebarLink to="/payment-accounts" icon={LandmarkIcon} label={t("nav.paymentAccounts")} />
         <SidebarLink to="/patients" icon={UsersIcon} label={t("nav.patients")} />
         <SidebarLink to="/treatment-types" icon={TagsIcon} label={t("nav.treatmentTypes")} />
+        <SidebarLink to="/app-releases" icon={MonitorSmartphoneIcon} label={t("nav.appReleases")} />
         <SidebarLink to="/settings" icon={SettingsIcon} label={t("nav.settings")} />
         <h2 className="mt-2 border-t px-2.5 pt-3 pb-1 text-xs font-medium text-muted-foreground">{t("nav.ai.title")}</h2>
         <SidebarLink to="/ai/overview" icon={ChartColumnIcon} label={t("nav.ai.overview")} />

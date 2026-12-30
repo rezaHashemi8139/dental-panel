@@ -64,8 +64,11 @@ export function useFormat() {
         const day = dayOfMonth(value);
         return day ? `${monthName.format(day)} ${monthYear.format(value.year)}` : empty;
       },
-      /** The size of a file in bytes, in whole megabytes. */
-      megabytes: (bytes: bigint) => t("common.megabytes", { amount: number.format(Math.round(Number(bytes) / MEGABYTE)) }),
+      /** The size of a file in bytes, in megabytes: whole ones, or to one decimal below 10. */
+      megabytes: (bytes: bigint) => {
+        const size = Number(bytes) / MEGABYTE;
+        return t("common.megabytes", { amount: number.format(size < 10 ? Math.round(size * 10) / 10 : Math.round(size)) });
+      },
       days: (count: number) => t("common.days", { count, days: number.format(count) }),
       /** A length of time: whole days, or else hours (to one decimal), e.g. "2 days", "36 hours". */
       duration: (value: Duration | undefined) => {
