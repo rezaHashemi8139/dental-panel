@@ -8,6 +8,7 @@ import { fromCostStatus, openParts } from "@/lib/ai-cost";
 import { parseMonth, selectedMonth, type BillingMonth } from "@/lib/ai-month";
 import { useFormat } from "@/lib/format";
 import { uuidToString } from "@/lib/uuid";
+import { AiAccountCard } from "@/components/ai-account-card";
 import { AiAlerts } from "@/components/ai-alerts";
 import { AiAmounts } from "@/components/ai-amounts";
 import { AmountSplit, CostStatus } from "@/components/ai-cost";
@@ -73,6 +74,8 @@ export function AiOverviewPage() {
       </ListFilters>
 
       <AiAlerts alerts={dashboard?.alerts ?? []} missing={limits?.missing ?? []} />
+
+      <AiAccountCard />
 
       {!dashboard ? (
         <AiNotAvailable />

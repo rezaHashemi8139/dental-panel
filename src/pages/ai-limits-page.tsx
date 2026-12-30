@@ -34,7 +34,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 
 const limitsRoute = getRouteApi("/app/ai/limits");
 
-/** The dollar rate is set once a month, so this is a year of them. */
+/** Of the dollar rates; the server adds one whenever AvalAI changes it. */
 const RATES_SHOWN = 12;
 
 /** Of the spend checks with a finding of their own; more are asked for, because most alerts only repeat an older one. */
@@ -184,7 +184,7 @@ interface ExchangeRateCardProps {
   onEditBand: () => void;
 }
 
-/** The dollar rate that costs are estimated with until AvalAI's own arrives, and its history. */
+/** The dollar rate of the AvalAI account, which the server reads by itself, and its history. It can still be set by hand. */
 function ExchangeRateCard({ limits, rates, onSet, onEditBand }: ExchangeRateCardProps) {
   const { t } = useTranslation();
   const format = useFormat();
@@ -211,7 +211,7 @@ function ExchangeRateCard({ limits, rates, onSet, onEditBand }: ExchangeRateCard
           <Alert variant="warning">
             <TriangleAlertIcon />
             <AlertDescription>
-              {t("ai.limits.exchangeRate.old", { month: format.month(month) })}
+              {t("ai.limits.exchangeRate.old")}
             </AlertDescription>
           </Alert>
         )}
@@ -246,7 +246,11 @@ function ExchangeRateCard({ limits, rates, onSet, onEditBand }: ExchangeRateCard
                   <TableRow key={index}>
                     <TableCell className="font-medium">{format.rialsDecimal(rate.usdToRialDec)}</TableCell>
                     <TableCell>{format.dateTime(rate.validFrom)}</TableCell>
-                    <TableCell>{rate.setByName || t("common.empty")}</TableCell>
+                    <TableCell>
+                      {rate.fromProvider
+                        ? t("ai.exchangeRate.fromProvider")
+                        : t("ai.exchangeRate.fromAdmin", { name: rate.setByName || t("common.empty") })}
+                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>

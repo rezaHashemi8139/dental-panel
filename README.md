@@ -29,7 +29,8 @@ Web panel for the system administrators of the dental server (`../dental-server`
 - **Settings** (`/settings`): how long the desktop app works offline and how long its sessions last, and the upload
   of a new version of the speech model (Persian speech to text), which every desktop app is then offered.
 - **AI overview** (`/ai/overview`): one Persian month of the AI gateway: what AvalAI cost, what clinics are
-  charged, the profit in rials and percent, how much of it is still an estimate, and what needs attention.
+  charged, the profit in rials and percent, how much of it is still an estimate, and what needs attention. Above it,
+  what is left in the AvalAI account and its dollar rate, both read from AvalAI.
 - **AI usage** (`/ai/usage`): every use of AvalAI by month or range of days, filtered and split by owner, clinic,
   user, model, device or subscription; the detail of one request, the decision about a cost that looks wrong,
   and a CSV export. The export holds costs and profit: it is internal, never for a clinic.
