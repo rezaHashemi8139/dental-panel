@@ -3990,8 +3990,8 @@ export const AdminService: GenService<{
     output: typeof GetSpeechModelResponseSchema;
   },
   /**
-   * Uploads the archive of a new speech model (.tar.bz2, with one .onnx file and
-   * tokens.txt), one part after the other; PublishSpeechModel then offers it. Fails with
+   * Uploads the archive of a new speech model (.tar.bz2, with one .tzf file and
+   * silero_vad.onnx), one part after the other; PublishSpeechModel then offers it. Fails with
    * ABORTED "speech_model_upload_broken" if the part does not follow the one before:
    * the upload has to start again from offset 0.
    *
